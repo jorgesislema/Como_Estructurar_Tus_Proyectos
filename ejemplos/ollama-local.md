@@ -1,32 +1,32 @@
 # Ejemplo: Despliegue Local de LLMs con Ollama
 
-Guia practica para ejecutar modelos de lenguaje localmente usando Ollama. Cubre instalacion, seleccion de modelos, configuracion de GPU, estimacion de recursos, integracion con aplicaciones y comparacion de costos vs API cloud.
+Guía práctica para ejecutar modelos de lenguaje localmente usando Ollama. Cubre instalacion, selección de modelos, configuración de GPU, estimacion de recursos, integración con aplicaciónes y comparación de costos vs API cloud.
 
 ---
 
 ## Que es Ollama
 
-Ollama es una herramienta para ejecutar modelos de lenguaje grandes (LLMs) localmente en tu computadora o servidor. Soporta modelos como Llama 3.1, Mistral, Gemma, Phi, DeepSeek, Qwen y muchos mas. No requiere conexion a internet para funcionar.
+Ollama es una herramienta para ejecutar modelos de lenguaje grandes (LLMs) localmente en tu computadora o servidor. Soporta modelos como Llama 3.1, Mistral, Gemma, Phi, DeepSeek, Qwen y muchos mas. No requiere conexión a internet para funcionar.
 
 ## Cuando Usar Ollama vs API Cloud
 
 | Criterio | Ollama (Local) | API Cloud (OpenAI, etc.) |
 |----------|---------------|--------------------------|
 | **Costo** | Solo electricidad + hardware | Pago por token |
-| **Privacidad** | Datos nunca salen de tu maquina | Datos se envian al proveedor |
-| **Latencia** | Depende de tu GPU | Depende del proveedor y ubicacion |
+| **Privacidad** | Datos nunca salen de tu máquina | Datos se envian al proveedor |
+| **Latencia** | Depende de tu GPU | Depende del proveedor y ubicación |
 | **Calidad** | Modelos open-source (buenos, no top) | Mejores modelos (GPT-4, Claude) |
 | **Disponibilidad** | 24/7 sin depender de terceros | Depende del servicio cloud |
-| **Configuracion** | Requiere setup de hardware | Solo API key |
+| **Configuración** | Requiere setup de hardware | Solo API key |
 | **Escala** | Limitada a tu hardware | Escala bajo demanda |
 
 **Casos de uso ideales para Ollama:**
 - Desarrollo y prototipado (sin costo de API)
 - Procesamiento de datos sensibles (privacidad)
-- Tareas simples que no requieren GPT-4 (clasificacion, extraccion, resumen)
+- Tareas simples que no requieren GPT-4 (clasificacion, extracción, resumen)
 - Agentes que hacen muchas llamadas (evitar costos acumulativos)
 - Entornos sin internet o con conectividad limitada
-- Fine-tuning y experimentacion con modelos open-source
+- Fine-tuning y experimentación con modelos open-source
 
 ---
 
@@ -50,15 +50,15 @@ mi-proyecto-ollama/
 │   │   ├── ollama_client.py         # Cliente Ollama (API HTTP local)
 │   │   ├── openai_client.py         # Cliente OpenAI (cloud)
 │   │   └── router.py                # Enrutador: local vs cloud segun tarea
-│   ├── models/                      # Configuracion y scripts de modelos
+│   ├── models/                      # Configuración y scripts de modelos
 │   │   ├── download.py              # Descargar modelos
 │   │   ├── benchmark.py             # Benchmark de velocidad/calidad
 │   │   └── model_configs.yaml       # Configs por modelo
 │   └── app/
-│       ├── main.py                  # Tu aplicacion
+│       ├── main.py                  # Tu aplicación
 │       └── rag.py                   # RAG con embeddings locales (nomic-embed-text)
 ├── scripts/
-│   ├── setup_ollama.sh              # Instalacion y descarga de modelos
+│   ├── setup_ollama.sh              # Instalación y descarga de modelos
 │   ├── benchmark_models.py          # Comparar modelos en tu hardware
 │   └── cost_comparison.py           # Costo local vs cloud
 ├── notebooks/
@@ -66,15 +66,15 @@ mi-proyecto-ollama/
 ├── configs/
 │   └── models.yaml                  # Que modelos usar para cada tarea
 └── docs/
-    ├── setup.md                     # Guia de instalacion
-    └── model_selection.md           # Criterios de seleccion de modelos
+    ├── setup.md                     # Guía de instalacion
+    └── model_selection.md           # Criterios de selección de modelos
 ```
 
 ---
 
-## Instalacion y Setup
+## Instalación y Setup
 
-### Instalacion de Ollama
+### Instalación de Ollama
 
 ```bash
 # Linux / WSL
@@ -147,10 +147,10 @@ volumes:
 # Modelos esenciales para desarrollo
 ollama pull llama3.1:8b           # ~4.7GB, buen balance calidad/velocidad
 ollama pull llama3.1:70b          # ~40GB, alta calidad (necesita GPU grande)
-ollama pull mistral:7b            # ~4.1GB, bueno para codigo
+ollama pull mistral:7b            # ~4.1GB, bueno para código
 ollama pull gemma2:9b             # ~5.4GB, alternativa a Llama
-ollama pull phi3:mini             # ~2.2GB, muy rapido, tareas simples
-ollama pull deepseek-coder-v2     # Bueno para generacion de codigo
+ollama pull phi3:mini             # ~2.2GB, muy rápido, tareas simples
+ollama pull deepseek-coder-v2     # Bueno para generación de código
 ollama pull nomic-embed-text      # ~274MB, embeddings locales gratuitos
 ollama pull mxbai-embed-large     # ~669MB, embeddings de alta calidad
 
@@ -182,17 +182,17 @@ ollama run llama3.1:8b "Explica que es RAG en una frase"
 | Tarea | Modelo recomendado | Alternativa cloud |
 |-------|-------------------|-------------------|
 | Chat general | Llama 3.1 8B | GPT-4o-mini |
-| Generacion de codigo | DeepSeek Coder V2 | GPT-4o / Claude |
+| Generación de código | DeepSeek Coder V2 | GPT-4o / Claude |
 | Razonamiento complejo | Llama 3.1 70B | GPT-4o / Claude Opus |
-| Clasificacion / extraccion | Phi-3 mini | GPT-4o-mini |
+| Clasificación / extracción | Phi-3 mini | GPT-4o-mini |
 | Resumen de texto | Mistral 7B | GPT-4o-mini |
 | Embeddings (gratis) | nomic-embed-text | text-embedding-3-small |
-| RAG economico | Llama 3.1 8B + nomic-embed-text | GPT-4o-mini + OpenAI embeddings |
+| RAG económico | Llama 3.1 8B + nomic-embed-text | GPT-4o-mini + OpenAI embeddings |
 | Tareas simples/agentes | Phi-3 mini o Gemma 2B | GPT-4o-mini |
 
 ---
 
-## Comparacion de Costos: Local vs Cloud
+## Comparación de Costos: Local vs Cloud
 
 Ejemplo: Procesar 1000 documentos para RAG (embeddings + Q&A).
 
@@ -204,29 +204,29 @@ Ejemplo: Procesar 1000 documentos para RAG (embeddings + Q&A).
 | Mantenimiento | Tu tiempo | $0 |
 | **Total mensual** | **~$50 fijo** | **~$15 variable** |
 
-Conclusion: para uso bajo/moderado, la API es mas barata. Para uso intensivo (1000+ llamadas/dia), Ollama puede ser mas economico. La decision real suele ser por privacidad o independencia, no por costo.
+Conclusion: para uso bajo/moderado, la API es mas barata. Para uso intensivo (1000+ llamadas/dia), Ollama puede ser mas económico. La decisión real suele ser por privacidad o independencia, no por costo.
 
 ---
 
-## Configuracion de Modelo Personalizado (Modelfile)
+## Configuración de Modelo Personalizado (Modelfile)
 
 ```dockerfile
 # Modelfile - Modelo personalizado para tu dominio
 
 FROM llama3.1:8b
 
-# Temperatura baja para respuestas mas deterministicas
+# Temperatura baja para respuestas mas deterministas
 PARAMETER temperature 0.3
 
-# Contexto maximo (en tokens)
+# Contexto máximo (en tokens)
 PARAMETER num_ctx 4096
 
 # System prompt personalizado
 SYSTEM """
-Eres un asistente especializado en documentacion tecnica de Python.
+Eres un asistente especializado en documentación tecnica de Python.
 Respondes preguntas sobre FastAPI, Pydantic, SQLAlchemy y pytest.
 Si no sabes la respuesta, dices claramente que no la sabes.
-Provees ejemplos de codigo cuando es relevante.
+Provees ejemplos de código cuando es relevante.
 """
 
 # Ejemplos few-shot (opcional)
@@ -236,10 +236,10 @@ MESSAGE assistant "Usando EmailStr: from pydantic import EmailStr; class User(Ba
 
 ```bash
 # Construir el modelo personalizado
-ollama create mi-asistente-tecnico -f Modelfile
+ollama create mi-asistente-técnico -f Modelfile
 
 # Usarlo
-ollama run mi-asistente-tecnico "Como configuro CORS en FastAPI?"
+ollama run mi-asistente-técnico "Como configuro CORS en FastAPI?"
 ```
 
 ---
@@ -341,7 +341,7 @@ task_routing:
 
 ## Referencias Cruzadas
 
-- [Decision de Infraestructura](../docs/decision-infraestructura.md) -- VPS con GPU para Ollama
-- [IA Generativa](../por-dominio/ia-generativa.md) -- capa de abstraccion de LLMs
-- [Costos y FinOps](../docs/costos-finops.md) -- comparacion de costos
+- [Decision de Infraestructura](../docs/decisión-infraestructura.md) -- VPS con GPU para Ollama
+- [IA Generativa](../por-dominio/ia-generativa.md) -- capa de abstracción de LLMs
+- [Costos y FinOps](../docs/costos-finops.md) -- comparación de costos
 - [RAG End-to-End](./rag-end-to-end.md) -- RAG con embeddings locales

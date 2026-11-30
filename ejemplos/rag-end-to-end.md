@@ -1,12 +1,12 @@
 # Ejemplo: RAG End-to-End (Retrieval-Augmented Generation)
 
-Ejemplo completo de un sistema RAG desde cero: ingestion de documentos, chunking, embeddings, vector store, recuperacion hibrida, re-ranking, generacion y evaluacion. Este es el patron de IA mas usado en produccion en 2025.
+Ejemplo completo de un sistema RAG desde cero: ingestión de documentos, chunking, embeddings, vector store, recuperación híbrida, re-ranking, generación y evaluación. Este es el patrón de IA más usado en producción en 2025.
 
-Proyecto de ejemplo: sistema de preguntas y respuestas sobre documentacion tecnica.
+Proyecto de ejemplo: sistema de preguntas y respuestas sobre documentación tecnica.
 
 ---
 
-## Arbol de Carpetas Completo
+## Árbol de Carpetas Completo
 
 ```bash
 rag-docs/
@@ -29,13 +29,13 @@ rag-docs/
 │   ├── __init__.py
 │   ├── main.py                       # API FastAPI o CLI
 │   ├── config.py                     # Pydantic Settings
-│   ├── ingestion/                    # Ingestion de documentos
+│   ├── ingestión/                    # Ingestion de documentos
 │   │   ├── __init__.py
 │   │   ├── loader.py                 # Carga documentos (PDF, Markdown, HTML, TXT)
 │   │   ├── chunker.py                # Division en chunks (fixed, recursive, semantic)
 │   │   ├── cleaner.py                # Limpieza de texto (artefactos, headers, footers)
-│   │   ├── metadata.py               # Extraccion de metadatos (titulo, fuente, fecha)
-│   │   └── pipeline.py               # Pipeline completo de ingestion
+│   │   ├── metadata.py               # Extracción de metadatos (titulo, fuente, fecha)
+│   │   └── pipeline.py               # Pipeline completo de ingestión
 │   ├── embeddings/                   # Generacion de embeddings
 │   │   ├── __init__.py
 │   │   ├── base.py                   # Interfaz abstracta
@@ -46,7 +46,7 @@ rag-docs/
 │   ├── retrieval/                    # Recuperacion de documentos
 │   │   ├── __init__.py
 │   │   ├── vector_store.py           # Almacen vectorial (pgvector, Chroma, Qdrant)
-│   │   ├── sparse_retriever.py       # BM25 / SPLADE (busqueda por keywords)
+│   │   ├── sparse_retriever.py       # BM25 / SPLADE (búsqueda por keywords)
 │   │   ├── hybrid_retriever.py       # Combinacion dense + sparse + re-ranking
 │   │   ├── re_ranker.py              # Re-ranking con cross-encoder
 │   │   └── query_processor.py        # Expansion de query, filtros, metadata
@@ -65,11 +65,11 @@ rag-docs/
 │   │   ├── test_sets/
 │   │   │   ├── sintetico.json        # Preguntas sinteticas con ground truth
 │   │   │   └── real.json             # Preguntas reales de usuarios
-│   │   └── runner.py                 # Ejecutor de evaluacion
+│   │   └── runner.py                 # Ejecutor de evaluación
 │   ├── api/                          # API REST
 │   │   ├── __init__.py
 │   │   ├── router.py
-│   │   ├── schemas.py                # Pydantic schemas para Q&A
+│   │   ├── schemás.py                # Pydantic schemás para Q&A
 │   │   └── streaming.py              # Streaming SSE de respuestas
 │   └── prompts/
 │       ├── manager.py
@@ -83,10 +83,10 @@ rag-docs/
 │   │   ├── test_hybrid_retriever.py
 │   │   └── test_context_builder.py
 │   └── integration/
-│       ├── test_ingestion_pipeline.py
+│       ├── test_ingestión_pipeline.py
 │       └── test_rag_e2e.py
 ├── evals/
-│   ├── questions.json                # Preguntas de evaluacion con respuestas esperadas
+│   ├── questions.json                # Preguntas de evaluación con respuestas esperadas
 │   └── ground_truth/
 │       └── chunks.json               # Chunks relevantes para cada pregunta
 ├── data/
@@ -94,12 +94,12 @@ rag-docs/
 │   └── README.md
 ├── notebooks/
 │   ├── 01_chunking_experiments.ipynb # Experimentos con estrategias de chunking
-│   ├── 02_retrieval_tuning.ipynb     # Optimizacion de parametros de retrieval
-│   └── 03_evaluation_analysis.ipynb  # Analisis de resultados de evaluacion
+│   ├── 02_retrieval_tuning.ipynb     # Optimización de parametros de retrieval
+│   └── 03_evaluation_analysis.ipynb  # Análisis de resultados de evaluación
 ├── scripts/
-│   ├── ingest_docs.py                # Script de ingestion batch
+│   ├── ingest_docs.py                # Script de ingestión batch
 │   ├── run_retrieval_eval.py         # Evaluacion de retrieval
-│   ├── run_generation_eval.py        # Evaluacion de generacion
+│   ├── run_generation_eval.py        # Evaluacion de generación
 │   └── benchmark_latency.py          # Benchmark de latencia
 ├── configs/
 │   ├── chunking/
@@ -112,37 +112,37 @@ rag-docs/
 └── docs/
     ├── chunking_strategy.md           # Documentacion de la estrategia de chunking
     ├── retrieval_pipeline.md          # Documentacion del pipeline de retrieval
-    └── evaluation_results.md          # Resultados de evaluacion
+    └── evaluation_results.md          # Resultados de evaluación
 ```
 
 ---
 
 ## Componentes Clave Explicados
 
-### 1. Estrategias de Chunking (`src/ingestion/chunker.py`)
+### 1. Estrategias de Chunking (`src/ingestión/chunker.py`)
 
-La calidad de RAG depende mas del chunking que del vector store. Estrategias:
+La calidad de RAG depende más del chunking que del vector store. Estrategias:
 
-**Chunking por tamano fijo:**
+**Chunking por tamaño fijo:**
 Divide el texto en chunks de N caracteres con overlap. Simple pero rompe parrafos y oraciones.
 
 **Chunking recursivo:**
 Divide por parrafo, luego por oracion, luego por caracter. Mantiene la estructura semantica.
 
 **Chunking semantico:**
-Usa embeddings para detectar cambios de tema y dividir donde cambia el significado. Mas preciso pero mas costoso.
+Usa embeddings para detectar cambios de tema y dividir donde cambia el significado. Mas preciso pero más costoso.
 
 **Chunking por documento (para PDFs):**
 Considera la estructura del PDF: secciones, subsecciones, tablas, figuras.
 
-Configuracion tipica a experimentar:
+Configuración tipica a experimentar:
 ```yaml
 chunking:
   strategy: recursive
   chunk_size: 512         # tokens o caracteres
   chunk_overlap: 50       # solapamiento entre chunks
   separators: ["\n\n", "\n", ". ", " ", ""]
-  min_chunk_size: 100     # descartar chunks muy pequenos
+  min_chunk_size: 100     # descartar chunks muy pequeños
   metadata_fields:
     - source              # archivo de origen
     - page                # numero de pagina
@@ -151,7 +151,7 @@ chunking:
 
 ### 2. Recuperacion Hibrida (`src/retrieval/hybrid_retriever.py`)
 
-Combinar busqueda densa (embeddings) con busqueda dispersa (keywords):
+Combinar búsqueda densa (embeddings) con búsqueda dispersa (keywords):
 
 ```
 Query del usuario: "Como configurar el rate limiting en FastAPI?"
@@ -165,18 +165,18 @@ Fusion (RRF - Reciprocal Rank Fusion):
 └── Resultado combinado ponderado
 
 Re-ranking (Cross-encoder):
-├── Cada candidato se evalua con un modelo cross-encoder mas preciso
+├── Cada candidato se evalua con un modelo cross-encoder más preciso
 └── Top-K final se pasa al LLM
 ```
 
-### 3. Construccion de Contexto (`src/generation/context_builder.py`)
+### 3. Construcción de Contexto (`src/generation/context_builder.py`)
 
 El arte de RAG es como presentas los documentos recuperados al LLM:
 
 ```
 Sistema: Eres un asistente que responde preguntas basandote UNICAMENTE en 
 los documentos proporcionados. Si la respuesta no esta en los documentos, 
-di "No tengo suficiente informacion para responder".
+di "No tengo suficiente información para responder".
 
 Documentos de referencia:
 [Doc 1 - fuente: fastapi-docs.md, seccion: Rate Limiting]
@@ -195,27 +195,27 @@ Respuesta:
 
 ### 4. Evaluacion RAG (`src/evaluation/`)
 
-Metricas clave del pipeline RAG:
+Métricas clave del pipeline RAG:
 
-**Metricas de Retrieval:**
+**Métricas de Retrieval:**
 - Hit Rate: % de preguntas donde al menos 1 chunk relevante esta en el top-K
 - MRR (Mean Reciprocal Rank): posicion promedio del primer chunk relevante
 - NDCG@k: calidad del ranking considerando relevancia gradual
 - Recall@k: % de chunks relevantes recuperados en el top-K
 
-**Metricas de Generacion:**
+**Métricas de Generacion:**
 - Faithfulness (fidelidad): % de claims en la respuesta que estan respaldados por los documentos
 - Answer Relevancy: que tan relevante es la respuesta a la pregunta
 - Context Precision: % de chunks en el contexto que son realmente relevantes
 - Context Recall: % de chunks relevantes que fueron recuperados
 
 ```
-Flujo de evaluacion RAGAS:
+Flujo de evaluación RAGAS:
 
 1. Dataset: 100 preguntas con ground truth (chunks relevantes + respuesta ideal)
 2. Para cada pregunta:
    a. Recuperar chunks con el pipeline de retrieval
-   b. Medir metricas de retrieval (MRR, recall@k, NDCG)
+   b. Medir métricas de retrieval (MRR, recall@k, NDCG)
    c. Generar respuesta con LLM
    d. LLM-as-judge evalua: faithfulness, relevancy, correctness
 3. Reporte agregado con promedios y distribucion
@@ -265,23 +265,23 @@ Flujo de evaluacion RAGAS:
 
 ### Chunk Size: Como Elegir
 
-| Tamano de chunk | Pros | Contras | Usar cuando |
+| Tamaño de chunk | Pros | Contras | Usar cuando |
 |-----------------|------|---------|-------------|
 | Pequeno (128-256 tokens) | Alta precision, bueno para facts | Pierde contexto, respuestas fragmentadas | FAQ, datos estructurados |
 | Medio (512 tokens) | Buen balance precision/contexto | -- | Uso general (recomendado) |
-| Grande (1024-2048 tokens) | Rico en contexto, respuestas completas | Menos precision, mas tokens | Resumenes, analisis |
+| Grande (1024-2048 tokens) | Rico en contexto, respuestas completas | Menos precision, más tokens | Resumenes, analisis |
 
-Regla practica: empieza con 512 tokens, 50 de overlap. Mide. Ajusta.
+Regla práctica: empieza con 512 tokens, 50 de overlap. Mide. Ajusta.
 
 ### Vector Store: Como Elegir
 
 | Vector Store | Cuando usarla |
 |-------------|---------------|
 | pgvector (PostgreSQL) | Ya tienes PostgreSQL. < 1M de vectores. |
-| ChromaDB | Prototipo rapido, desarrollo local. |
+| ChromaDB | Prototipo rápido, desarrollo local. |
 | Qdrant | Produccion, alto rendimiento, filtrado avanzado. |
 | Pinecone | Cero operaciones, escala automatica. |
-| Weaviate | Necesitas busqueda hibrida nativa (dense + BM25). |
+| Weaviate | Necesitas búsqueda híbrida nativa (dense + BM25). |
 
 ### Embeddings: Como Elegir
 
@@ -298,7 +298,7 @@ Regla practica: empieza con 512 tokens, 50 de overlap. Mide. Ajusta.
 ## Prompt Para Iniciar el Proyecto con IA
 
 ```
-Quiero construir un sistema RAG completo para preguntas y respuestas sobre documentacion tecnica.
+Quiero construir un sistema RAG completo para preguntas y respuestas sobre documentación tecnica.
 
 Componentes requeridos:
 
@@ -324,13 +324,13 @@ Componentes requeridos:
    - Context builder: arma el prompt optimo con docs + instrucciones
    - LLM abstraction: OpenAI + Anthropic
    - Citation: la respuesta debe citar fuentes [Doc 1, Doc 2]
-   - Fallback: "No tengo suficiente informacion" si los docs no cubren la pregunta
+   - Fallback: "No tengo suficiente información" si los docs no cubren la pregunta
 
 5. EVALUACION:
    - Retrieval metrics: hit_rate, MRR, NDCG@k, recall@k
    - Generation metrics: faithfulness, answer_relevancy, correctness (LLM-as-judge)
    - Test sets: preguntas sinteticas + ground truth
-   - CI/CD para evaluacion periodica
+   - CI/CD para evaluación periodica
 
 6. CONFIGS Y EXPERIMENTOS:
    - YAML configs para chunking (default, small, large)

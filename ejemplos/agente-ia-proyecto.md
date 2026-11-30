@@ -1,12 +1,12 @@
 # Ejemplo: Proyecto de Agente de IA
 
-Ejemplo de estructura de repositorio para un agente de IA autonomo. Este proyecto implementa un agente que puede ejecutar tareas de analisis de datos: recibir un dataset, explorarlo, generar visualizaciones y producir un informe.
+Ejemplo de estructura de repositorio para un agente de IA autónomo. Este proyecto implementa un agente que puede ejecutar tareas de análisis de datos: recibir un dataset, explorarlo, generar visualizaciones y producir un informe.
 
-Stack: Python 3.12, LangChain/LangGraph (o implementacion propia), OpenAI/Anthropic, PostgreSQL, Redis, Docker.
+Stack: Python 3.12, LangChain/LangGraph (o implementación propia), OpenAI/Anthropic, PostgreSQL, Redis, Docker.
 
 ---
 
-## Arbol de Carpetas Completo
+## Árbol de Carpetas Completo
 
 ```bash
 agente-analista-datos/
@@ -37,7 +37,7 @@ agente-analista-datos/
 │   │   ├── core.py                # Bucle ReAct del agente
 │   │   ├── state.py               # Estado del agente
 │   │   ├── planner.py             # Planificador de tareas
-│   │   └── reflector.py           # Autoevaluacion
+│   │   └── reflector.py           # Autoevaluación
 │   ├── llm/
 │   │   ├── __init__.py
 │   │   ├── base.py
@@ -47,23 +47,23 @@ agente-analista-datos/
 │   │   ├── __init__.py
 │   │   ├── base.py                # BaseTool abstracta
 │   │   ├── registry.py            # Registro de herramientas
-│   │   ├── python_executor.py     # Ejecutar codigo Python en sandbox
+│   │   ├── python_executor.py     # Ejecutar código Python en sandbox
 │   │   ├── file_reader.py         # Leer archivos CSV, JSON, Excel
-│   │   ├── data_analyzer.py       # Analisis estadistico basico
-│   │   ├── chart_generator.py     # Generar graficos (matplotlib)
-│   │   ├── web_search.py          # Busqueda web
+│   │   ├── data_analyzer.py       # Analisis estadístico básico
+│   │   ├── chart_generator.py     # Generar gráficos (matplotlib)
+│   │   ├── web_search.py          # Búsqueda web
 │   │   └── report_writer.py       # Generar informe Markdown
 │   ├── memory/
 │   │   ├── __init__.py
 │   │   ├── base.py
-│   │   ├── conversation.py        # Memoria de conversacion
+│   │   ├── conversation.py        # Memoria de conversación
 │   │   └── working.py             # Memoria de trabajo (resultados)
 │   ├── sandbox/
 │   │   ├── __init__.py
-│   │   └── docker_executor.py     # Ejecucion en contenedor Docker
+│   │   └── docker_executor.py     # Ejecución en contenedor Docker
 │   ├── safety/
 │   │   ├── __init__.py
-│   │   ├── code_validator.py      # Validar codigo antes de ejecutar
+│   │   ├── code_validator.py      # Validar código antes de ejecutar
 │   │   └── rate_limiter.py        # Limitar llamadas a API
 │   ├── observability/
 │   │   ├── __init__.py
@@ -113,7 +113,7 @@ agente-analista-datos/
 
 ## Archivos Clave
 
-### src/agent/core.py -- El Corazon del Agente
+### src/agent/core.py -- El Corazón del Agente
 
 ```python
 """Bucle principal del agente usando el patron ReAct (Reasoning + Acting)."""
@@ -141,7 +141,7 @@ class AgentConfig:
 
 
 class DataAnalystAgent:
-    """Agente autonomo para analisis de datos."""
+    """Agente autónomo para análisis de datos."""
 
     def __init__(
         self,
@@ -162,7 +162,7 @@ class DataAnalystAgent:
         self.config = config or AgentConfig()
 
     async def run(self, task: str, dataset_path: str) -> dict[str, Any]:
-        """Ejecuta el agente en una tarea de analisis de datos."""
+        """Ejecuta el agente en una tarea de análisis de datos."""
         state = AgentState(task=task, dataset_path=dataset_path)
 
         with self.tracer.span("agent_run") as span:
@@ -182,7 +182,7 @@ class DataAnalystAgent:
 
                 state.current_step += 1
 
-        return {"answer": "No se pudo completar la tarea en el maximo de pasos."}
+        return {"answer": "No se pudo completar la tarea en el máximo de pasos."}
 
     async def _execute_step(self, state: AgentState) -> AgentStep:
         """Ejecuta un paso del ciclo ReAct."""
@@ -293,7 +293,7 @@ class BaseTool(ABC):
 ```json
 {
   "suite_name": "basic_analysis",
-  "description": "Tareas basicas de analisis de datos",
+  "description": "Tareas basicas de análisis de datos",
   "tasks": [
     {
       "id": "ba_001",
@@ -305,16 +305,16 @@ class BaseTool(ABC):
     },
     {
       "id": "ba_002",
-      "input": "Genera un grafico de barras de ventas por mes del archivo ventas_2024.csv",
-      "expected_output_pattern": ["grafico", "barras", "ventas", "mes"],
+      "input": "Genera un gráfico de barras de ventas por mes del archivo ventas_2024.csv",
+      "expected_output_pattern": ["gráfico", "barras", "ventas", "mes"],
       "required_tools": ["python_executor", "chart_generator", "file_reader"],
       "max_steps": 8,
       "threshold": 0.6
     },
     {
       "id": "ba_003",
-      "input": "Calcula el promedio, mediana y desviacion estandar de la columna 'precio' en productos.csv",
-      "expected_output_pattern": ["promedio", "mediana", "desviacion"],
+      "input": "Calcula el promedio, mediana y desviación estándar de la columna 'precio' en productos.csv",
+      "expected_output_pattern": ["promedio", "mediana", "desviación"],
       "required_tools": ["python_executor", "file_reader"],
       "max_steps": 5,
       "threshold": 0.8
@@ -328,22 +328,22 @@ class BaseTool(ABC):
 ## Prompt Para Iniciar el Proyecto
 
 ```
-Quiero construir un agente de IA autonomo para analisis de datos.
+Quiero construir un agente de IA autónomo para análisis de datos.
 El agente recibe un dataset y una tarea en lenguaje natural, y debe:
 
 1. Leer el archivo de datos (CSV, JSON, Excel)
-2. Analizar los datos (estadisticas descriptivas)
+2. Analizar los datos (estadísticas descriptivas)
 3. Generar visualizaciones (matplotlib/seaborn)
 4. Producir un informe Markdown con hallazgos
 
 Stack: Python 3.12, OpenAI API, Docker (sandbox)
 
 Arquitectura del agente:
-- Patron ReAct (Reasoning + Acting) con function calling de OpenAI
+- Patrón ReAct (Reasoning + Acting) con function calling de OpenAI
 - Herramientas registradas en ToolRegistry
-- Memoria de conversacion y memoria de trabajo separadas
-- Sandbox Docker para ejecutar codigo Python de forma segura
-- CodeValidator para verificar codigo antes de ejecutar
+- Memoria de conversación y memoria de trabajo separadas
+- Sandbox Docker para ejecutar código Python de forma segura
+- CodeValidator para verificar código antes de ejecutar
 
 Estructura deseada:
 - src/agent/core.py con clase DataAnalystAgent
@@ -353,7 +353,7 @@ Estructura deseada:
 - src/sandbox/ con DockerExecutor
 - src/safety/ con CodeValidator
 - src/observability/ con Tracer
-- evals/ con suite de evaluacion
+- evals/ con suite de evaluación
 
 Reglas:
 - Sigue RULES.md, CONTEXTO.md, AGENTS.md
@@ -369,5 +369,5 @@ Reglas:
 
 - [Dominio: Agentes IA](../por-dominio/agentes-ia.md)
 - [Dominio: IA Generativa](../por-dominio/ia-generativa.md)
-- [Guia de Vibe Coding](../docs/guia-vibe-coding.md)
+- [Guía de Vibe Coding](../docs/guia-vibe-coding.md)
 - [Ejemplo: Vibe Coding Avanzado](./vibe-coding-avanzado.md)

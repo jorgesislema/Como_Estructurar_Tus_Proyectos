@@ -1,12 +1,12 @@
 # Networking y Seguridad: DNS, CDN, HTTPS, WAF, Firewalls
 
-Mientras escribes codigo en VSCode, todo funciona en `localhost`. Pero en el mundo real hay DNS, HTTPS, firewalls, CDNs y una capa completa de infraestructura de red que tu aplicacion necesita para ser accesible y segura. Esto es lo que el editor no te muestra.
+Mientras escribes código en VSCode, todo funciona en `localhost`. Pero en el mundo real hay DNS, HTTPS, firewalls, CDNs y una capa completa de infraestructura de red que tu aplicación necesita para ser accesible y segura. Esto es lo que el editor no te muestra.
 
 ---
 
 ## 1. Dominio y DNS
 
-### Como funciona
+### Cómo funciona
 
 Cuando un usuario escribe `tudominio.com` en el navegador:
 
@@ -26,28 +26,28 @@ Registradores recomendados (2024-2025):
 
 | Registrador | Precio .com | DNS incluido | Privacy gratis | Notas |
 |-------------|-------------|--------------|----------------|-------|
-| Cloudflare | Precio de costo | Si | Si | Mejor opcion global |
-| Namecheap | $10-14/ano | Si | Si | Buen soporte |
-| Porkbun | $10/ano | Si | Si | Barato y simple |
-| GoDaddy | $12-20/ano | Si | No (cuesta extra) | Evitar: upsells agresivos |
+| Cloudflare | Precio de costo | Sí | Sí | Mejor opción global |
+| Namecheap | $10-14/ano | Sí | Sí | Buen soporte |
+| Porkbun | $10/ano | Sí | Sí | Barato y simple |
+| GoDaddy | $12-20/ano | Sí | No (cuesta extra) | Evitar: upsells agresivos |
 
 Regla: nunca compres dominio y hosting en el mismo lugar. Si el hosting falla, puedes apuntar el dominio a otro lado en minutos.
 
-### Configuracion de DNS
+### Configuración de DNS
 
 Registros DNS comunes:
 
-| Tipo | Nombre | Valor | Proposito |
+| Tipo | Nombre | Valor | Propósito |
 |------|--------|-------|-----------|
-| A | @ | 192.168.1.100 | IP del servidor (dominio raiz) |
+| A | @ | 192.168.1.100 | IP del servidor (dominio raíz) |
 | A | www | 192.168.1.100 | IP para www.tudominio.com |
 | CNAME | api | tudominio.com | Subdominio api.tudominio.com |
 | CNAME | app | vercel.app | Subdominio apunta a Vercel |
 | MX | @ | aspmx.l.google.com | Servidor de correo |
-| TXT | @ | v=spf1... | Verificacion de email (SPF) |
-| TXT | _acme-challenge | ... | Verificacion de SSL (Let's Encrypt) |
+| TXT | @ | v=spf1... | Verificación de email (SPF) |
+| TXT | _acme-challenge | ... | Verificación de SSL (Let's Encrypt) |
 
-### Patron tipico para proyecto con frontend + API
+### Patrón típico para proyecto con frontend + API
 
 ```
 tudominio.com         -> CNAME -> Vercel/Netlify (frontend)
@@ -60,97 +60,97 @@ api.tudominio.com     -> A      -> IP del VPS (backend API)
 
 ## 2. HTTPS y SSL/TLS
 
-### Por que es obligatorio
+### Por qué es obligatorio
 
 - Navegadores marcan sitios HTTP como "No seguro"
-- APIs externas (OpenAI, Stripe, Google) rechazan requests desde origenes HTTP
+- APIs externas (OpenAI, Stripe, Google) rechazan requests desde orígenes HTTP
 - Los datos viajan encriptados (contraseñas, tarjetas, datos personales)
 - Es gratis (Let's Encrypt)
 
-### Como obtener HTTPS
+### Cómo obtener HTTPS
 
 **Si usas PaaS (Railway, Render, Vercel, Fly.io, Heroku):**
-Automatico. La plataforma gestiona los certificados. No tienes que hacer nada.
+Automático. La plataforma gestiona los certificados. No tienes que hacer nada.
 
 **Si usas VPS:**
 
-Opcion 1: Caddy (recomendado, el mas simple)
+Opción 1: Caddy (recomendado, el más simple)
 ```bash
 # Caddyfile
 tudominio.com {
     reverse_proxy localhost:8000
 }
 ```
-Caddy obtiene y renueva certificados SSL automaticamente. Cero configuracion.
+Caddy obtiene y renueva certificados SSL automáticamente. Cero configuración.
 
-Opcion 2: Nginx + Certbot
-Nginx como reverse proxy + Certbot para certificados Let's Encrypt. Mas configuracion pero mas control.
+Opción 2: Nginx + Certbot
+Nginx como reverse proxy + Certbot para certificados Let's Encrypt. Más configuración pero más control.
 
-Opcion 3: Traefik (si usas Docker)
-Reverse proxy que detecta contenedores automaticamente y les asigna HTTPS.
+Opción 3: Traefik (si usas Docker)
+Reverse proxy que detecta contenedores automáticamente y les asigna HTTPS.
 
 **Si usas Cloudflare:**
-Puedes usar el proxy de Cloudflare que automaticamente provee HTTPS entre el usuario y Cloudflare. Entre Cloudflare y tu servidor puedes usar HTTP (si es seguro en tu red) o HTTPS con certificado de Cloudflare.
+Puedes usar el proxy de Cloudflare que automáticamente provee HTTPS entre el usuario y Cloudflare. Entre Cloudflare y tu servidor puedes usar HTTP (si es seguro en tu red) o HTTPS con certificado de Cloudflare.
 
 ---
 
 ## 3. CDN (Content Delivery Network)
 
-### Que es
+### Qué es
 
-Una red de servidores distribuidos globalmente que almacenan copias de tu contenido estatico (imagenes, CSS, JS, HTML) cerca de los usuarios.
+Una red de servidores distribuidos globalmente que almacenan copias de tu contenido estático (imágenes, CSS, JS, HTML) cerca de los usuarios.
 
 Sin CDN: un usuario en Tokyo descarga una imagen desde tu servidor en Virginia (200ms de latencia).
 Con CDN: el usuario en Tokyo descarga la imagen desde el nodo CDN en Tokyo (5ms de latencia).
 
-### Cuando necesitas CDN
+### Cuándo necesitas CDN
 
-- Tu audiencia es global (usuarios en multiple continentes)
-- Sirves archivos estaticos grandes (imagenes, videos, PDFs)
-- Necesitas proteccion basica contra DDoS
-- Tu sitio es publico (no una app interna)
+- Tu audiencia es global (usuarios en múltiples continentes)
+- Sirves archivos estáticos grandes (imágenes, videos, PDFs)
+- Necesitas protección básica contra DDoS
+- Tu sitio es público (no una app interna)
 
-### Cuando NO necesitas CDN
+### Cuándo NO necesitas CDN
 - API que devuelve JSON (no se cachea bien en CDN)
-- App con solo usuarios locales (todo en un pais)
-- Prototipo o MVP (optimizacion prematura)
+- App con solo usuarios locales (todo en un país)
+- Prototipo o MVP (optimización prematura)
 
 ### Proveedores de CDN
 
 | Proveedor | Precio | Ideal para |
 |-----------|--------|-----------|
-| Cloudflare | Gratis (plan basico) | Todo. La mejor opcion para empezar |
-| AWS CloudFront | Pago por uso | Si ya estas en AWS |
+| Cloudflare | Gratis (plan básico) | Todo. La mejor opción para empezar |
+| AWS CloudFront | Pago por uso | Si ya estás en AWS |
 | Vercel Edge Network | Incluido | Si usas Vercel |
 | Netlify Edge | Incluido | Si usas Netlify |
-| Fastly | Pago por uso | Alto trafico, personalizacion avanzada |
+| Fastly | Pago por uso | Alto tráfico, personalización avanzada |
 | BunnyCDN | Pay-as-you-go | Barato y simple |
 
 ---
 
 ## 4. WAF (Web Application Firewall)
 
-### Que es
+### Qué es
 
-Un firewall que analiza trafico HTTP y bloquea ataques comunes: inyeccion SQL, XSS, CSRF, fuerza bruta, bots maliciosos.
+Un firewall que analiza tráfico HTTP y bloquea ataques comunes: inyección SQL, XSS, CSRF, fuerza bruta, bots maliciosos.
 
-### Cuando necesitas WAF
+### Cuándo necesitas WAF
 
-- Tu aplicacion maneja datos sensibles o pagos
-- Eres objetivo de ataques (proyecto visible publicamente)
+- Tu aplicación maneja datos sensibles o pagos
+- Eres objetivo de ataques (proyecto visible públicamente)
 - Necesitas compliance (PCI DSS, SOC2, HIPAA)
-- Recibes trafico significativo (> 10K requests/dia)
+- Recibes tráfico significativo (> 10K requests/día)
 
 ### Soluciones WAF
 
-| Solucion | Precio | Complejidad |
+| Solución | Precio | Complejidad |
 |----------|--------|-------------|
 | Cloudflare WAF | Gratis (5 reglas) / Pro $20/mes | Baja |
 | AWS WAF | Pago por regla/request | Media |
 | OWASP ModSecurity | Gratis | Alta (auto-gestionado) |
 | Fastly WAF | Pago por uso | Media |
 
-Para el 95% de proyectos: Cloudflare WAF gratuito es suficiente. Activalo desde el dia 1.
+Para el 95% de proyectos: Cloudflare WAF gratuito es suficiente. Actívalo desde el día 1.
 
 ---
 
@@ -158,65 +158,65 @@ Para el 95% de proyectos: Cloudflare WAF gratuito es suficiente. Activalo desde 
 
 El VPS que alquilas viene con puertos abiertos. Si no los cierras, cualquiera puede intentar conectarse.
 
-### Puertos minimos necesarios
+### Puertos mínimos necesarios
 
-| Puerto | Servicio | Recomendacion |
+| Puerto | Servicio | Recomendación |
 |--------|----------|---------------|
-| 22 | SSH | Cambiar a puerto no estandar o usar VPN |
+| 22 | SSH | Cambiar a puerto no estándar o usar VPN |
 | 80 | HTTP | Abierto (redirige a HTTPS) |
 | 443 | HTTPS | Abierto |
 | 5432 | PostgreSQL | CERRADO al mundo. Solo localhost o red interna |
 | 6379 | Redis | CERRADO al mundo. Solo localhost |
 | 27017 | MongoDB | CERRADO al mundo. Solo localhost |
 
-### Reglas basicas de firewall en VPS
+### Reglas básicas de firewall en VPS
 
 1. Solo abrir puertos 80 y 443 al mundo
 2. SSH (22) solo desde tu IP o mediante VPN
-3. Bases de datos solo aceptan conexiones desde localhost o IPs de tu aplicacion
+3. Bases de datos solo aceptan conexiones desde localhost o IPs de tu aplicación
 4. Usar `ufw` (Linux) o el firewall del proveedor cloud para configurarlo
 
 ---
 
 ## 6. VPN y Acceso Seguro
 
-Cuando tu aplicacion crece, necesitas acceder a recursos internos de forma segura:
+Cuando tu aplicación crece, necesitas acceder a recursos internos de forma segura:
 
-- Acceder a la base de datos de produccion para debugging
+- Acceder a la base de datos de producción para debugging
 - Conectarte a servidores de staging
 - Administrar infraestructura
 
 ### Opciones
 
-**Tailscale (recomendado):** VPN mesh basada en WireGuard. Gratis para hasta 100 dispositivos. Instalas el agente en cada servidor y maquina, y crea una red privada entre ellas. La forma mas simple de acceso seguro.
+**Tailscale (recomendado):** VPN mesh basada en WireGuard. Gratis para hasta 100 dispositivos. Instalas el agente en cada servidor y máquina, y crea una red privada entre ellas. La forma más simple de acceso seguro.
 
-**Cloudflare Zero Trust / Tunnel:** Acceso a servicios internos sin exponer puertos publicos. Gratis para hasta 50 usuarios.
+**Cloudflare Zero Trust / Tunnel:** Acceso a servicios internos sin exponer puertos públicos. Gratis para hasta 50 usuarios.
 
-**WireGuard:** VPN tradicional, rapida, pero requiere mas configuracion manual.
+**WireGuard:** VPN tradicional, rápida, pero requiere más configuración manual.
 
 ---
 
-## 7. Secretos y Variables de Entorno en Produccion
+## 7. Secretos y Variables de Entorno en Producción
 
 ### El problema
 
-En local usas `.env`. En produccion necesitas:
+En local usas `.env`. En producción necesitas:
 
-1. No exponer secretos en el codigo fuente
+1. No exponer secretos en el código fuente
 2. No exponer secretos en logs
-3. Rotar secretos periodicamente
+3. Rotar secretos periódicamente
 4. Diferentes secretos para diferentes entornos
-5. Saber quien accedio a que secreto (audit trail)
+5. Saber quién accedió a qué secreto (audit trail)
 
 ### Soluciones por nivel
 
-**Nivel basico (proyecto personal):**
+**Nivel básico (proyecto personal):**
 Variables de entorno del sistema operativo o del gestor de procesos (systemd, Docker env, PaaS dashboard).
 
 **Nivel intermedio (startup):**
 - GitHub Secrets + GitHub Actions (inyecta en CI/CD)
 - Vercel/Railway/Render Environment Variables (panel de la plataforma)
-- Doppler (gestion centralizada de secretos, free tier generoso)
+- Doppler (gestión centralizada de secretos, free tier generoso)
 
 **Nivel avanzado (empresa):**
 - AWS Secrets Manager / Parameter Store
@@ -226,16 +226,16 @@ Variables de entorno del sistema operativo o del gestor de procesos (systemd, Do
 
 ### Reglas de seguridad con secretos
 
-1. **NUNCA** commitear secretos en el codigo fuente
-2. Usar `.env.example` (sin valores reales) para documentar que variables se necesitan
-3. Si accidentalmente commiteaste un secreto, rotalo inmediatamente (cambiarlo en el proveedor)
+1. **NUNCA** commitear secretos en el código fuente
+2. Usar `.env.example` (sin valores reales) para documentar qué variables se necesitan
+3. Si accidentalmente commiteaste un secreto, rótalo inmediatamente (cambiarlo en el proveedor)
 4. Usar `git-secrets` o `detect-secrets` en pre-commit hooks para evitar leaks
 5. Limitar acceso a secretos por necesidad (solo CI/CD y admin)
-6. Auditar quien accede a secretos
+6. Auditar quién accede a secretos
 
 ---
 
-## 8. Checklist de Seguridad Basica (Imprescindible)
+## 8. Checklist de Seguridad Básica (Imprescindible)
 
 ```
 [ ] HTTPS activo (no aceptar HTTP, redirigir a HTTPS)
@@ -243,12 +243,12 @@ Variables de entorno del sistema operativo o del gestor de procesos (systemd, Do
 [ ] SSH solo con clave (no contraseña)
 [ ] Base de datos NO expuesta a internet
 [ ] .env en .gitignore
-[ ] API keys de produccion diferentes a las de desarrollo
+[ ] API keys de producción diferentes a las de desarrollo
 [ ] Dependencias actualizadas (Dependabot/Renovate activo)
 [ ] Rate limiting activo en la API
-[ ] CORS configurado (solo origenes de confianza, no *)
+[ ] CORS configurado (solo orígenes de confianza, no *)
 [ ] Cabeceras de seguridad (HSTS, X-Frame-Options, CSP)
-[ ] Backups automaticos de base de datos
+[ ] Backups automáticos de base de datos
 [ ] Cloudflare (o similar) como proxy delante del servidor
 ```
 
@@ -256,8 +256,8 @@ Variables de entorno del sistema operativo o del gestor de procesos (systemd, Do
 
 ## Referencias Cruzadas
 
-- [Decision de Infraestructura](./decision-infraestructura.md) -- Donde ejecutar
-- [Arquitecturas de Despliegue](./arquitecturas-despliegue.md) -- Como estructurar
-- [Entornos y Stages](./entornos-y-stages.md) -- Separacion de entornos
+- [Decisión de Infraestructura](./decision-infraestructura.md) -- Donde ejecutar
+- [Arquitecturas de Despliegue](./arquitecturas-despliegue.md) -- Cómo estructurar
+- [Entornos y Stages](./entornos-y-stages.md) -- Separación de entornos
 - [Bases de Datos](./bases-datos-almacenamiento.md) -- Almacenamiento seguro
-- [CI/CD y GitOps](./cicd-gitops.md) -- Automatizacion segura
+- [CI/CD y GitOps](./cicd-gitops.md) -- Automatización segura

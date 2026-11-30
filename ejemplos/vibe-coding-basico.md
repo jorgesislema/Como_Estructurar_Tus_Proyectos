@@ -1,6 +1,6 @@
 # Ejemplo: Proyecto Vibe Coding Basico (Nivel 1)
 
-Este es un proyecto de ejemplo para el Nivel 1 de Vibe Coding: un programador principiante que usa IA (ChatGPT, Claude, Cursor) para generar la mayoria del codigo, pero ya entiende conceptos basicos de Git, entornos virtuales y estructura de proyectos.
+Este es un proyecto de ejemplo para el Nivel 1 de Vibe Coding: un programador principiante que usa IA (ChatGPT, Claude, Cursor) para generar la mayoría del código, pero ya entiende conceptos básicos de Git, entornos virtuales y estructura de proyectos.
 
 Proyecto de ejemplo: un generador de resumenes de texto usando la API de OpenAI.
 
@@ -20,7 +20,7 @@ resumidor-ia/
 │   ├── __init__.py
 │   ├── config.py              # Carga variables de entorno
 │   ├── llm.py                 # Cliente de OpenAI
-│   ├── resumidor.py           # Logica de resumen
+│   ├── resumidor.py           # Lógica de resumen
 │   └── utils.py               # Funciones auxiliares
 ├── tests/
 │   ├── __init__.py
@@ -114,9 +114,9 @@ python main.py --archivo texto_largo.txt --max_palabras 100
 resumidor-ia/
 ├── main.py            # Punto de entrada
 ├── src/
-│   ├── config.py      # Configuracion desde .env
+│   ├── config.py      # Configuración desde .env
 │   ├── llm.py         # Cliente OpenAI
-│   ├── resumidor.py   # Logica de resumen
+│   ├── resumidor.py   # Lógica de resumen
 │   └── utils.py       # Utilidades
 ├── prompts/           # Prompts versionados
 └── tests/             # Tests automatizados
@@ -136,16 +136,16 @@ pytest
 
 ## Lenguaje y Estilo
 - Python 3.10+
-- Tipos en todas las funciones (def funcion(x: str) -> int:)
+- Tipos en todas las funciónes (def función(x: str) -> int:)
 - Docstrings en formato Google
-- snake_case para variables, funciones y archivos
+- snake_case para variables, funciónes y archivos
 - PascalCase para clases
 
 ## Arquitectura
 - Separacion de responsabilidades
 - config.py: solo carga variables de entorno
 - llm.py: solo interactua con la API de OpenAI
-- resumidor.py: contiene la logica de resumen
+- resumidor.py: contiene la lógica de resumen
 - main.py: punto de entrada, parseo de argumentos
 
 ## Testing
@@ -218,7 +218,7 @@ if __name__ == "__main__":
 ### src/config.py
 
 ```python
-"""Configuracion de la aplicacion desde variables de entorno."""
+"""Configuración de la aplicación desde variables de entorno."""
 import os
 from dataclasses import dataclass
 from dotenv import load_dotenv
@@ -284,7 +284,7 @@ class OpenAIClient:
 ### src/resumidor.py
 
 ```python
-"""Logica de generacion de resumenes."""
+"""Lógica de generación de resumenes."""
 import asyncio
 from pathlib import Path
 from src.config import Config
@@ -328,10 +328,10 @@ def validar_texto(texto: str) -> bool:
 Eres un asistente especializado en generar resumenes concisos y precisos.
 
 Reglas:
-1. El resumen debe tener un maximo de {max_palabras} palabras.
+1. El resumen debe tener un máximo de {max_palabras} palabras.
 2. El resumen debe estar en idioma {idioma}.
-3. Conserva la informacion mas importante del texto original.
-4. No inventes informacion que no este en el texto.
+3. Conserva la información más importante del texto original.
+4. No inventes información que no este en el texto.
 5. Usa un tono neutral y profesional.
 6. Estructura el resumen en un solo parrafo coherente.
 ```
@@ -438,7 +438,7 @@ Estructura deseada:
 - tests/test_resumidor.py y tests/test_llm.py con pytest
 
 Reglas:
-- Python 3.10+, tipos en todas las funciones
+- Python 3.10+, tipos en todas las funciónes
 - snake_case para todo excepto clases PascalCase
 - Docstrings en formato Google
 - Usar python-dotenv para .env

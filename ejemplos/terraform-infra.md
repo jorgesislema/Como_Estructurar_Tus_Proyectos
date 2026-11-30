@@ -45,7 +45,7 @@ Este ejemplo se centra en estructurar un proyecto Terraform para manejar **múlt
     * Cuenta en un proveedor de nube (ej: AWS, Azure, GCP).
     * Credenciales del proveedor configuradas de forma segura para que Terraform las use (ej: variables de entorno `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`, perfil `aws configure`, etc.).
 2.  **Clonar:** `git clone <URL_DEL_REPO_UNIVERSAL> && cd ejemplos/terraform-infra`
-3.  **Configurar el Backend Remoto:** **¡Paso Manual Inicial!** Antes de ejecutar `terraform init` por primera vez en un entorno, necesitas crear manualmente los recursos para el backend remoto (ej: el bucket S3 y la tabla DynamoDB especificados en `environments/<env>/backend.tf`). Asegúrate de que los nombres sean únicos por entorno.
+3.  **Configurar el Backend Remoto:** **¡Paso Manual Inicial!** Antes de ejecutar `terraform init` por primera vez en un entorno, necesitas crear manualmente los recursos para el backend remoto (ej: el bucket S3 y la tabla DynamoDB específicados en `environments/<env>/backend.tf`). Asegúrate de que los nombres sean únicos por entorno.
 4.  **Navegar al Entorno:** Elige un entorno para trabajar.
     ```bash
     cd environments/dev
@@ -106,7 +106,7 @@ Este ejemplo se centra en estructurar un proyecto Terraform para manejar **múlt
 
 ## Contribuciones a este Ejemplo ✨
 
-Las mejoras a *esta plantilla especifica de Terraform* son bienvenidas. Sigue la guia general (`plantillas/CONTRIBUTING.md`) indicando que tu aporte es para `ejemplos/terraform-infra`.
+Las mejoras a *esta plantilla específica de Terraform* son bienvenidas. Sigue la guía general (`plantillas/CONTRIBUTING.md`) indicando que tu aporte es para `ejemplos/terraform-infra`.
 
 ¡Esperamos que esta estructura te sirva como una base sólida y escalable para gestionar tu infraestructura como código con Terraform! ☁️⚙️
 

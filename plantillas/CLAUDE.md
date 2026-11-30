@@ -1,7 +1,7 @@
 # CLAUDE.md -- Plantilla de Instrucciones para Claude Code
 
-Copiar este archivo como `CLAUDE.md` en la raiz del proyecto.
-Claude Code lo lee automaticamente al iniciar una sesion en el repositorio.
+Copiar este archivo como `CLAUDE.md` en la raíz del proyecto.
+Claude Code lo lee automáticamente al iniciar una sesión en el repositorio.
 
 ---
 
@@ -23,14 +23,14 @@ Claude Code lo lee automaticamente al iniciar una sesion en el repositorio.
 - Base de datos: [PostgreSQL | SQLite | MongoDB | etc.]
 - Estructura: [Clean Architecture | MVC | Vertical Slices]
 
-## Arbol de Carpetas Principal
+## Árbol de Carpetas Principal
 ```
 src/
-├── api/            # [descripcion]
-├── core/           # [descripcion]
-├── domain/         # [descripcion]
-├── infrastructure/ # [descripcion]
-└── services/       # [descripcion]
+├── api/            # [descripción]
+├── core/           # [descripción]
+├── domain/         # [descripción]
+├── infrastructure/ # [descripción]
+└── services/       # [descripción]
 tests/
 ├── unit/
 └── integration/
@@ -38,12 +38,12 @@ tests/
 
 ## Notas para Claude
 - Leer `RULES.md` y `CONTEXTO.md` antes de trabajar en el proyecto
-- No modificar archivos de configuracion sin preguntar
-- Mantener el estilo de codigo consistente con lo existente
-- Siempre verificar que los tests pasan despues de cambios
+- No modificar archivos de configuración sin preguntar
+- Mantener el estilo de código consistente con lo existente
+- Siempre verificar que los tests pasan después de cambios
 - No hacer commits sin autorizacion explicita
 - Usar `[tipos estrictos | TypeScript strict mode]`
-- [async/await para operaciones asincronas]
+- [async/await para operaciones asíncronas]
 
 ## Convenciones del Proyecto
 - Nombres: [snake_case | camelCase]
@@ -57,7 +57,7 @@ tests/
 
 ## Instrucciones de Uso
 
-1. Copiar a `CLAUDE.md` en la raiz del proyecto
+1. Copiar a `CLAUDE.md` en la raíz del proyecto
 2. Completar los valores entre corchetes con el stack real
-3. Agregar comandos especificos del proyecto
+3. Agregar comandos específicos del proyecto
 4. Mantener actualizado cuando cambie el stack o arquitectura

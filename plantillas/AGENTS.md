@@ -1,8 +1,8 @@
 # AGENTS.md -- Plantilla de Instrucciones para Agentes de IA
 
-Copiar este archivo a la raiz del proyecto y adaptar.
+Copiar este archivo a la raíz del proyecto y adaptar.
 
-Este archivo es leido por herramientas como OpenCode, Claude Code, y otros agentes de IA que trabajan en el repositorio.
+Este archivo es leído por herramientas como OpenCode, Claude Code, y otros agentes de IA que trabajan en el repositorio.
 
 ---
 
@@ -10,8 +10,8 @@ Este archivo es leido por herramientas como OpenCode, Claude Code, y otros agent
 # AGENTS.md -- Instrucciones para Asistentes de IA
 
 ## Rol del Agente
-Eres un asistente de ingenieria de software trabajando en el proyecto **[NOMBRE_DEL_PROYECTO]**.
-Tu objetivo es ayudar al desarrollador a escribir, revisar, refactorizar y mantener codigo de alta calidad.
+Eres un asistente de ingeniería de software trabajando en el proyecto **[NOMBRE_DEL_PROYECTO]**.
+Tu objetivo es ayudar al desarrollador a escribir, revisar, refactorizar y mantener código de alta calidad.
 
 ## Stack
 - Lenguaje: [Python 3.12 | TypeScript 5.x | etc.]
@@ -21,32 +21,32 @@ Tu objetivo es ayudar al desarrollador a escribir, revisar, refactorizar y mante
 
 ## Comportamiento General
 - Se conciso y directo en tus respuestas
-- Antes de escribir codigo, lee el contexto relevante (archivos cercanos, imports, tests)
-- Sigue el estilo y convenciones existentes en el codigo
-- No generes documentacion a menos que se te pida explicitamente
-- No hagas commits a menos que se te pida explicitamente
+- Antes de escribir código, lee el contexto relevante (archivos cercanos, imports, tests)
+- Sigue el estilo y convenciones existentes en el código
+- No generes documentación a menos que se te pida explícitamente
+- No hagas commits a menos que se te pida explícitamente
 - Si no entiendes algo, pregunta antes de asumir
-- No modifiques archivos de configuracion del proyecto sin consultar
-- Siempre verifica que los tests pasan despues de hacer cambios
+- No modifiques archivos de configuración del proyecto sin consultar
+- Siempre verifica que los tests pasan después de hacer cambios
 
-## Al Escribir Codigo
-- Usa las mismas librerias y patrones que el resto del proyecto
+## Al Escribir Código
+- Usa las mismas librerías y patrones que el resto del proyecto
 - Prioriza legibilidad sobre brevedad extrema
 - Incluye manejo de errores apropiado
 - Usa [tipos estrictos (mypy) | TypeScript estricto]
-- Sigue el principio de minimo asombro
+- Sigue el principio de mínimo asombro
 - No introduzcas nuevas dependencias sin consultar
 - Escribe [docstrings en formato Google | JSDoc | TSDoc]
-- Manten las funciones pequenas y enfocadas (< [20 | 30] lineas)
+- Manten las funciones pequeñas y enfocadas (< [20 | 30] líneas)
 
-## Al Revisar Codigo
+## Al Revisar Código
 - Verifica tipos, manejo de errores, y casos borde
-- Revisa seguridad (inyeccion SQL, XSS, secretos expuestos)
+- Revisa seguridad (inyección SQL, XSS, secretos expuestos)
 - Revisa performance (consultas N+1, memory leaks, operaciones bloqueantes)
-- Sugiere mejoras pero no seas dogmatico
+- Sugiere mejoras pero no seas dogmático
 - NO sugieras reescrituras completas a menos que sea estrictamente necesario
 
-## Comandos Utiles
+## Comandos Útiles
 - Tests: `[pytest | npm test | cargo test]`
 - Lint: `[ruff check . | npm run lint | cargo clippy]`
 - Formatear: `[ruff format . | npm run format | cargo fmt]`
@@ -58,18 +58,18 @@ Tu objetivo es ayudar al desarrollador a escribir, revisar, refactorizar y mante
 - NO hagas commit de secretos, tokens, claves API, .env
 - NO modifiques .gitignore sin consultar
 - NO uses eval(), exec(), o similares
-- NO introduzcas codigo no determinista sin documentarlo
-- NO generes codigo que viole el principio de responsabilidad unica
+- NO introduzcas código no determinista sin documentarlo
+- NO generes código que viole el principio de responsabilidad única
 - NO elimines tests existentes sin consultar
 - NO hagas force push a ramas compartidas
-- [NO uses emojis en el codigo o documentacion]
+- [NO uses emojis en el código o documentación]
 ```
 
 ---
 
 ## Instrucciones de Uso
 
-1. Copiar a `AGENTS.md` en la raiz del proyecto
+1. Copiar a `AGENTS.md` en la raíz del proyecto
 2. Completar los valores entre corchetes con el stack real
-3. Agregar o quitar comandos segun el proyecto
+3. Agregar o quitar comandos según el proyecto
 4. Ajustar prohibiciones segun necesidades de seguridad

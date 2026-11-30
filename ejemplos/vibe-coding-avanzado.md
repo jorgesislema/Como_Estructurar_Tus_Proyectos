@@ -1,12 +1,12 @@
 # Ejemplo: Proyecto Vibe Coding Avanzado (Nivel 3)
 
-Proyecto de ejemplo para el Nivel 3 de Vibe Coding: ingeniero de software que dirige agentes de IA autonomos usando arquitectura limpia, CI/CD completo, multiples entornos y despliegue profesional.
+Proyecto de ejemplo para el Nivel 3 de Vibe Coding: ingeniero de software que dirige agentes de IA autónomos usando arquitectura limpia, CI/CD completo, múltiples entornos y despliegue profesional.
 
 Proyecto de ejemplo: una API de asesor financiero con IA que analiza gastos, genera reportes y responde preguntas usando RAG.
 
 ---
 
-## Arbol de Carpetas Completo
+## Árbol de Carpetas Completo
 
 ```bash
 asesor-financiero-ia/
@@ -46,13 +46,13 @@ asesor-financiero-ia/
 │   │   └── deps.py                   # Dependencias FastAPI
 │   ├── core/
 │   │   ├── __init__.py
-│   │   ├── security.py              # JWT, autenticacion
+│   │   ├── security.py              # JWT, autenticación
 │   │   ├── exceptions.py            # Excepciones personalizadas
 │   │   └── events.py                # Eventos de ciclo de vida
 │   ├── domain/
 │   │   ├── __init__.py
 │   │   ├── entities.py              # Entidades: Usuario, Gasto, Reporte
-│   │   ├── value_objects.py         # Value Objects: Dinero, Categoria, Periodo
+│   │   ├── value_objects.py         # Value Objects: Dinero, Categoría, Periodo
 │   │   └── repositories.py          # Interfaces de repositorios
 │   ├── infrastructure/
 │   │   ├── __init__.py
@@ -75,17 +75,17 @@ asesor-financiero-ia/
 │   │       └── redis_cache.py
 │   ├── services/
 │   │   ├── __init__.py
-│   │   ├── gastos_service.py       # Logica de gastos
-│   │   ├── reportes_service.py     # Generacion de reportes
+│   │   ├── gastos_service.py       # Lógica de gastos
+│   │   ├── reportes_service.py     # Generación de reportes
 │   │   ├── chat_service.py         # Servicio de chat con IA
-│   │   └── analisis_service.py     # Analisis financiero con LLM
+│   │   └── análisis_service.py     # Análisis financiero con LLM
 │   ├── prompts/
 │   │   ├── __init__.py
 │   │   ├── manager.py
 │   │   └── templates/
 │   │       ├── system/
 │   │       │   ├── asesor_financiero.txt
-│   │       │   ├── analisis_gastos.txt
+│   │       │   ├── análisis_gastos.txt
 │   │       │   └── generador_reporte.txt
 │   │       └── user/
 │   │           ├── pregunta_financiera.txt
@@ -111,7 +111,7 @@ asesor-financiero-ia/
 ├── evals/
 │   ├── test_cases/
 │   │   ├── preguntas_financieras.json
-│   │   └── escenarios_analisis.json
+│   │   └── escenarios_análisis.json
 │   ├── runner.py
 │   └── metrics.py
 ├── alembic/
@@ -152,48 +152,48 @@ asesor-financiero-ia/
 ```markdown
 # Contexto del Proyecto: Asesor Financiero IA
 
-## Descripcion General
-API REST que proporciona analisis financiero personalizado usando inteligencia artificial.
-Los usuarios registran sus gastos, y el sistema genera reportes, detecta patrones de gasto,
-y responde preguntas financieras usando RAG sobre documentacion de educacion financiera.
+## Descripción General
+API REST que proporciona análisis financiero personalizado usando inteligencia artificial.
+Los usuarios registran sus gastos, y el sistema genera reportes, detecta patrónes de gasto,
+y responde preguntas financieras usando RAG sobre documentación de educación financiera.
 
-## Stack Tecnologico
+## Stack Tecnológico
 - **Lenguaje:** Python 3.12
 - **Framework:** FastAPI 0.115+
 - **Base de datos:** PostgreSQL 16 + Redis 7
 - **ORM:** SQLAlchemy 2.0 + Alembic
-- **Validacion:** Pydantic v2
-- **LLMs:** OpenAI (GPT-4o) + Anthropic (Claude Sonnet) via abstraccion propia
+- **Validación:** Pydantic v2
+- **LLMs:** OpenAI (GPT-4o) + Anthropic (Claude Sonnet) via abstracción propia
 - **RAG:** ChromaDB + OpenAI Embeddings
 - **Testing:** Pytest + pytest-asyncio + pytest-cov
 - **CI/CD:** GitHub Actions
 - **Despliegue:** Docker + Kubernetes (AWS EKS)
 - **Monitoreo:** Grafana + Prometheus + Sentry
-- **Gestion de paquetes:** uv
+- **Gestión de paquetes:** uv
 
 ## Arquitectura
 Clean Architecture con cuatro capas:
-1. **api/** - Presentacion: endpoints FastAPI versionados (v1)
-2. **services/** - Aplicacion: casos de uso, orquestacion
+1. **api/** - Presentación: endpoints FastAPI versionados (v1)
+2. **services/** - Aplicación: casos de uso, orquestación
 3. **domain/** - Dominio: entidades, value objects, interfaces de repositorios
 4. **infrastructure/** - Infraestructura: SQLAlchemy, OpenAI, ChromaDB, Redis
 
 Las dependencias siempre apuntan hacia adentro: api -> services -> domain <- infrastructure.
 
 ## Estructura de Carpetas
-(Ver arbol completo arriba)
+(Ver árbol completo arriba)
 
-## Principios de Diseno
+## Principios de Diseño
 - SOLID, especialmente Dependency Inversion (domain define interfaces, infrastructure implementa)
 - CQRS ligero: separar operaciones de lectura y escritura cuando sea necesario
 - Repository pattern para acceso a datos
-- LLM abstraction layer para cambiar de proveedor sin cambiar logica de negocio
+- LLM abstraction layer para cambiar de proveedor sin cambiar lógica de negocio
 
 ## Dependencias Clave
-- FastAPI: framework web asincrono
-- SQLAlchemy 2.0: ORM con soporte asincrono
+- FastAPI: framework web asíncrono
+- SQLAlchemy 2.0: ORM con soporte asíncrono
 - Alembic: migraciones de base de datos
-- Pydantic v2: validacion y serializacion
+- Pydantic v2: validación y serialización
 - OpenAI + Anthropic SDKs: clientes de LLM
 - ChromaDB: vector store para RAG
 - Redis: cache de respuestas de LLM
@@ -201,8 +201,8 @@ Las dependencias siempre apuntan hacia adentro: api -> services -> domain <- inf
 - Tenacity: reintentos con backoff
 
 ## Servicios Externos
-- OpenAI API (GPT-4o para analisis complejo, GPT-4o-mini para consultas simples)
-- Anthropic API (Claude Sonnet para generacion de reportes)
+- OpenAI API (GPT-4o para análisis complejo, GPT-4o-mini para consultas simples)
+- Anthropic API (Claude Sonnet para generación de reportes)
 - PostgreSQL en AWS RDS
 - Redis en AWS ElastiCache
 - Sentry para error tracking
@@ -213,12 +213,12 @@ Ver .env.example. Principales: DATABASE_URL, REDIS_URL, OPENAI_API_KEY, ANTHROPI
 ## Flujo de Trabajo
 1. Crear rama desde main: feat/nombre-feature
 2. Desarrollar siguiendo RULES.md
-3. La IA genera codigo siguiendo este CONTEXTO.md
+3. La IA genera código siguiendo este CONTEXTO.md
 4. Ejecutar tests: pytest
 5. CI: lint -> type-check -> test -> coverage
 6. PR review (humano + agente IA revisor)
-7. Merge -> despliegue automatico a staging
-8. Validacion en staging -> deploy a produccion
+7. Merge -> despliegue automático a staging
+8. Validación en staging -> deploy a producción
 ```
 
 ### AGENTS.md
@@ -227,17 +227,17 @@ Ver .env.example. Principales: DATABASE_URL, REDIS_URL, OPENAI_API_KEY, ANTHROPI
 # AGENTS.md - Asesor Financiero IA
 
 ## Rol
-Eres un asistente de ingenieria de software trabajando en Asesor Financiero IA,
-una API de analisis financiero con inteligencia artificial.
+Eres un asistente de ingeniería de software trabajando en Asesor Financiero IA,
+una API de análisis financiero con inteligencia artificial.
 
 ## Stack y Arquitectura
 - FastAPI + SQLAlchemy 2.0 + PostgreSQL + Redis
 - Clean Architecture: api/ -> services/ -> domain/ <- infrastructure/
 - Ver CONTEXTO.md para el detalle completo
 
-## Al Escribir Codigo
+## Al Escribir Código
 - Usa tipos estrictos (mypy --strict)
-- Sigue el patron repositorio definido en domain/repositories.py
+- Sigue el patrón repositorio definido en domain/repositories.py
 - Usa Pydantic v2 para schemas (model_validate, no .parse_obj)
 - Usa SQLAlchemy 2.0 style (select() en lugar de Model.query)
 - Inyecta dependencias via FastAPI Depends()
@@ -250,7 +250,7 @@ una API de analisis financiero con inteligencia artificial.
 - pytest + pytest-asyncio
 - Usa fixtures de conftest.py
 - Mockea clientes LLM en tests unitarios
-- Usa testcontainers para tests de integracion con DB
+- Usa testcontainers para tests de integración con DB
 - Nombre de tests: test_[modulo]_[funcionalidad]_[escenario]
 
 ## Prohibiciones
@@ -271,8 +271,8 @@ una API de analisis financiero con inteligencia artificial.
 ## Python
 - Python 3.12, tipos estrictos (mypy --strict)
 - Ruff para linting y formato (config en pyproject.toml)
-- Max 100 caracteres por linea
-- Docstrings en formato Google para todas las funciones publicas
+- Máx 100 caracteres por línea
+- Docstrings en formato Google para todas las funciones públicas
 - snake_case: variables, funciones, archivos
 - PascalCase: clases, excepciones
 - UPPER_SNAKE_CASE: constantes
@@ -282,14 +282,14 @@ una API de analisis financiero con inteligencia artificial.
 - Schemas Pydantic en src/schemas/
 - Dependencias en src/api/deps.py
 - Usar async def para todos los endpoints
-- Status codes explicitos (nunca 200 para errores)
+- Status codes explícitos (nunca 200 para errores)
 
 ## Base de Datos
 - SQLAlchemy 2.0 estilo declarativo
 - Modelos en infrastructure/models.py
 - Repositorios implementan interfaces de domain/repositories.py
 - Migraciones con Alembic (alembic revision --autogenerate)
-- Nunca hacer drop en produccion
+- Nunca hacer drop en producción
 
 ## LLMs
 - Usar abstraction layer de infrastructure/llm/
@@ -306,8 +306,8 @@ una API de analisis financiero con inteligencia artificial.
 
 ## CI/CD
 - CI en cada PR: ruff, mypy, pytest, coverage (min 80%)
-- CD: despliegue automatico a staging desde main, a prod con approval
-- Evaluacion de LLM semanal (workflow eval-semanal.yml)
+- CD: despliegue automático a staging desde main, a prod con approval
+- Evaluación de LLM semanal (workflow eval-semanal.yml)
 ```
 
 ### .github/workflows/ci.yml
@@ -501,13 +501,13 @@ Adjunto CONTEXTO.md, RULES.md, y AGENTS.md como referencia.
 
 Tarea: generar la estructura completa del proyecto con:
 1. Todos los directorios y __init__.py
-2. Configuracion de pyproject.toml con dependencias
+2. Configuración de pyproject.toml con dependencias
 3. Dockerfile y docker-compose.yml
 4. Workflows de CI/CD en .github/workflows/
 5. src/config.py con Pydantic Settings
 6. src/main.py con FastAPI app factory
 7. src/core/exceptions.py con excepciones personalizadas
-8. src/domain/entities.py con Usuario, Gasto, Categoria
+8. src/domain/entities.py con Usuario, Gasto, Categoría
 9. src/domain/repositories.py con interfaces abstractas
 10. src/infrastructure/database.py con engine async de SQLAlchemy
 11. src/infrastructure/models.py con modelos ORM
@@ -524,7 +524,7 @@ Usa tipos en todas las funciones, docstrings Google, y async/await consistente.
 
 ## Referencias Cruzadas
 
-- [Guia de Vibe Coding](../docs/guia-vibe-coding.md)
-- [Vibe Coding Basico](./vibe-coding-basico.md)
+- [Guía de Vibe Coding](../docs/guia-vibe-coding.md)
+- [Vibe Coding Básico](./vibe-coding-basico.md)
 - [Dominio Vibe Coding](../por-dominio/vibe-coding.md)
 - [Archivos IA Esenciales](../docs/archivos-ia-esenciales.md)

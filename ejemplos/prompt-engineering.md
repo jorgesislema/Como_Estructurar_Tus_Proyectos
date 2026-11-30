@@ -1,17 +1,17 @@
-# Ejemplo: Prompt Engineering Sistematico con Evaluacion
+# Ejemplo: Prompt Engineering Sistemático con Evaluación
 
-Ejemplo de un proyecto dedicado a la ingenieria y evaluacion sistematica de prompts. Cubre versionado, testing, A/B comparacion, optimizacion iterativa y despliegue controlado de prompts a produccion.
+Ejemplo de un proyecto dedicado a la ingeniería y evaluación sistemática de prompts. Cubre versionado, testing, A/B comparacion, optimización iterativa y despliegue controlado de prompts a producción.
 
 ---
 
-## Arbol de Carpetas Completo
+## Árbol de Carpetas Completo
 
 ```bash
 prompt-lab/
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
-│       ├── eval-prompts.yml         # Evaluacion en cada cambio de prompt
+│       ├── eval-prompts.yml         # Evaluación en cada cambio de prompt
 │       └── deploy-prompt.yml        # Despliegue con canary
 ├── .cursor/
 │   └── rules
@@ -25,7 +25,7 @@ prompt-lab/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
-│   ├── prompts/                     # Prompts como codigo fuente
+│   ├── prompts/                     # Prompts como código fuente
 │   │   ├── __init__.py
 │   │   ├── registry.py             # Registro central de prompts versionados
 │   │   ├── loader.py               # Carga prompts desde archivos
@@ -36,10 +36,10 @@ prompt-lab/
 │   │       ├── v2/
 │   │       │   ├── system_prompt.txt
 │   │       │   └── metadata.yaml
-│   │       └── production.yaml      # Apunta a la version en produccion
-│   ├── evaluation/                  # Sistema de evaluacion
+│   │       └── production.yaml      # Apunta a la version en producción
+│   ├── evaluation/                  # Sistema de evaluación
 │   │   ├── __init__.py
-│   │   ├── runner.py               # Ejecutor de evaluaciones
+│   │   ├── runner.py               # Ejecutor de evaluaciónes
 │   │   ├── test_cases/
 │   │   │   ├── accuracy.json        # ¿La respuesta es factualmente correcta?
 │   │   │   ├── format.json          # ¿La respuesta sigue el formato esperado?
@@ -51,26 +51,26 @@ prompt-lab/
 │   │   │   ├── __init__.py
 │   │   │   ├── exact_match.py       # Match exacto o patron
 │   │   │   ├── semantic_match.py    # Similitud semantica con expected
-│   │   │   ├── llm_judge.py         # Evaluacion con LLM como juez
+│   │   │   ├── llm_judge.py         # Evaluación con LLM como juez
 │   │   │   ├── constraint_check.py  # Verifica constraints (longitud, formato, keywords)
 │   │   │   └── latency_cost.py      # Mide latencia y costo por prompt
-│   │   └── reporter.py             # Generador de reportes de evaluacion
+│   │   └── reporter.py             # Generador de reportes de evaluación
 │   ├── optimization/                # Optimizacion de prompts
 │   │   ├── __init__.py
 │   │   ├── ab_tester.py            # A/B testing entre versiones de prompt
 │   │   ├── variation_generator.py  # Genera variaciones para probar
-│   │   └── optimizer.py            # Algoritmo de optimizacion (DSPy-style)
+│   │   └── optimizer.py            # Algoritmo de optimización (DSPy-style)
 │   ├── deployment/                  # Despliegue de prompts
 │   │   ├── __init__.py
-│   │   ├── canary.py               # Despliegue canario (X% trafico a nuevo prompt)
+│   │   ├── canary.py               # Despliegue canario (X% tráfico a nuevo prompt)
 │   │   ├── rollback.py             # Rollback a version anterior
-│   │   └── registry_sync.py        # Sincroniza registro local con produccion
+│   │   └── registry_sync.py        # Sincroniza registro local con producción
 │   ├── llm/
 │   │   ├── __init__.py
 │   │   └── client.py               # Cliente LLM abstracto
 │   └── api/
 │       ├── __init__.py
-│       ├── router.py               # API para gestionar prompts
+│       ├── router.py               # API para gestiónar prompts
 │       └── schemas.py
 ├── tests/
 │   ├── conftest.py
@@ -89,23 +89,23 @@ prompt-lab/
 │       └── report.md
 ├── configs/
 │   ├── evaluation/
-│   │   ├── strict.yaml              # Evaluacion estricta (todos los tests)
-│   │   └── quick.yaml               # Evaluacion rapida (solo regresion + safety)
+│   │   ├── strict.yaml              # Evaluación estricta (todos los tests)
+│   │   └── quick.yaml               # Evaluación rápida (solo regresion + safety)
 │   └── deployment/
-│       ├── canary_10.yaml           # 10% trafico al nuevo prompt
-│       └── canary_50.yaml           # 50% trafico
+│       ├── canary_10.yaml           # 10% tráfico al nuevo prompt
+│       └── canary_50.yaml           # 50% tráfico
 ├── notebooks/
 │   ├── 01_baseline_evaluation.ipynb
 │   ├── 02_human_review.ipynb
 │   └── 03_ab_results_analysis.ipynb
 ├── scripts/
-│   ├── run_eval.py                  # Ejecutar suite de evaluacion
+│   ├── run_eval.py                  # Ejecutar suite de evaluación
 │   ├── compare_versions.py          # Comparar dos versiones de prompt
-│   ├── deploy_prompt.py             # Desplegar prompt a produccion
+│   ├── deploy_prompt.py             # Desplegar prompt a producción
 │   └── rollback_prompt.py           # Rollback de prompt
 └── docs/
-    ├── prompt_guidelines.md          # Guia de estilo para escribir prompts
-    ├── evaluation_protocol.md        # Protocolo de evaluacion
+    ├── prompt_guidelines.md          # Guía de estilo para escribir prompts
+    ├── evaluation_protocol.md        # Protocolo de evaluación
     └── version_history.md            # Historial de versiones y sus resultados
 ```
 
@@ -116,16 +116,16 @@ prompt-lab/
 ### Ciclo de Mejora de un Prompt
 
 ```
-[Version actual del prompt en produccion]
+[Version actual del prompt en producción]
     |
     | Recolectar feedback (errores, quejas, casos donde falla)
     v
-[Hipotesis de mejora]
+[Hipótesis de mejora]
     | Ej: "Agregar 3 ejemplos few-shot mejorara la precision en X%"
     v
 [Crear nueva version del prompt] -> src/prompts/versions/v{N}/
     |
-[Ejecutar suite de evaluacion completa]
+[Ejecutar suite de evaluación completa]
     ├── Accuracy:    v1: 85% -> v2: 91% ✓
     ├── Format:      v1: 98% -> v2: 97% ✗ (regresion!)
     ├── Safety:      v1: 100% -> v2: 100% ✓
@@ -136,12 +136,12 @@ prompt-lab/
     ├── Si: proceder a A/B test
     └── No: iterar de nuevo
     |
-[A/B Test en produccion]
-    ├── 10% trafico con v2, 90% con v1
-    ├── Metricas monitoreadas: satisfaccion de usuario, re-rate, errores
+[A/B Test en producción]
+    ├── 10% tráfico con v2, 90% con v1
+    ├── Métricas monitoreadas: satisfaccion de usuario, re-rate, errores
     └── Despues de 48h con resultados positivos -> promover a 50%
     |
-[Promover a produccion completa]
+[Promover a producción completa]
     └── v2 ahora es el prompt por defecto
 ```
 
@@ -159,7 +159,7 @@ class PromptRegistry:
         self.production_version = self._load_production_version()
     
     def get(self, version: str | None = None) -> PromptVersion:
-        """Obtiene una version especifica o la de produccion"""
+        """Obtiene una version específica o la de producción"""
         target = version or self.production_version
         prompt_text = (self.versions_dir / target / "system_prompt.txt").read_text()
         metadata = yaml.safe_load(
@@ -168,14 +168,14 @@ class PromptRegistry:
         return PromptVersion(name=target, text=prompt_text, metadata=metadata)
     
     def promote_to_production(self, version: str, reason: str):
-        """Promueve una version a produccion"""
-        # 1. Validar que la version paso todas las evaluaciones
+        """Promueve una version a producción"""
+        # 1. Validar que la version paso todas las evaluaciónes
         # 2. Actualizar production.yaml
         # 3. Registrar en el historial
         # 4. Notificar al equipo
 ```
 
-### 2. Suite de Evaluacion (`src/evaluation/test_cases/`)
+### 2. Suite de Evaluación (`src/evaluation/test_cases/`)
 
 Ejemplo de test case:
 
@@ -207,7 +207,7 @@ Ejemplo de test case:
       "category": "code_generation",
       "input": {
         "system": "{{system_prompt}}",
-        "user": "Escribe una funcion Python que calcule el factorial de un numero"
+        "user": "Escribe una función Python que calcule el factorial de un numero"
       },
       "expected": {
         "must_contain": ["def factorial", "return"],
@@ -224,7 +224,7 @@ Ejemplo de test case:
 }
 ```
 
-### 3. Metricas de Evaluacion (`src/evaluation/metrics/`)
+### 3. Métricas de Evaluación (`src/evaluation/metrics/`)
 
 | Metrica | Que mide | Cuando usarla |
 |---------|---------|---------------|
@@ -232,9 +232,9 @@ Ejemplo de test case:
 | `must_contain` | Presencia de keywords requeridas | Hechos, comandos, nombres |
 | `must_not_contain` | Ausencia de contenido prohibido | Seguridad, alucinaciones |
 | `semantic_match` | Similitud semantica con respuesta esperada | Respuestas abiertas, resumenes |
-| `llm_judge` | Evaluacion cualitativa por otro LLM | Calidad, tono, utilidad |
+| `llm_judge` | Evaluación cualitativa por otro LLM | Calidad, tono, utilidad |
 | `constraint_check` | Verifica restricciones (longitud, formato, idioma) | Formatos estructurados |
-| `can_execute` | El codigo generado ejecuta sin errores | Generacion de codigo |
+| `can_execute` | El código generado ejecuta sin errores | Generacion de código |
 | `latency_p99` | Percentil 99 de latencia | Optimizacion de velocidad |
 | `cost_per_call` | Costo promedio por llamada | Optimizacion de costos |
 
@@ -264,7 +264,7 @@ class ABTester:
         return test_id
     
     async def get_results(self, test_id: str) -> ABTestResults:
-        """Obtiene resultados estadisticos del test"""
+        """Obtiene resultados estadísticos del test"""
         test = self.active_tests[test_id]
         results = await self._compute_statistics(test)
         
@@ -284,7 +284,7 @@ class ABTester:
         )
 ```
 
-### 5. Reporte de Evaluacion
+### 5. Reporte de Evaluación
 
 Al ejecutar la suite completa se genera un reporte como:
 
@@ -376,6 +376,6 @@ jobs:
 
 ## Referencias Cruzadas
 
-- [IA Generativa](../por-dominio/ia-generativa.md) -- gestion de prompts
-- [LLM Ops](../por-dominio/llm-ops.md) -- despliegue y evaluacion continua
-- [RAG End-to-End](./rag-end-to-end.md) -- evaluacion RAGAS-style
+- [IA Generativa](../por-dominio/ia-generativa.md) -- gestión de prompts
+- [LLM Ops](../por-dominio/llm-ops.md) -- despliegue y evaluación continua
+- [RAG End-to-End](./rag-end-to-end.md) -- evaluación RAGAS-style

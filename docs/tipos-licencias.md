@@ -1,6 +1,6 @@
-# Tipos de Licencias de Software: Cual Elegir y Por Que
+# Tipos de Licencias de Software: Cuál Elegir y Por Qué
 
-Elegir una licencia para tu proyecto es una decision legal que afecta quien puede usar, modificar y distribuir tu codigo. Esta guia cubre las licencias mas comunes, cuando usar cada una, y sus implicaciones practicas. No es asesoria legal, es orientacion tecnica.
+Elegir una licencia para tu proyecto es una decisión legal que afecta quién puede usar, modificar y distribuir tu código. Esta guía cubre las licencias más comunes, cuándo usar cada una, y sus implicaciones prácticas. No es asesoría legal, es orientación técnica.
 
 ---
 
@@ -12,8 +12,8 @@ Elegir una licencia para tu proyecto es una decision legal que afecta quien pued
 |---------|-------------|
 | Uso comercial | Se puede usar el software con fines de lucro |
 | Distribucion | Se puede compartir el software con otros |
-| Modificacion | Se puede cambiar el codigo fuente |
-| Uso de patente | Proteccion explicita contra litigios de patentes |
+| Modificación | Se puede cambiar el código fuente |
+| Uso de patente | Protección explícita contra litigios de patentes |
 | Uso privado | Se puede usar sin publicar cambios |
 
 ### Obligaciones comunes en licencias
@@ -23,17 +23,17 @@ Elegir una licencia para tu proyecto es una decision legal que afecta quien pued
 | Incluir copyright | Debes mantener el aviso de copyright original |
 | Incluir licencia | Debes incluir una copia de la licencia con el software |
 | Estado de cambios | Debes documentar los cambios realizados |
-| Divulgar fuente | Debes publicar el codigo fuente de tus modificaciones |
+| Divulgar fuente | Debes publicar el código fuente de tus modificaciones |
 | Misma licencia | Las obras derivadas deben usar la misma licencia (copyleft) |
-| Sin responsabilidad | El autor no se hace responsable por danos |
+| Sin responsabilidad | El autor no se hace responsable por daños |
 
 ---
 
 ## Licencias Permisivas (Pocas Restricciones)
 
-Estas licencias permiten casi cualquier uso, incluyendo software propietario, con minima obligacion.
+Estas licencias permiten casi cualquier uso, incluyendo software propietario, con mínima obligación.
 
-### MIT (Recomendada para la mayoria de proyectos)
+### MIT (Recomendada para la mayoría de proyectos)
 
 **Tipo:** Permisiva
 
@@ -42,10 +42,10 @@ Estas licencias permiten casi cualquier uso, incluyendo software propietario, co
 **Obliga a:** Incluir el aviso de copyright y el texto de la licencia en todas las copias.
 
 **Ideal para:**
-- Proyectos open source que quieres que tengan maxima adopcion
+- Proyectos open source que quieres que tengan máxima adopción
 - Librerias y paquetes (npm, PyPI, crates.io)
 - Proyectos personales que quieres compartir sin restricciones
-- Startups que quieren que su codigo sea usado ampliamente
+- Startups que quieren que su código sea usado ampliamente
 
 **Ejemplos de proyectos que usan MIT:** React, Angular, .NET Core, Rails, jQuery, Node.js, Express.js, Next.js, Laravel.
 
@@ -77,18 +77,18 @@ SOFTWARE.
 
 ### Apache 2.0
 
-**Tipo:** Permisiva con concesion de patentes
+**Tipo:** Permisiva con concesión de patentes
 
-**Permite:** Todo lo de MIT, mas concesion explicita de derechos de patente.
+**Permite:** Todo lo de MIT, más concesión explícita de derechos de patente.
 
 **Obliga a:** Incluir copyright, licencia, aviso de cambios en archivos modificados, y texto de NOTICE si existe.
 
 **Ideal para:**
 - Proyectos empresariales donde las patentes son una preocupacion real
 - Proyectos grandes con multiples contribuidores corporativos
-- Cuando necesitas proteccion explicita contra litigios de patentes
+- Cuando necesitas protección explícita contra litigios de patentes
 
-**Diferencia clave con MIT:** La clausula de patentes. Si contribuyes codigo a un proyecto Apache 2.0, estas otorgando una licencia de patente a los usuarios. Si alguien inicia un litigio de patentes contra el proyecto, pierde su licencia de patente.
+**Diferencia clave con MIT:** La cláusula de patentes. Si contribuyes código a un proyecto Apache 2.0, estás otorgando una licencia de patente a los usuarios. Si alguien inicia un litigio de patentes contra el proyecto, pierde su licencia de patente.
 
 **Ejemplos:** Kubernetes, Android, Swift, Rust (lenguaje), Apache HTTP Server, TensorFlow, Supabase.
 
@@ -99,15 +99,15 @@ SOFTWARE.
 **Variantes:**
 - **BSD 2-Clause:** Como MIT. Dos condiciones: copyright + disclaimer.
 - **BSD 3-Clause:** Anade prohibicion de usar nombres de contribuidores para promocion.
-- **BSD 4-Clause:** Incluye clausula de publicidad (obsoleta, no recomendada).
+- **BSD 4-Clause:** Incluye cláusula de publicidad (obsoleta, no recomendada).
 
 **Ejemplos:** Go (lenguaje), FreeBSD, Nginx, Django, NumPy.
 
 ### ISC
 
-**Tipo:** Equivalente funcional a MIT pero con texto mas corto y simple.
+**Tipo:** Equivalente funcional a MIT pero con texto más corto y simple.
 
-**Ideal para:** Cuando quieres la licencia mas corta posible que sea legalmente equivalente a MIT.
+**Ideal para:** Cuando quieres la licencia más corta posible que sea legalmente equivalente a MIT.
 
 **Ejemplos:** OpenBSD, node-semver, ini.
 
@@ -119,7 +119,7 @@ SOFTWARE.
 
 **Ideal para:** Codigo que quieres dedicar al dominio publico sin ninguna restriccion. Cuestionable en jurisdicciones que no permiten renunciar a derechos morales.
 
-**No recomendada para:** La mayoria de proyectos. MIT o Apache 2.0 son opciones mas seguras y reconocidas.
+**No recomendada para:** La mayoría de proyectos. MIT o Apache 2.0 son opciones más seguras y reconocidas.
 
 ---
 
@@ -133,24 +133,24 @@ Estas licencias requieren que las obras derivadas se distribuyan bajo la misma l
 
 **Permite:** Uso comercial, modificacion, distribucion, uso de patente.
 
-**Obliga a:** Divulgar el codigo fuente de cualquier obra derivada bajo la misma GPL. Si usas codigo GPL en tu proyecto, tu proyecto DEBE ser GPL.
+**Obliga a:** Divulgar el código fuente de cualquier obra derivada bajo la misma GPL. Si usas código GPL en tu proyecto, tu proyecto DEBE ser GPL.
 
 **Ideal para:**
 - Proyectos que quieren garantizar que todas las mejoras permanezcan libres
-- Cuando quieres prevenir que empresas tomen tu codigo y lo hagan propietario
+- Cuando quieres prevenir que empresas tomen tu código y lo hagan propietario
 - Proyectos con fuerte etica de software libre (FSF, GNU)
 
-**No usar si:** Quieres que tu codigo sea usado en software propietario. Las empresas suelen evitar codigo GPL en productos comerciales.
+**No usar si:** Quieres que tu código sea usado en software propietario. Las empresas suelen evitar código GPL en productos comerciales.
 
 **Ejemplos:** Linux kernel, Git, Bash, GIMP, Audacity, Ansible.
 
 ### AGPL (Affero GPL) v3
 
-**Tipo:** Copyleft de red (GPL + clausula de red)
+**Tipo:** Copyleft de red (GPL + cláusula de red)
 
-**Diferencia con GPL:** La GPL se activa al "distribuir" el software. La AGPL se activa al "usar" el software en un servidor de red. Si modificas codigo AGPL y lo usas en tu SaaS, debes publicar tus cambios.
+**Diferencia con GPL:** La GPL se activa al "distribuir" el software. La AGPL se activa al "usar" el software en un servidor de red. Si modificas código AGPL y lo usas en tu SaaS, debes publicar tus cambios.
 
-**Ideal para:** SaaS y servicios web que quieren garantizar que las modificaciones al codigo sean publicas aunque el software nunca se "distribuya" (solo se acceda via web).
+**Ideal para:** SaaS y servicios web que quieren garantizar que las modificaciones al código sean públicas aunque el software nunca se "distribuya" (solo se acceda vía web).
 
 **Ejemplos:** MongoDB (hasta 2018, luego cambio a SSPL), Grafana, MinIO, Mastodon.
 
@@ -158,9 +158,9 @@ Estas licencias requieren que las obras derivadas se distribuyan bajo la misma l
 
 **Tipo:** Copyleft debil
 
-**Diferencia con GPL:** Permite que software propietario "enlace" (link) con librerias LGPL sin tener que liberar su codigo. Solo las modificaciones a la libreria LGPL misma deben ser publicas.
+**Diferencia con GPL:** Permite que software propietario "enlace" (link) con librerías LGPL sin tener que liberar su código. Solo las modificaciones a la librería LGPL misma deben ser públicas.
 
-**Ideal para:** Librerias que quieren proteccion copyleft pero permitiendo uso en software propietario.
+**Ideal para:** Librerías que quieren protección copyleft pero permitiendo uso en software propietario.
 
 **Ejemplos:** Qt (framework), GTK+, FFmpeg, 7-Zip.
 
@@ -168,9 +168,9 @@ Estas licencias requieren que las obras derivadas se distribuyan bajo la misma l
 
 **Tipo:** Copyleft a nivel de archivo
 
-**Diferencia con GPL:** El copyleft aplica solo a los archivos originales con MPL, no a archivos nuevos anadidos. Permite combinar codigo MPL con codigo propietario en el mismo proyecto.
+**Diferencia con GPL:** El copyleft aplica solo a los archivos originales con MPL, no a archivos nuevos añadidos. Permite combinar código MPL con código propietario en el mismo proyecto.
 
-**Ideal para:** Proyectos que quieren proteccion intermedia entre MIT y GPL.
+**Ideal para:** Proyectos que quieren protección intermedia entre MIT y GPL.
 
 **Ejemplos:** Firefox, Thunderbird, Rust (compilador), Servo.
 
@@ -180,9 +180,9 @@ Estas licencias requieren que las obras derivadas se distribuyan bajo la misma l
 
 ### SSPL (Server Side Public License)
 
-**Tipo:** Copyleft extremo, similar a AGPL pero mas fuerte.
+**Tipo:** Copyleft extremo, similar a AGPL pero más fuerte.
 
-**Obliga a:** Liberar no solo el codigo del software, sino TODO el software necesario para operarlo como servicio (gestion de usuarios, monitoreo, backup, etc.).
+**Obliga a:** Liberar no solo el código del software, sino TODO el software necesario para operarlo como servicio (gestión de usuarios, monitoreo, backup, etc.).
 
 **Controversia:** No es considerada open source por la OSI. MongoDB la adopto para prevenir que proveedores cloud ofrezcan MongoDB como servicio sin contribuir.
 
@@ -190,11 +190,11 @@ Estas licencias requieren que las obras derivadas se distribuyan bajo la misma l
 
 ### BUSL (Business Source License)
 
-**Tipo:** Temporalmente restrictiva. El codigo se vuelve open source (usualmente MIT o Apache) despues de un periodo (tipicamente 2-4 anos).
+**Tipo:** Temporalmente restrictiva. El código se vuelve open source (usualmente MIT o Apache) después de un periodo (típicamente 2-4 años).
 
-**Permite:** Uso en produccion, pero NO ofrecer el software como servicio competidor durante el periodo restrictivo.
+**Permite:** Uso en producción, pero NO ofrecer el software como servicio competidor durante el periodo restrictivo.
 
-**Ideal para:** Startups que quieren proteger su ventaja competitiva temporal mientras eventualmente liberan el codigo.
+**Ideal para:** Startups que quieren proteger su ventaja competitiva temporal mientras eventualmente liberan el código.
 
 **Ejemplos:** CockroachDB, Sentry, Materialize, TimescaleDB.
 
@@ -204,7 +204,7 @@ Estas licencias requieren que las obras derivadas se distribuyan bajo la misma l
 
 ### Creative Commons (CC)
 
-Para documentacion, guias, libros y contenido no-codigo.
+Para documentación, guías, libros y contenido no-código.
 
 | Licencia | Uso comercial | Modificaciones | Misma licencia |
 |----------|--------------|----------------|----------------|
@@ -215,9 +215,9 @@ Para documentacion, guias, libros y contenido no-codigo.
 | CC BY-ND | Si | No | No |
 | CC BY-NC-SA | No | Si | Si |
 
-**Recomendaciones para documentacion:**
+**Recomendaciones para documentación:**
 - Documentacion de proyecto open source: CC BY o CC BY-SA
-- Documentacion que quieres maxima difusion: CC0 o dominio publico
+- Documentación que quieres máxima difusión: CC0 o dominio público
 - Guias y tutoriales: CC BY-SA (como Wikipedia)
 
 ---
@@ -225,11 +225,11 @@ Para documentacion, guias, libros y contenido no-codigo.
 ## Arbol de Decision: Que Licencia Elegir
 
 ```
-Pregunta 1: Quieres que tu codigo sea open source?
-  ├── No -> Licencia propietaria (no necesitas elegir de esta guia)
+Pregunta 1: ¿Quieres que tu código sea open source?
+  ├── No -> Licencia propietaria (no necesitas elegir de esta guía)
   └── Si -> Sigue a Pregunta 2
 
-Pregunta 2: Te preocupa que empresas usen tu codigo en productos propietarios?
+Pregunta 2: ¿Te preocupa que empresas usen tu código en productos propietarios?
   ├── No me importa -> MIT o Apache 2.0
   └── Si, quiero evitarlo -> Sigue a Pregunta 3
 
@@ -240,8 +240,8 @@ Pregunta 3: Es una libreria o un servicio/SaaS?
       └── GPL v3 (si se distribuye) o AGPL v3 (si se usa como servicio)
 
 Pregunta adicional: Te preocupan las patentes?
-  ├── Si -> Apache 2.0 (tiene clausula explicita de patentes)
-  └── No -> MIT (mas simple y corta)
+  ├── Si -> Apache 2.0 (tiene cláusula explícita de patentes)
+  └── No -> MIT (más simple y corta)
 ```
 
 ---
@@ -250,13 +250,13 @@ Pregunta adicional: Te preocupan las patentes?
 
 | Tipo de proyecto | Licencia recomendada | Razon |
 |-----------------|---------------------|-------|
-| Libreria o paquete (npm, PyPI) | MIT | Maxima adopcion, minima friccion |
+| Librería o paquete (npm, PyPI) | MIT | Máxima adopción, mínima fricción |
 | Proyecto personal open source | MIT | Simple, universalmente reconocida |
 | Proyecto empresarial open source | Apache 2.0 | Proteccion de patentes |
 | Framework o herramienta | MIT o Apache 2.0 | Maximo alcance |
 | SaaS / Aplicacion web | MIT o AGPL (si quieres copyleft) | Segun filosofia del proyecto |
-| Documentacion y guias | CC BY-SA 4.0 | Permite compartir con atribucion |
-| Startup que protege ventaja temporal | BUSL | Se vuelve MIT en 2-4 anos |
+| Documentación y guías | CC BY-SA 4.0 | Permite compartir con atribución |
+| Startup que protege ventaja temporal | BUSL | Se vuelve MIT en 2-4 años |
 | Proyecto que quiere evitar abuso cloud | AGPL o SSPL | Previene SaaS no contributivo |
 | "No me importa, solo quiero compartir" | MIT | La respuesta por defecto |
 
@@ -264,7 +264,7 @@ Pregunta adicional: Te preocupan las patentes?
 
 ## Como Aplicar una Licencia a tu Proyecto
 
-1. Crea un archivo `LICENSE` (o `LICENSE.txt`, `LICENSE.md`) en la raiz del proyecto.
+1. Crea un archivo `LICENSE` (o `LICENSE.txt`, `LICENSE.md`) en la raíz del proyecto.
 2. Copia el texto completo de la licencia elegida (NO solo el nombre).
 3. Reemplaza `[AÑO]` y `[TITULAR DEL COPYRIGHT]` con tus datos.
 4. Menciona la licencia en tu `README.md`.
@@ -273,27 +273,27 @@ Ejemplo en README.md:
 ```markdown
 ## Licencia
 
-Este proyecto esta licenciado bajo los terminos de la licencia MIT.
-Ver el archivo [LICENSE](LICENSE) para mas detalles.
+Este proyecto está licenciado bajo los términos de la licencia MIT.
+Ver el archivo [LICENSE](LICENSE) para más detalles.
 ```
 
-Alternativamente, en GitHub puedes usar la opcion "Add License" al crear el repositorio.
+Alternativamente, en GitHub puedes usar la opción "Add License" al crear el repositorio.
 
 ---
 
 ## Lo Que NO Cubre una Licencia Open Source
 
-- **Marca registrada:** el nombre y logo de tu proyecto no estan protegidos por la licencia de codigo. Si quieres proteger tu marca, registrala aparte.
+- **Marca registrada:** el nombre y logo de tu proyecto no están protegidos por la licencia de código. Si quieres proteger tu marca, regístrala aparte.
 - **Garantia:** TODAS las licencias open source incluyen un disclaimer "AS IS" (tal cual). No ofrecen garantia. Si alguien usa tu software y pierde datos, no eres responsable.
 - **Soporte:** la licencia no obliga a dar soporte tecnico. Puedes elegir dar soporte (pago o gratuito) aparte.
 - **Contribuciones:** considera agregar un DCO (Developer Certificate of Origin) o CLA (Contributor License Agreement) si tu proyecto es grande.
-- **Datos de usuarios:** una licencia de codigo no cubre privacidad de datos. Para eso necesitas terminos de servicio y politica de privacidad.
+- **Datos de usuarios:** una licencia de código no cubre privacidad de datos. Para eso necesitas términos de servicio y política de privacidad.
 
 ---
 
 ## Referencias Cruzadas
 
-- [Plantilla LICENSE](../plantillas/LICENSE.md) -- guia y textos completos de licencias
+- [Plantilla LICENSE](../plantillas/LICENSE.md) -- guía y textos completos de licencias
 - [Glosario](./glosario.md) -- definiciones de terminos legales y tecnicos
 - [Plantilla README](../plantillas/README.md) -- donde incluir la mencion de licencia
-- [Seguridad de Codigo](./seguridad-codigo.md) -- consideraciones de seguridad en el codigo
+- [Seguridad de Código](./seguridad-codigo.md) -- consideraciones de seguridad en el código

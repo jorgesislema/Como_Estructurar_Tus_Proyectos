@@ -1,12 +1,12 @@
 # Ejemplo: Proyecto de Fine-Tuning de LLM
 
-Ejemplo de estructura de repositorio para un proyecto de fine-tuning de modelos de lenguaje. Cubre el ciclo completo: preparacion de datos, entrenamiento, evaluacion, registro y despliegue del modelo fine-tuned.
+Ejemplo de estructura de repositorio para un proyecto de fine-tuning de modelos de lenguaje. Cubre el ciclo completo: preparación de datos, entrenamiento, evaluación, registro y despliegue del modelo fine-tuned.
 
 Stack: Python 3.12, OpenAI Fine-Tuning API, Hugging Face (datasets, transformers), Weights & Biases (tracking), DVC (datos), MLflow (modelos).
 
 ---
 
-## Arbol de Carpetas Completo
+## Árbol de Carpetas Completo
 
 ```bash
 fine-tuning-llm/
@@ -35,13 +35,13 @@ fine-tuning-llm/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py                  # Pydantic Settings
-│   ├── data/                      # Preparacion de datos
+│   ├── data/                      # Preparación de datos
 │   │   ├── __init__.py
-│   │   ├── collector.py           # Recoleccion de datos de fuentes
-│   │   ├── cleaner.py             # Limpieza y normalizacion
+│   │   ├── collector.py           # Recolección de datos de fuentes
+│   │   ├── cleaner.py             # Limpieza y normalización
 │   │   ├── formatter.py           # Formateo al schema del proveedor
 │   │   ├── splitter.py            # Train/val/test split
-│   │   └── validator.py           # Validacion de schema y calidad
+│   │   └── validator.py           # Validación de schema y calidad
 │   ├── fine_tuning/               # Fine-tuning
 │   │   ├── __init__.py
 │   │   ├── providers/
@@ -50,8 +50,8 @@ fine-tuning-llm/
 │   │   │   ├── openai_ft.py       # OpenAI Fine-Tuning API
 │   │   │   ├── huggingface_ft.py  # Hugging Face (LoRA, QLoRA)
 │   │   │   └── together_ft.py     # Together AI
-│   │   ├── job_manager.py         # Gestion de jobs de FT
-│   │   └── hyperparameters.py     # Configuraciones de HP
+│   │   ├── job_manager.py         # Gestión de jobs de FT
+│   │   └── hyperparameters.py     # Configuraciónes de HP
 │   ├── evaluation/                # Evaluacion
 │   │   ├── __init__.py
 │   │   ├── metrics/
@@ -61,12 +61,12 @@ fine-tuning-llm/
 │   │   │   ├── safety.py          # Toxicity, bias
 │   │   │   └── format_compliance.py
 │   │   ├── runner.py
-│   │   └── reporter.py            # Generacion de reportes
+│   │   └── reporter.py            # Generación de reportes
 │   ├── deployment/                # Despliegue del modelo
 │   │   ├── __init__.py
 │   │   ├── registry.py            # Registro en MLflow / Hugging Face Hub
-│   │   └── deployer.py            # Despliegue a produccion
-│   ├── prompts/                   # Prompts para evaluacion
+│   │   └── deployer.py            # Despliegue a producción
+│   ├── prompts/                   # Prompts para evaluación
 │   │   ├── __init__.py
 │   │   ├── manager.py
 │   │   └── templates/
@@ -83,7 +83,7 @@ fine-tuning-llm/
 │   │   └── test_deployment/
 │   └── integration/
 │       └── test_pipeline_e2e.py
-├── configs/                       # Configuraciones de experimentos
+├── configs/                       # Configuraciónes de experimentos
 │   ├── base.yaml
 │   ├── lora_qwen_7b.yaml
 │   └── full_gpt_4o_mini.yaml
@@ -96,7 +96,7 @@ fine-tuning-llm/
 │   │   ├── val.jsonl
 │   │   └── test.jsonl
 │   └── README.md
-├── evals/                         # Datasets de evaluacion
+├── evals/                         # Datasets de evaluación
 │   ├── test_suites/
 │   │   ├── held_out.jsonl
 │   │   ├── generalization.jsonl
@@ -109,7 +109,7 @@ fine-tuning-llm/
 │   └── exp_003_full_ft/
 ├── models/                        # Punteros a modelos (DVC)
 │   └── README.md
-├── notebooks/                     # Analisis exploratorio
+├── notebooks/                     # Análisis exploratorio
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_error_analysis.ipynb
 │   └── 03_results_visualization.ipynb
@@ -172,10 +172,10 @@ stages:
 
 ---
 
-## Configuracion de Experimento (configs/base.yaml)
+## Configuración de Experimento (configs/base.yaml)
 
 ```yaml
-# Configuracion base de fine-tuning
+# Configuración base de fine-tuning
 
 provider: openai
 base_model: gpt-4o-mini-2024-07-18
@@ -209,7 +209,7 @@ deployment:
 
 ---
 
-## Validacion de Datos (src/data/validator.py)
+## Validación de Datos (src/data/validator.py)
 
 ```python
 """Validador de datasets de fine-tuning."""
@@ -241,12 +241,12 @@ class DatasetValidator:
         self.warnings: list[str] = []
 
     def validate(self) -> bool:
-        """Valida el dataset completo. Devuelve True si es valido."""
+        """Valida el dataset completo. Devuelve True si es válido."""
         examples = self._load_data()
 
         if len(examples) < self.MIN_EXAMPLES:
             self.errors.append(
-                f"Solo {len(examples)} ejemplos. Minimo requerido: {self.MIN_EXAMPLES}"
+                f"Solo {len(examples)} ejemplos. Mínimo requerido: {self.MIN_EXAMPLES}"
             )
 
         if len(examples) > self.MAX_EXAMPLES:
@@ -286,7 +286,7 @@ class DatasetValidator:
                 )
 
     def report(self) -> str:
-        return f"Validacion completada.\nErrores: {len(self.errors)}\nWarnings: {len(self.warnings)}"
+        return f"Validación completada.\nErrores: {len(self.errors)}\nWarnings: {len(self.warnings)}"
 ```
 
 ---
@@ -345,26 +345,26 @@ jobs:
 
 ```
 Quiero crear un pipeline de fine-tuning para modelos de lenguaje.
-Necesito ajustar GPT-4o-mini (o Llama 3.1 8B) para una tarea especifica.
+Necesito ajustar GPT-4o-mini (o Llama 3.1 8B) para una tarea específica.
 
 El proyecto debe cubrir el ciclo completo:
-- Preparacion de datos (limpieza, formateo, split)
-- Validacion automatica del dataset
-- Envio de jobs de fine-tuning a OpenAI API o Hugging Face
+- Preparación de datos (limpieza, formateo, split)
+- Validación automática del dataset
+- Envío de jobs de fine-tuning a OpenAI API o Hugging Face
 - Evaluacion del modelo resultante (accuracy, quality, safety)
 - Registro en Hugging Face Hub
-- Despliegue a produccion
+- Despliegue a producción
 
 Stack: Python 3.12, OpenAI API, Hugging Face, W&B, DVC, MLflow
 
 Estructura deseada:
 - src/data/ con collector, cleaner, formatter, splitter, validator
-- src/fine_tuning/ con abstraccion de proveedores (OpenAI, HF, Together)
-- src/evaluation/ con metricas y LLM-as-judge
+- src/fine_tuning/ con abstracción de proveedores (OpenAI, HF, Together)
+- src/evaluation/ con métricas y LLM-as-judge
 - src/deployment/ con registro y despliegue
-- configs/ con archivos YAML de configuracion de experimentos
+- configs/ con archivos YAML de configuración de experimentos
 - data/ con DVC para versionado de datasets
-- evals/ con datasets de evaluacion
+- evals/ con datasets de evaluación
 - notebooks/ para analisis exploratorio
 - Workflows CI/CD: validate-dataset, fine-tune, eval-model
 
@@ -379,4 +379,4 @@ Usa tipos estrictos, async/await, Pydantic v2, manejo de errores robusto.
 - [Dominio: LLM Ops](../por-dominio/llm-ops.md)
 - [Dominio: IA Generativa](../por-dominio/ia-generativa.md)
 - [Dominio: MLOps](../por-dominio/ml-ops.md)
-- [Guia de Vibe Coding](../docs/guia-vibe-coding.md)
+- [Guía de Vibe Coding](../docs/guia-vibe-coding.md)

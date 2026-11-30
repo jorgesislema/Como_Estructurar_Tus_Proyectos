@@ -1,6 +1,6 @@
 # .gitignore Completo -- Plantilla Unificada
 
-Esta es una plantilla de .gitignore exhaustiva que cubre practicamente todos los casos. Copiar las secciones que apliquen a tu proyecto.
+Esta es una plantilla de .gitignore exhaustiva que cubre prácticamente todos los casos. Copiar las secciones que apliquen a tu proyecto.
 
 ---
 
@@ -9,7 +9,7 @@ Esta es una plantilla de .gitignore exhaustiva que cubre practicamente todos los
 # .gitignore -- Plantilla Unificada
 # =============================================================================
 # Copiar solo las secciones que aplican a tu proyecto.
-# Regla general: si es generado, cache, secreto o especifico de maquina, va aqui.
+# Regla general: si es generado, cache, secreto o específico de máquina, va aquí.
 # =============================================================================
 
 # === Secretos y Credenciales (CRITICO) ===
@@ -241,5 +241,5 @@ crash.*.log
 
 1. Copiar el bloque completo a `.gitignore`
 2. Eliminar secciones que no apliquen a tu proyecto
-3. Agregar patrones especificos de tu proyecto si es necesario
-4. Para proyectos con datos grandes, considerar DVC o Git LFS en lugar de gitignore para datos (asi los versionas)
+3. Agregar patrones específicos de tu proyecto si es necesario
+4. Para proyectos con datos grandes, considerar DVC o Git LFS en lugar de gitignore para datos (así los versionas)

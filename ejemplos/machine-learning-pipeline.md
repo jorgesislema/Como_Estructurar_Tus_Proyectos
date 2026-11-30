@@ -35,7 +35,7 @@ Esta estructura separa claramente el código, los datos, los modelos, la configu
 * **`src/ml_pipeline/`**: Código fuente Python modularizado. Cada script principal aquí (`make_dataset.py`, `train_model.py`, etc.) corresponde idealmente a una etapa definida en `dvc.yaml`.
 * **`notebooks/`**: Para exploración y análisis inicial. ¡Evita poner lógica crítica de producción aquí! Transfiere el código útil a `src/`.
 * **`tests/`**: Pruebas unitarias y de integración para el código en `src/`.
-* **`dvc.yaml`**: **Archivo Central del Pipeline.** Define las etapas (stages) del flujo de trabajo (ej: `process_data`, `train`, `evaluate`). Cada etapa especifica:
+* **`dvc.yaml`**: **Archivo Central del Pipeline.** Define las etapas (stages) del flujo de trabajo (ej: `process_data`, `train`, `evaluate`). Cada etapa específica:
     * `cmd`: El comando a ejecutar (ej: `python src/ml_pipeline/models/train_model.py`).
     * `deps`: Dependencias (scripts, datos de entrada).
     * `outs`: Salidas (datos procesados, modelos). DVC las cachea.
@@ -105,7 +105,7 @@ Esta estructura separa claramente el código, los datos, los modelos, la configu
 
 ## Contribuciones a este Ejemplo ✨
 
-Las mejoras a *esta plantilla especifica* son bienvenidas. Sigue la guia general (`plantillas/CONTRIBUTING.md`) indicando que tu aporte es para `ejemplos/machine-learning-pipeline`.
+Las mejoras a *esta plantilla específica* son bienvenidas. Sigue la guía general (`plantillas/CONTRIBUTING.md`) indicando que tu aporte es para `ejemplos/machine-learning-pipeline`.
 
 ¡Esperamos que esta estructura te ayude a construir pipelines de ML más robustos y reproducibles! 🤖📈
 

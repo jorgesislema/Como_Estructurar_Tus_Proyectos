@@ -1,6 +1,6 @@
 # Ejemplos de Despliegue por Plataforma: VPS, PaaS, Edge y Cloud
 
-Esta guia complementa los docs de infraestructura con estructuras de referencia para diferentes escenarios de despliegue, incluyendo los archivos y configuraciones necesarios en cada caso.
+Esta guía complementa los docs de infraestructura con estructuras de referencia para diferentes escenarios de despliegue, incluyendo los archivos y configuraciónes necesarios en cada caso.
 
 ---
 
@@ -20,7 +20,7 @@ mi-proyecto/
 │   └── Dockerfile.worker           # Worker separado (si aplica)
 ├── docker-compose.yml              # Desarrollo local
 ├── docker-compose.prod.yml         # Produccion en VPS
-├── Caddyfile                       # Reverse proxy + HTTPS automatico
+├── Caddyfile                       # Reverse proxy + HTTPS automático
 ├── scripts/
 │   ├── deploy.sh                   # Script de deploy
 │   └── backup-db.sh                # Backup de base de datos
@@ -33,7 +33,7 @@ mi-proyecto/
 
 **Archivos clave para el VPS:**
 
-**Caddyfile (reverse proxy + HTTPS automatico):**
+**Caddyfile (reverse proxy + HTTPS automático):**
 ```
 tudominio.com {
     reverse_proxy app:8000
@@ -44,13 +44,13 @@ api.tudominio.com {
 }
 ```
 
-**docker-compose.prod.yml (estructura, no codigo):**
+**docker-compose.prod.yml (estructura, no código):**
 ```yaml
-# Estructura conceptual del docker-compose de produccion:
-# - Servicio app: tu aplicacion
+# Estructura conceptual del docker-compose de producción:
+# - Servicio app: tu aplicación
 # - Servicio db: PostgreSQL (sin exponer puerto al exterior)
 # - Servicio redis: cache
-# - Servicio caddy: reverse proxy con HTTPS automatico
+# - Servicio caddy: reverse proxy con HTTPS automático
 # - Red interna entre servicios
 # - Volumenes persistentes para DB y uploads
 # - Healthchecks en cada servicio
@@ -58,8 +58,8 @@ api.tudominio.com {
 
 **Lo que NO debes hacer en el VPS:**
 - Exponer PostgreSQL a internet (solo red interna de Docker)
-- Usar HTTP en produccion (Caddy lo resuelve solo)
-- No tener backups automaticos de la base de datos
+- Usar HTTP en producción (Caddy lo resuelve solo)
+- No tener backups automáticos de la base de datos
 - Almacenar uploads en el sistema de archivos del contenedor (usa volumen)
 
 ---
@@ -87,13 +87,13 @@ mi-proyecto/
 └── README.md
 ```
 
-**Caracteristicas del despliegue en PaaS:**
+**Características del despliegue en PaaS:**
 - La plataforma detecta el lenguaje/framework automaticamente
-- Build y deploy automatico al pushear a main
-- Escala manual o automatico
+- Build y deploy automático al pushear a main
+- Escala manual o automático
 - Variables de entorno en el dashboard de la plataforma
 - Base de datos como servicio adjunto (o externo)
-- HTTPS automatico
+- HTTPS automático
 - Previsualizacion de PRs en algunas plataformas
 
 **Estrategia para multiples servicios en PaaS:**
@@ -106,7 +106,7 @@ Si necesitas API + Worker + Frontend:
 
 ## 3. Despliegue en Serverless (AWS Lambda + API Gateway)
 
-**Perfil:** Trafico impredecible, presupuesto minimo cuando no hay uso.
+**Perfil:** Trafico impredecible, presupuesto mínimo cuando no hay uso.
 
 **Estructura del proyecto para serverless:**
 
@@ -128,7 +128,7 @@ mi-proyecto/
 │   │   └── requirements.txt
 │   ├── worker/                     # Lambda para procesamiento
 │   │   └── handler.py
-│   └── shared/                     # Codigo compartido entre lambdas
+│   └── shared/                     # Código compartido entre lambdas
 │       └── utils.py
 ├── layers/                         # Lambda Layers (dependencias compartidas)
 │   └── requirements.txt
@@ -141,10 +141,10 @@ mi-proyecto/
 
 **Consideraciones serverless:**
 - Cold start: la primera llamada tras inactividad tarda mas
-- Tiempo maximo: 15 min (900s) en Lambda
-- Tamanio maximo: 250MB descomprimido (usa layers para dependencias)
+- Tiempo máximo: 15 min (900s) en Lambda
+- Tamaño máximo: 250MB descomprimido (usa layers para dependencias)
 - Concurrencia maxima por defecto: 1000 (solicitable a 10s de miles)
-- Variables de entorno: maximo 4KB total
+- Variables de entorno: máximo 4KB total
 - /tmp: 512MB a 10GB de almacenamiento efimero (no persiste entre invocaciones)
 
 ---
@@ -176,7 +176,7 @@ mi-proyecto/
 
 **Limitaciones del edge (importante saberlo antes de elegirlo):**
 - No tienes acceso al sistema de archivos (solo KV, R2, D1)
-- No todas las librerias de Node.js funcionan (sin natives)
+- No todas las librerias de Node.js funciónan (sin natives)
 - Tiempo de CPU limitado (10-50ms para Workers gratis, 30s para paid)
 - Memoria limitada (128MB)
 - Las bases de datos tradicionales (PostgreSQL) requieren conexion HTTP, no TCP directo
@@ -185,15 +185,15 @@ mi-proyecto/
 
 ## 5. Despliegue de Proyecto con IA en Produccion
 
-**Perfil especifico:** Aplicacion que usa LLMs, embeddings, RAG.
+**Perfil específico:** Aplicacion que usa LLMs, embeddings, RAG.
 
-**Consideraciones unicas de IA en produccion:**
+**Consideraciones unicas de IA en producción:**
 
 **Estructura de deployment:**
 ```
 ├── api/                            # API principal (FastAPI, Next.js)
 │   └── se despliega en Railway/Fly.io/ECS
-├── worker-ia/                      # Procesamiento LLM asincrono (colas)
+├── worker-ia/                      # Procesamiento LLM asíncrono (colas)
 │   └── se despliega en Railway/Fly.io/ECS (escala con cola)
 ├── vector-store/                   # Base de datos vectorial
 │   └── pgvector en Supabase, o Pinecone, o ChromaDB
@@ -202,7 +202,7 @@ mi-proyecto/
 └── monitoring/                     # LangFuse o Helicone para tracing de LLM
 ```
 
-**Decisiones clave para produccion con IA:**
+**Decisiones clave para producción con IA:**
 
 | Componente | Opcion simple | Opcion escalable |
 |-----------|---------------|-----------------|
@@ -220,24 +220,24 @@ mi-proyecto/
 ```
 Pre-deploy:
 [ ] Variables de entorno configuradas en la plataforma (no en archivos)
-[ ] API keys de produccion son diferentes a las de desarrollo
-[ ] Base de datos tiene backups automaticos configurados
+[ ] API keys de producción son diferentes a las de desarrollo
+[ ] Base de datos tiene backups automáticos configurados
 [ ] Migraciones de BD ejecutadas en staging y validadas
-[ ] DEBUG=false en produccion
+[ ] DEBUG=false en producción
 [ ] Rate limiting configurado
-[ ] CORS restringido a origenes de produccion
+[ ] CORS restringido a orígenes de producción
 [ ] .env en .gitignore (verificado)
 [ ] Dependencias sin vulnerabilidades conocidas (pip-audit / npm audit)
 
 Deploy:
 [ ] Deploy a staging primero
 [ ] Smoke tests post-deploy en staging
-[ ] Si staging OK, deploy a produccion
-[ ] Smoke tests en produccion inmediatamente despues del deploy
+[ ] Si staging OK, deploy a producción
+[ ] Smoke tests en producción inmediatamente después del deploy
 
 Post-deploy:
 [ ] Health check de la API responde 200
-[ ] Funcionalidad critica funciona (login, feature principal)
+[ ] Funcionalidad critica funcióna (login, feature principal)
 [ ] Logs muestran actividad normal (sin errores nuevos)
 [ ] Metricas en rango normal (latencia, errores, CPU)
 [ ] Costos dentro del presupuesto diario estimado
@@ -245,7 +245,7 @@ Post-deploy:
 Rollback (si algo falla):
 [ ] Revertir commit en GitHub/GitLab
 [ ] Pipeline de CD ejecuta deploy de la version anterior
-[ ] Verificar que todo vuelve a funcionar
+[ ] Verificar que todo vuelve a funciónar
 [ ] Investigar que fallo ANTES de reintentar el deploy
 ```
 

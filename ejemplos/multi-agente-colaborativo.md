@@ -1,12 +1,12 @@
 # Ejemplo: Sistema Multi-Agente Colaborativo
 
-Ejemplo de un sistema donde multiples agentes de IA especializados colaboran para resolver tareas complejas. Un orquestador descompone la tarea, asigna sub-tareas a agentes especialistas, y sintetiza los resultados.
+Ejemplo de un sistema donde múltiples agentes de IA especializados colaboran para resolver tareas complejas. Un orquestador descompone la tarea, asigna sub-tareas a agentes especialistas, y sintetiza los resultados.
 
-Proyecto de ejemplo: equipo de desarrollo de software con IA donde un agente escribe codigo, otro lo revisa, y un tercero escribe los tests.
+Proyecto de ejemplo: equipo de desarrollo de software con IA donde un agente escribe código, otro lo revisa, y un tercero escribe los tests.
 
 ---
 
-## Arbol de Carpetas Completo
+## Árbol de Carpetas Completo
 
 ```bash
 devteam-ia/
@@ -48,7 +48,7 @@ devteam-ia/
 │   │   │   ├── agent.py
 │   │   │   └── prompts/
 │   │   │       └── developer_system.txt
-│   │   ├── reviewer/                 # Agente revisor de codigo
+│   │   ├── reviewer/                 # Agente revisor de código
 │   │   │   ├── __init__.py
 │   │   │   ├── agent.py
 │   │   │   └── prompts/
@@ -58,16 +58,16 @@ devteam-ia/
 │   │       ├── agent.py
 │   │       └── prompts/
 │   │           └── tester_system.txt
-│   ├── communication/                 # Comunicacion entre agentes
+│   ├── communication/                 # Comunicación entre agentes
 │   │   ├── __init__.py
 │   │   ├── message_bus.py            # Bus de mensajes central (Redis pub/sub o in-memory)
 │   │   ├── message.py                # Estructura de mensajes entre agentes
-│   │   ├── protocols.py              # Protocolos de comunicacion
+│   │   ├── protocols.py              # Protocolos de comunicación
 │   │   └── handoffs.py              # Transferencia de tareas entre agentes
 │   ├── shared/                        # Recursos compartidos
 │   │   ├── __init__.py
 │   │   ├── blackboard.py             # Pizarra compartida (memoria del equipo)
-│   │   ├── code_repository.py        # Repositorio de codigo (archivos, git)
+│   │   ├── code_repository.py        # Repositorio de código (archivos, git)
 │   │   ├── task_queue.py             # Cola de tareas pendientes
 │   │   └── knowledge_base.py         # Base de conocimiento compartida
 │   ├── llm/                           # Capa LLM (compartida por todos los agentes)
@@ -76,7 +76,7 @@ devteam-ia/
 │   └── observability/
 │       ├── __init__.py
 │       ├── agent_tracer.py           # Trazas de actividad de cada agente
-│       ├── team_metrics.py           # Metricas de equipo (velocidad, calidad)
+│       ├── team_metrics.py           # Métricas de equipo (velocidad, calidad)
 │       └── dashboard.py              # Dashboard de actividad del equipo
 ├── tests/
 │   ├── conftest.py
@@ -86,7 +86,7 @@ devteam-ia/
 │   │   └── test_message_bus.py
 │   └── integration/
 │       ├── test_agent_communication.py
-│       ├── test_full_workflow.py      # Test e2e: tarea -> codigo + tests + review
+│       ├── test_full_workflow.py      # Test e2e: tarea -> código + tests + review
 │       └── test_handoff.py
 ├── evals/
 │   ├── tasks/
@@ -95,7 +95,7 @@ devteam-ia/
 │   │   └── bug_fix.json              # Correccion de bug
 │   ├── metrics.py
 │   └── runner.py
-├── sandbox/                           # Sandbox Docker para ejecutar codigo
+├── sandbox/                           # Sandbox Docker para ejecutar código
 │   ├── Dockerfile.sandbox
 │   └── executor.py
 ├── scripts/
@@ -103,7 +103,7 @@ devteam-ia/
 │   └── run_evals.py
 └── docs/
     ├── agents.md                      # Descripcion de cada agente
-    ├── communication_protocol.md      # Protocolo de comunicacion
+    ├── communication_protocol.md      # Protocolo de comunicación
     └── workflows.md                   # Flujos de trabajo del equipo
 ```
 
@@ -115,10 +115,10 @@ devteam-ia/
 [Usuario] -> "Crea un endpoint de usuarios con FastAPI"
     |
 [Orquestador - Task Decomposer]
-    ├── Sub-tarea 1: Disenar el modelo de datos y API schema
-    ├── Sub-tarea 2: Implementar el endpoint con validacion
-    ├── Sub-tarea 3: Escribir tests unitarios y de integracion
-    └── Sub-tarea 4: Revisar codigo final
+    ├── Sub-tarea 1: Diseñar el modelo de datos y API schema
+    ├── Sub-tarea 2: Implementar el endpoint con validación
+    ├── Sub-tarea 3: Escribir tests unitarios y de integración
+    └── Sub-tarea 4: Revisar código final
     |
 [Agent Dispatcher]
     ├── Sub-tarea 1 -> Agente Arquitecto
@@ -128,9 +128,9 @@ devteam-ia/
     |
 [Todos los agentes comparten Blackboard]
     ├── Arquitecto escribe: schema propuesto en la pizarra
-    ├── Desarrollador lee: schema de la pizarra, escribe: implementacion
-    ├── Tester lee: implementacion, escribe: tests y cobertura
-    └── Revisor lee: implementacion + tests, escribe: feedback
+    ├── Desarrollador lee: schema de la pizarra, escribe: implementación
+    ├── Tester lee: implementación, escribe: tests y cobertura
+    └── Revisor lee: implementación + tests, escribe: feedback
     |
 [Result Synthesizer]
     └── Compila todos los resultados en un PR o respuesta final
@@ -178,13 +178,13 @@ class Orchestrator:
 
 Cada agente tiene su propio system prompt optimizado para su rol:
 
-**Agente Arquitecto:** disena schemas, modelos de datos, estructura de archivos, patrones a usar. No escribe implementacion.
+**Agente Arquitecto:** disena schemas, modelos de datos, estructura de archivos, patrones a usar. No escribe implementación.
 
-**Agente Desarrollador:** implementa codigo siguiendo el diseno del arquitecto. Escribe codigo funcional, con tipos, manejo de errores.
+**Agente Desarrollador:** implementa código siguiendo el diseño del arquitecto. Escribe código funcional, con tipos, manejo de errores.
 
-**Agente Tester:** escribe tests basados en la implementacion. Cubre casos felices, casos borde, errores esperados.
+**Agente Tester:** escribe tests basados en la implementación. Cubre casos felices, casos borde, errores esperados.
 
-**Agente Revisor:** revisa el codigo contra RULES.md y estandares del proyecto. Senala bugs, mejoras, violaciones de estandar.
+**Agente Revisor:** revisa el código contra RULES.md y estándares del proyecto. Senala bugs, mejoras, violaciones de estandar.
 
 ### 3. Pizarra Compartida (`src/shared/blackboard.py`)
 
@@ -222,12 +222,12 @@ Ejemplo de uso:
 ```
 Arquitecto: write("design/api_schema", {...})
 Desarrollador: read("design/api_schema") -> espera a que exista o recibe notificacion
-Desarrollador: write("implementation/user_endpoint.py", codigo)
+Desarrollador: write("implementation/user_endpoint.py", código)
 Tester: read("implementation/user_endpoint.py") -> escribe tests
 Revisor: read("implementation/") y read("tests/") -> escribe feedback
 ```
 
-### 4. Comunicacion entre Agentes (`src/communication/`)
+### 4. Comunicación entre Agentes (`src/communication/`)
 
 **Mensajes:**
 ```python
@@ -250,29 +250,29 @@ class MessageBus:
 **Handoffs (transferencia de tareas):**
 Cuando un agente necesita pasar el control a otro:
 ```
-Desarrollador: "Termine la implementacion, handoff a Tester"
+Desarrollador: "Termine la implementación, handoff a Tester"
 Tester: "Recibido, empezando tests"
 ```
 
-**Patrones de comunicacion:**
+**Patrones de comunicación:**
 - Directa: agente A envia a agente B
 - Broadcast: un agente notifica a todos
 - Suscripcion: un agente se suscribe a eventos de otro
 - Request-Response: un agente pregunta y espera respuesta
 
-### 5. Metricas de Equipo (`src/observability/team_metrics.py`)
+### 5. Métricas de Equipo (`src/observability/team_metrics.py`)
 
 ```
-Metricas por agente:
+Métricas por agente:
 ├── Tareas completadas
 ├── Tiempo promedio por tarea
 ├── Tasa de revisiones aceptadas (desarrollador)
 ├── Bugs encontrados post-revision (revisor)
 ├── Cobertura de tests generada (tester)
 
-Metricas de equipo:
+Métricas de equipo:
 ├── Tiempo total para completar una tarea compleja
-├── Tasa de re-trabajo (cuantas veces se rechaza codigo)
+├── Tasa de re-trabajo (cuantas veces se rechaza código)
 ├── Cuellos de botella (que agente es el mas lento)
 ├── Calidad final (bugs encontrados en tests E2E)
 ```
@@ -282,15 +282,15 @@ Metricas de equipo:
 ## Flujo de una Tarea Completa
 
 ```
-Tarea: "Agregar autenticacion JWT al proyecto FastAPI existente"
+Tarea: "Agregar autenticación JWT al proyecto FastAPI existente"
 
 [Orquestador descompone]
 Sub-tareas detectadas:
-  1. Disenar modelo de usuario y schema de auth (Arquitecto)
+  1. Diseñar modelo de usuario y schema de auth (Arquitecto)
   2. Implementar endpoint de login y registro (Desarrollador)
-  3. Implementar middleware de autenticacion JWT (Desarrollador)
+  3. Implementar middleware de autenticación JWT (Desarrollador)
   4. Escribir tests de auth (Tester) -- depende de 2 y 3
-  5. Revisar todo el codigo (Revisor) -- depende de 4
+  5. Revisar todo el código (Revisor) -- depende de 4
 
 [Stage 1 - Paralelo]
   Agente Arquitecto:
@@ -303,7 +303,7 @@ Sub-tareas detectadas:
     - Lee "design/auth_schema" de la pizarra
     - Implementa auth.py, security.py, dependencies.py
     - Escribe en Blackboard: "implementation/auth/"
-    - Notifica: "implementacion lista para tests"
+    - Notifica: "implementación lista para tests"
   
 [Stage 3 - Paralelo]
   Agente Tester:
@@ -314,16 +314,16 @@ Sub-tareas detectadas:
     - Escribe en Blackboard: "tests/auth/"
   
   Agente Revisor (se activa al recibir notificacion):
-    - Lee implementacion + tests
+    - Lee implementación + tests
     - Verifica contra RULES.md
-    - Encuentra: falta validacion de email unico en registro
+    - Encuentra: falta validación de email único en registro
     - Escribe feedback en Blackboard: "review/auth_feedback"
   
 [Stage 4 - Correccion]
   Agente Desarrollador:
     - Lee feedback del revisor
-    - Agrega validacion de email unico
-    - Actualiza implementacion
+    - Agrega validación de email único
+    - Actualiza implementación
     - Notifica al revisor
   
 [Stage 5 - Verificacion final]
@@ -333,7 +333,7 @@ Sub-tareas detectadas:
     - Marca tarea como completada
 
 [Result Synthesizer]
-  - Compila: schema + implementacion + tests + resultado de revision
+  - Compila: schema + implementación + tests + resultado de revision
   - Genera resumen: "Auth JWT implementada. 3 endpoints. 12 tests. Cobertura 94%. Revisada y aprobada."
 ```
 
@@ -345,18 +345,18 @@ Sub-tareas detectadas:
 Quiero construir un sistema multi-agente donde un equipo de agentes de IA colabore en tareas de desarrollo de software.
 
 Agentes requeridos:
-1. ARQUITECTO: disena schemas, modelos, estructura. Lee CONTEXTO.md. No escribe implementacion.
-2. DESARROLLADOR: implementa codigo siguiendo diseno del arquitecto y RULES.md.
-3. TESTER: escribe tests unitarios y de integracion basados en la implementacion.
-4. REVISOR: revisa codigo contra estandares. Encuentra bugs, problemas de estilo, violaciones.
+1. ARQUITECTO: disena schemas, modelos, estructura. Lee CONTEXTO.md. No escribe implementación.
+2. DESARROLLADOR: implementa código siguiendo diseño del arquitecto y RULES.md.
+3. TESTER: escribe tests unitarios y de integración basados en la implementación.
+4. REVISOR: revisa código contra estándares. Encuentra bugs, problemas de estilo, violaciones.
 
 Componentes requeridos:
 - ORQUESTADOR: descompone tareas complejas en sub-tareas, maneja dependencias, asigna agentes
 - PIZARRA COMPARTIDA: memoria comun donde agentes leen/escriben artefactos
-- BUS DE MENSAJES: comunicacion async entre agentes (directa, broadcast, request-response)
+- BUS DE MENSAJES: comunicación async entre agentes (directa, broadcast, request-response)
 - HANDOFFS: transferencia formal de tareas entre agentes
-- SANDBOX: entorno aislado para ejecutar codigo y tests
-- OBSERVABILIDAD: trazas de cada agente, metricas de equipo, dashboard
+- SANDBOX: entorno aislado para ejecutar código y tests
+- OBSERVABILIDAD: trazas de cada agente, métricas de equipo, dashboard
 
 Stack: Python 3.12, asyncio, Redis (pub/sub), Docker (sandbox), OpenAI/Anthropic API.
 
@@ -372,4 +372,4 @@ Cada agente tiene su propio system prompt optimizado para su rol. La pizarra usa
 - [Agentes IA](../por-dominio/agentes-ia.md) -- patrones de agentes individuales
 - [IA Generativa](../por-dominio/ia-generativa.md) -- capa base de LLMs
 - [Ejemplo: Agente IA](./agente-ia-proyecto.md) -- agente individual con ReAct
-- [Guia de Vibe Coding](../docs/guia-vibe-coding.md) -- niveles de desarrollo con IA
+- [Guía de Vibe Coding](../docs/guia-vibe-coding.md) -- niveles de desarrollo con IA

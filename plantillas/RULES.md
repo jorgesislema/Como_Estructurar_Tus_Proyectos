@@ -1,6 +1,6 @@
 # RULES.md -- Plantilla de Reglas de Desarrollo
 
-Copiar este archivo a la raiz del proyecto y adaptar los valores entre corchetes.
+Copiar este archivo a la raíz del proyecto y adaptar los valores entre corchetes.
 
 ---
 
@@ -10,36 +10,36 @@ Copiar este archivo a la raiz del proyecto y adaptar los valores entre corchetes
 ## Lenguaje y Estilo
 - Lenguaje: [Python 3.12 | TypeScript 5.x | etc.]
 - Formateo: [Ruff | Prettier | Black | ESLint]
-- Longitud maxima de linea: [88 | 100 | 120] caracteres
+- Longitud máxima de línea: [88 | 100 | 120] caracteres
 - Nombres de variables: [snake_case | camelCase]
 - Nombres de clases: [PascalCase]
 - Constantes: [UPPER_SNAKE_CASE | UPPER_CASE]
 
-## Tipos y Validacion
+## Tipos y Validación
 - [mypy --strict | TypeScript strict: true]
 - [Prohibir `Any` | Prohibir `any`]
-- Todas las funciones publicas con anotaciones de tipo
-- [Pydantic v2 | Zod | Yup] para validacion de datos
+- Todas las funciones públicas con anotaciones de tipo
+- [Pydantic v2 | Zod | Yup] para validación de datos
 
 ## Arquitectura
 - [Clean Architecture | Hexagonal | MVC | Vertical Slices]
-- Capas: [presentacion -> aplicacion -> dominio -> infraestructura]
-- [Inyeccion de dependencias | Service Locator]
+- Capas: [presentación -> aplicación -> dominio -> infraestructura]
+- [Inyección de dependencias | Service Locator]
 - [Repository pattern | Active Record]
 - Dependencias siempre apuntan hacia adentro (capas internas)
 
-## Documentacion
+## Documentación
 - Docstrings en formato [Google | NumPy | JSDoc]
-- Todo modulo publico debe tener docstring
-- Toda funcion publica debe tener docstring con parametros y retorno
+- Todo módulo público debe tener docstring
+- Toda función pública debe tener docstring con parámetros y retorno
 - Mantener [README.md | CONTEXTO.md] actualizado
-- [ADRs para decisiones arquitectonicas | No requerido]
+- [ADRs para decisiones arquitectónicas | No requerido]
 
 ## Testing
 - Framework: [Pytest | Vitest | Jest | Mocha]
-- Cobertura minima: [70% | 80% | 90%]
+- Cobertura mínima: [70% | 80% | 90%]
 - Toda nueva funcionalidad requiere tests
-- Nombrar tests: test_[modulo]_[funcionalidad]_[escenario]
+- Nombrar tests: test_[módulo]_[funcionalidad]_[escenario]
 - [Fixtures en conftest.py | Test fixtures en archivo compartido]
 - Mocking de servicios externos
 
@@ -51,7 +51,7 @@ Copiar este archivo a la raiz del proyecto y adaptar los valores entre corchetes
 - No hacer commit de archivos generados (build/, dist/, __pycache__/)
 
 ## Seguridad
-- Claves API y secretos en variables de entorno (NUNCA en codigo fuente)
+- Claves API y secretos en variables de entorno (NUNCA en código fuente)
 - Usar [.env + python-dotenv | .env + dotenv | Doppler | Infisical]
 - [Dependabot | Renovate] para actualizaciones de seguridad
 - [pip-audit | npm audit | cargo audit] en CI
@@ -59,14 +59,14 @@ Copiar este archivo a la raiz del proyecto y adaptar los valores entre corchetes
 
 ## Performance
 - Evitar consultas N+1 en base de datos
-- [Paginacion | Cursor-based pagination] para listados grandes
+- [Paginación | Cursor-based pagination] para listados grandes
 - [Redis | Memcached] para cache
-- Cerrar conexiones y archivos explicitamente
+- Cerrar conexiones y archivos explícitamente
 
 ## Prohibiciones
-- NO usar [Any | any | unknown sin validacion]
+- NO usar [Any | any | unknown sin validación]
 - NO usar [print() | console.log] para debugging (usa logging)
-- NO hardcodear valores de configuracion
+- NO hardcodear valores de configuración
 - NO dependencias circulares
 - NO imports relativos (usar imports absolutos)
 - NO modificar pyproject.toml / package.json sin consultar
@@ -84,8 +84,8 @@ Copiar este archivo a la raiz del proyecto y adaptar los valores entre corchetes
 
 ## Instrucciones de Uso
 
-1. Copiar esta plantilla a `RULES.md` en la raiz del proyecto
+1. Copiar esta plantilla a `RULES.md` en la raíz del proyecto
 2. Eliminar las opciones que no aplican (dejando la que usas)
 3. Completar los valores entre corchetes
-4. Adaptar secciones segun el stack del proyecto
+4. Adaptar secciones según el stack del proyecto
 5. Committear y mantener actualizado

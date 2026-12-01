@@ -1,25 +1,25 @@
-# Estructura y Buenas Practicas para Proyectos de Vibe Coding
+# Estructura y Buenas Prácticas para Proyectos de Vibe Coding
 
-Vibe coding es el paradigma de desarrollo de software donde un programador utiliza asistentes de inteligencia artificial (Cursor, Copilot, Claude, ChatGPT, Aider, OpenCode, Windsurf) como herramienta principal para escribir codigo, delegando la sintaxis y los detalles de implementacion a la IA mientras mantiene la direccion del proyecto.
+Vibe coding es el paradigma de desarrollo de software donde un programador utiliza asistentes de inteligencia artificial (Cursor, Copilot, Claude, ChatGPT, Aider, OpenCode, Windsurf) como herramienta principal para escribir código, delegando la sintaxis y los detalles de implementación a la IA mientras mantiene la dirección del proyecto.
 
-Esta guia cubre como estructurar un repositorio optimizado para el flujo de trabajo humano+IA, desde el nivel mas basico hasta el mas avanzado.
+Esta guía cubre cómo estructurar un repositorio optimizado para el flujo de trabajo humano+IA, desde el nivel más básico hasta el más avanzado.
 
 ---
 
 ## Principios del Vibe Coding
 
-1. **La IA es una herramienta, no un reemplazo**: el humano define que construir, la IA ayuda con el como.
-2. **Instrucciones explicitas**: cuanto mas claro sea el contexto que le das a la IA, mejor sera el resultado.
-3. **Iteracion rapida**: generar, probar, refinar. El ciclo es mas corto que en desarrollo tradicional.
-4. **El repositorio es el prompt de sistema**: RULES.md, CONTEXTO.md y AGENTS.md definen como la IA debe comportarse.
+1. **La IA es una herramienta, no un reemplazo**: el humano define qué construir, la IA ayuda con el cómo.
+2. **Instrucciones explícitas**: cuanto más claro sea el contexto que le das a la IA, mejor será el resultado.
+3. **Iteración rápida**: generar, probar, refinar. El ciclo es más corto que en desarrollo tradicional.
+4. **El repositorio es el prompt de sistema**: RULES.md, CONTEXTO.md y AGENTS.md definen cómo la IA debe comportarse.
 5. **Testing asistido**: la IA puede generar tests, pero el humano valida que prueban lo correcto.
-6. **Documentacion viva**: la IA ayuda a mantener la documentacion sincronizada con el codigo.
+6. **Documentación viva**: la IA ayuda a mantener la documentación sincronizada con el código.
 
 ---
 
 ## Estructura de Directorios Recomendada
 
-### Nivel Basico (Proyecto Personal / Prototipo)
+### Nivel Básico (Proyecto Personal / Prototipo)
 
 ```
 mi-proyecto-vibe/
@@ -56,25 +56,25 @@ mi-proyecto-vibe/
 ├── src/
 │   ├── __init__.py
 │   ├── main.py
-│   ├── config.py               # Configuracion desde .env
+│   ├── config.py               # Configuración desde .env
 │   ├── api/                    # Endpoints (si es API)
-│   ├── core/                   # Logica compartida
+│   ├── core/                   # Lógica compartida
 │   ├── domain/                 # Modelos de dominio
 │   ├── infrastructure/         # Base de datos, clientes externos
-│   └── services/               # Logica de negocio
+│   └── services/               # Lógica de negocio
 ├── tests/
 │   ├── conftest.py
 │   ├── unit/
 │   └── integration/
-├── prompts/                    # Historial de prompts utiles (opcional)
+├── prompts/                    # Historial de prompts útiles (opcional)
 │   └── prompts-utiles.md
 ├── scripts/                    # Scripts de utilidad
 └── docs/
 ```
 
-### Nivel Avanzado (Multi-agente / Produccion)
+### Nivel Avanzado (Multi-agente / Producción)
 
-Incluye todo lo del nivel intermedio mas:
+Incluye todo lo del nivel intermedio más:
 
 ```
 mi-proyecto-vibe/
@@ -85,7 +85,7 @@ mi-proyecto-vibe/
 ├── Makefile                    # Comandos comunes documentados
 ├── src/
 │   ├── ...
-│   └── workers/                # Tareas asincronas
+│   └── workers/                # Tareas asíncronas
 ├── tests/
 │   ├── unit/
 │   ├── integration/
@@ -95,7 +95,7 @@ mi-proyecto-vibe/
 │   └── kubernetes/
 ├── monitoring/
 ├── docs/
-│   ├── adr/                    # Decisiones arquitectonicas
+│   ├── adr/                    # Decisiones arquitectónicas
 │   └── api/
 ├── alembic/                    # Migraciones
 └── agentes/                    # Definiciones de agentes IA
@@ -113,28 +113,28 @@ mi-proyecto-vibe/
 ```
 src/
 ├── api/                        # Endpoints y rutas
-├── core/                       # Configuracion, seguridad, utilidades centrales
+├── core/                       # Configuración, seguridad, utilidades centrales
 ├── domain/                     # Entidades y reglas de negocio
 ├── infrastructure/             # Implementaciones concretas (DB, APIs)
-├── services/                   # Casos de uso, orquestacion
+├── services/                   # Casos de uso, orquestación
 ├── models/                     # Modelos de ML (si aplica)
 └── utils/                      # Utilidades compartidas
 ```
 
-### Como Dar Instrucciones a la IA
+### Cómo Dar Instrucciones a la IA
 
-**Prompt base para generar codigo:**
+**Prompt base para generar código:**
 
 ```
 Trabaja en el proyecto descrito en CONTEXTO.md.
 Sigue las reglas definidas en RULES.md.
 
-Tarea: [descripcion de lo que necesitas]
+Tarea: [descripción de lo que necesitas]
 
 Stack: Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2
-Patron: Clean Architecture (api -> services -> domain -> infrastructure)
+Patrón: Clean Architecture (api -> services -> domain -> infrastructure)
 
-El codigo debe incluir:
+El código debe incluir:
 - Tipos en todas las funciones
 - Docstrings en formato Google
 - Manejo de errores con excepciones personalizadas
@@ -143,10 +143,10 @@ El codigo debe incluir:
 No uses:
 - print() para debugging (usa el logger)
 - Valores hardcodeados
-- Dependencias que no estan en pyproject.toml
+- Dependencias que no están en pyproject.toml
 ```
 
-### Reglas Clave para la IA (RULES.md minimo)
+### Reglas Clave para la IA (RULES.md mínimo)
 
 ```markdown
 # RULES.md
@@ -155,19 +155,19 @@ No uses:
 - Python 3.11+, tipos estrictos
 - Ruff para formateo y linting (config en pyproject.toml)
 - Docstrings en formato Google
-- Max 88 caracteres por linea
+- Max 88 caracteres por línea
 - snake_case para funciones y variables
 - PascalCase para clases
 
 ## Arquitectura
 - Clean Architecture: api -> services -> domain -> infrastructure
-- Inyeccion de dependencias via FastAPI Depends()
+- Inyección de dependencias via FastAPI Depends()
 - Repositorios para acceso a datos
-- Servicios para logica de negocio
+- Servicios para lógica de negocio
 
 ## Testing
 - pytest con --strict-markers
-- Cobertura minima: 80%
+- Cobertura mínima: 80%
 - Fixtures en conftest.py
 - Tests AAA: Arrange, Act, Assert
 
@@ -176,7 +176,7 @@ No uses:
 - No commits de .env, .venv, __pycache__
 
 ## Prohibiciones
-- NO secrets en el codigo fuente
+- NO secrets en el código fuente
 - NO dependencias circulares
 - NO print() para debugging
 - NO imports relativos (usa imports absolutos desde src/)
@@ -188,9 +188,9 @@ No uses:
 
 ### Ciclo de Desarrollo Diario
 
-1. **Planificar**: define la tarea del dia en lenguaje natural
+1. **Planificar**: define la tarea del día en lenguaje natural
 2. **Contextualizar**: la IA lee CONTEXTO.md para entender el proyecto
-3. **Generar**: la IA produce el codigo siguiendo RULES.md
+3. **Generar**: la IA produce el código siguiendo RULES.md
 4. **Validar**: ejecuta tests, linting, type-check
 5. **Iterar**: si hay errores, la IA los corrige
 6. **Commit**: una vez que pasa todo, commit con mensaje convencional
@@ -203,11 +203,11 @@ No uses:
 4. CI ejecuta: lint -> type-check -> tests -> coverage
 5. Agente revisor de IA revisa el PR (verifica reglas, patrones, seguridad)
 6. Desarrollador humano aprueba
-7. Merge a main, despliegue automatico
+7. Merge a main, despliegue automático
 
 ---
 
-## Herramientas y Configuraciones Especificas
+## Herramientas y Configuraciones Específicas
 
 ### Cursor
 
@@ -245,13 +245,13 @@ test-cmd: pytest
 
 ## Errores Comunes en Vibe Coding
 
-1. **No tener RULES.md**: la IA genera codigo inconsistente.
-2. **No tener CONTEXTO.md**: la IA no entiende el proposito del proyecto y genera codigo que no encaja.
-3. **No usar tipos**: la IA genera codigo sin tipos, dificil de mantener.
+1. **No tener RULES.md**: la IA genera código inconsistente.
+2. **No tener CONTEXTO.md**: la IA no entiende el propósito del proyecto y genera código que no encaja.
+3. **No usar tipos**: la IA genera código sin tipos, difícil de mantener.
 4. **No escribir tests**: confiar en que "la IA lo hizo bien". Siempre verificar con tests.
 5. **No usar .gitignore correctamente**: terminar committeando .env, .venv o node_modules.
-6. **Delegar demasiado**: la IA escribe codigo, pero las decisiones arquitectonicas las toma el humano.
-7. **No revisar el codigo generado**: siempre leer y entender lo que la IA produce.
+6. **Delegar demasiado**: la IA escribe código, pero las decisiones arquitectónicas las toma el humano.
+7. **No revisar el código generado**: siempre leer y entender lo que la IA produce.
 8. **Prompts vagos**: "hazme una app" vs "crea un endpoint GET /users que devuelva usuarios paginados desde PostgreSQL usando SQLAlchemy".
 
 ---
@@ -261,9 +261,9 @@ test-cmd: pytest
 ```
 [ ] Crear repositorio en GitHub/GitLab
 [ ] Inicializar Git localmente
-[ ] Crear .gitignore (segun tipo de proyecto)
+[ ] Crear .gitignore (según tipo de proyecto)
 [ ] Crear .env.example (documentar variables requeridas)
-[ ] Crear README.md (descripcion del proyecto)
+[ ] Crear README.md (descripción del proyecto)
 [ ] Crear RULES.md (reglas de desarrollo)
 [ ] Crear CONTEXTO.md (stack, arquitectura, dependencias)
 [ ] Crear AGENTS.md (comportamiento esperado de agentes IA)
@@ -280,9 +280,9 @@ test-cmd: pytest
 
 ## Referencias Cruzadas
 
-- [Guia General de Vibe Coding](../docs/guia-vibe-coding.md) -- niveles 0 a 4 en detalle
+- [Guía General de Vibe Coding](../docs/guia-vibe-coding.md) -- niveles 0 a 4 en detalle
 - [Archivos IA Esenciales](../docs/archivos-ia-esenciales.md) -- RULES.md, CONTEXTO.md, AGENTS.md, etc.
-- [Entornos Virtuales y .env](../docs/entornos-virtuales.md) -- .venv, .env, gestion de entornos
+- [Entornos Virtuales y .env](../docs/entornos-virtuales.md) -- .venv, .env, gestión de entornos
 - [.gitignore Definitivo](../docs/gitignore-definitivo.md) -- exclusiones por tipo de proyecto
-- [Ejemplo: Vibe Coding Basico](../ejemplos/vibe-coding-basico.md)
+- [Ejemplo: Vibe Coding Básico](../ejemplos/vibe-coding-basico.md)
 - [Ejemplo: Vibe Coding Avanzado](../ejemplos/vibe-coding-avanzado.md)

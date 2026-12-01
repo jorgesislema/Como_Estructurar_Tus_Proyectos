@@ -1,38 +1,38 @@
-# Entornos y Stages: Dev, Staging, Produccion y Entornos Efimeros
+# Entornos y Stages: Dev, Staging, Producción y Entornos Efímeros
 
-Un error clasico del desarrollo con IA: pruebas todo en tu maquina, funciona, lo subes "a produccion", y explota. La razon: no hay entornos intermedios. Esta guia cubre como configurar entornos de desarrollo, pruebas y produccion para minimizar sorpresas.
+Un error clásico del desarrollo con IA: pruebas todo en tu máquina, funciona, lo subes "a producción", y explota. La razón: no hay entornos intermedios. Esta guía cubre cómo configurar entornos de desarrollo, pruebas y producción para minimizar sorpresas.
 
 ---
 
-## Por Que Necesitas Multiples Entornos
+## Por Qué Necesitas Múltiples Entornos
 
 Imagina este escenario:
 1. Desarrollas una feature en local. Funciona.
-2. La despliegas directamente a produccion.
-3. La nueva feature requiere una migracion de base de datos.
-4. La migracion falla porque en produccion hay datos que no esperabas.
-5. La aplicacion esta caida. Los usuarios se quejan.
+2. La despliegas directamente a producción.
+3. La nueva feature requiere una migración de base de datos.
+4. La migración falla porque en producción hay datos que no esperabas.
+5. La aplicación está caída. Los usuarios se quejan.
 
-Con un entorno de staging intermedio, ese fallo habria ocurrido en un ambiente sin usuarios reales, y lo habrias arreglado antes de tocar produccion.
+Con un entorno de staging intermedio, ese fallo habría ocurrido en un ambiente sin usuarios reales, y lo habrías arreglado antes de tocar producción.
 
 ---
 
-## Los Entornos Estandar
+## Los Entornos Estándar
 
 ### 1. Desarrollo (Development / Dev)
 
-**Proposito:** Donde escribes y pruebas codigo localmente.
+**Propósito:** Donde escribes y pruebas código localmente.
 
-**Caracteristicas:**
-- Corre en tu maquina (localhost)
+**Características:**
+- Corre en tu máquina (localhost)
 - Base de datos local (SQLite, o PostgreSQL en Docker)
 - Variables de entorno de desarrollo (.env con DEBUG=true)
 - Sin SSL/HTTPS
-- Hot reload activado (cambios se reflejan instantaneamente)
+- Hot reload activado (cambios se reflejan instantáneamente)
 - Datos falsos o de prueba (seed data)
 - Puedes romper cosas sin consecuencias
 
-**Configuracion tipica:**
+**Configuración típica:**
 ```
 APP_ENV=development
 DEBUG=true
@@ -43,7 +43,7 @@ OPENAI_API_KEY=sk-dev-...  # Usar una API key de desarrollo
 CORS_ORIGINS=*
 ```
 
-**Herramientas utiles para dev:**
+**Herramientas útiles para dev:**
 - Docker Compose: levanta todos los servicios (DB, Redis, etc.) con un comando
 - Mailpit/Mailhog: captura emails en desarrollo sin enviarlos realmente
 - Stripe CLI: testea webhooks de pago localmente
@@ -51,87 +51,87 @@ CORS_ORIGINS=*
 
 ---
 
-### 2. Staging (Pre-produccion)
+### 2. Staging (Pre-producción)
 
-**Proposito:** Entorno identico a produccion, pero sin usuarios reales. Es donde validas que todo funciona antes del deploy final.
+**Propósito:** Entorno idéntico a producción, pero sin usuarios reales. Es donde validas que todo funciona antes del deploy final.
 
-**Caracteristicas:**
-- Infraestructura identica a produccion (mismo proveedor, mismas versiones)
-- Base de datos con datos similares a produccion (anonimizados o generados)
+**Características:**
+- Infraestructura idéntica a producción (mismo proveedor, mismas versiones)
+- Base de datos con datos similares a producción (anonimizados o generados)
 - HTTPS habilitado
 - Variables de entorno de staging (DEBUG=false, pero puede tener flags especiales)
 - Monitoreo activo
-- Acceso restringido (VPN o autenticacion basica)
-- Aqui ejecutas migraciones de BD, pruebas de carga, y smoke tests
+- Acceso restringido (VPN o autenticación básica)
+- Aquí ejecutas migraciones de BD, pruebas de carga, y smoke tests
 
 **Lo que se prueba en staging:**
 - Migraciones de base de datos
 - Integraciones con servicios externos
 - Performance con datos realistas
 - Despliegues (para validar que el script de deploy funciona)
-- Rollbacks (practicar como volver atras)
+- Rollbacks (practicar cómo volver atrás)
 - Nuevas variables de entorno o configuraciones
 
 **Staging NO es opcional si:**
 - Tienes usuarios pagando
-- Tu aplicacion maneja datos sensibles
+- Tu aplicación maneja datos sensibles
 - Haces cambios frecuentes en infraestructura
 - El equipo es de 3+ personas
 
 ---
 
-### 3. Produccion (Production / Prod)
+### 3. Producción (Production / Prod)
 
-**Proposito:** El entorno real. Donde estan tus usuarios.
+**Propósito:** El entorno real. Donde están tus usuarios.
 
-**Caracteristicas:**
+**Características:**
 - Infraestructura optimizada para carga real
 - Base de datos con datos reales
 - HTTPS obligatorio
-- DEBUG=false (siempre, sin excepcion)
+- DEBUG=false (siempre, sin excepción)
 - Monitoreo completo (logs, metrics, traces, alertas)
-- Backups automaticos
+- Backups automáticos
 - Rate limiting activo
 - CDN activo
-- Variables de entorno de produccion (claves de API con limites de produccion)
+- Variables de entorno de producción (claves de API con límites de producción)
 
-**Configuracion tipica:**
+**Configuración típica:**
 ```
 APP_ENV=production
 DEBUG=false
 LOG_LEVEL=WARNING
 DATABASE_URL=postgresql://user:pass@prod-db.internal:5432/app
 REDIS_URL=redis://prod-redis.internal:6379
-OPENAI_API_KEY=sk-prod-...  # Cuota y limites de produccion
+OPENAI_API_KEY=sk-prod-...  # Cuota y límites de producción
 CORS_ORIGINS=https://tudominio.com
 SENTRY_DSN=https://...@sentry.io/...
 ```
 
-**Reglas de oro de produccion:**
-- Nadie hace deploy manual a produccion. Solo CI/CD.
-- Nadie accede directamente a la base de datos de produccion sin un proceso.
-- Todo cambio en produccion tiene un runbook de rollback.
-- Las alertas de produccion son prioridad maxima.
-- Las API keys de produccion son diferentes a las de desarrollo.
+**Reglas de oro de producción:**
+- Nadie hace deploy manual a producción. Solo CI/CD.
+- Nadie accede directamente a la base de datos de producción sin un proceso.
+- Todo cambio en producción tiene un runbook de rollback.
+- Las alertas de producción son prioridad máxima.
+- Las API keys de producción son diferentes a las de desarrollo.
 
 ---
 
-### 4. Entornos Efimeros (Preview / PR Environments)
+### 4. Entornos Efímeros (Preview / PR Environments)
 
-**Proposito:** Entorno temporal que se crea para cada Pull Request y se destruye al mergear.
+**Propósito:** Entorno temporal que se crea para cada Pull Request y se destruye al mergear.
 
-**Caracteristicas:**
-- Se crea automaticamente al abrir un PR
+**Características:**
+- Se crea automáticamente al abrir un PR
 - Contiene solo los cambios de esa rama
-- URL unica (ej: `pr-123.tudominio.dev`)
+- URL única (ej: `pr-123.tudominio.dev`)
 - Base de datos temporal (seeded con datos de prueba)
 - Se destruye al cerrar o mergear el PR
-- Ideal para que revisores prueben cambios sin bajarse el codigo
+- Ideal para que revisores prueben cambios sin bajarse el código
 
-**Cuando usarlos:**
+**Cuándo usarlos:**
 - Equipo de 3+ personas
-- Necesitas que disenadores/PMs revisen cambios visuales
-- Los cambios son complejos y dificiles de revisar solo con codigo
+- Necesitas que diseñadores/PMs revisen cambios visuales
+- Los cambios son complejos y difíciles de revisar solo con código
 
 **Plataformas que lo soportan nativamente:**
 - Vercel (Preview Deployments)
@@ -141,13 +141,13 @@ SENTRY_DSN=https://...@sentry.io/...
 - Netlify (Deploy Previews)
 - Fly.io (con scripts personalizados)
 
-**Si usas VPS:** puedes implementar entornos efimeros con Docker y Traefik/Caddy, pero requiere mas trabajo de automatizacion.
+**Si usas VPS:** puedes implementar entornos efímeros con Docker y Traefik/Caddy, pero requiere más trabajo de automatización.
 
 ---
 
-## Configuracion por Entorno: Patrones
+## Configuración por Entorno: Patrones
 
-### Patron 1: Archivos .env por Entorno
+### Patrón 1: Archivos .env por Entorno
 
 ```
 .env.development
@@ -156,11 +156,11 @@ SENTRY_DSN=https://...@sentry.io/...
 .env.example           # Committeado, muestra la estructura
 ```
 
-La aplicacion carga el archivo segun `APP_ENV`. Mas simple, pero menos seguro (los archivos de staging/prod contienen secretos).
+La aplicación carga el archivo según `APP_ENV`. Más simple, pero menos seguro (los archivos de staging/prod contienen secretos).
 
-### Patron 2: Variables de Entorno del Sistema (Recomendado para produccion)
+### Patrón 2: Variables de Entorno del Sistema (Recomendado para producción)
 
-En desarrollo usas `.env`. En staging y produccion, las variables se inyectan desde la plataforma:
+En desarrollo usas `.env`. En staging y producción, las variables se inyectan desde la plataforma:
 
 - Railway: Variables panel
 - Render: Environment variables
@@ -169,9 +169,9 @@ En desarrollo usas `.env`. En staging y produccion, las variables se inyectan de
 - GCP: Secret Manager
 - VPS: systemd environment o Docker secrets
 
-### Patron 3: Configuracion Centralizada
+### Patrón 3: Configuración Centralizada
 
-Un archivo de configuracion por entorno (YAML, TOML) y un sistema que selecciona cual cargar:
+Un archivo de configuración por entorno (YAML, TOML) y un sistema que selecciona cuál cargar:
 
 ```python
 # config.py
@@ -186,22 +186,22 @@ with open(f"config/{env}.yaml") as f:
 
 ---
 
-## Pipeline de Promocion de Entornos
+## Pipeline de Promoción de Entornos
 
-El flujo tipico de como el codigo avanza entre entornos:
+El flujo típico de cómo el código avanza entre entornos:
 
 ```
-[Developer escribe codigo]
+[Developer escribe código]
         |
-[PR abierto] --> [Entorno efimero (PR #123)] --> [CI: lint, test, type-check]
+[PR abierto] --> [Entorno efímero (PR #123)] --> [CI: lint, test, type-check]
         |
 [Merge a main]
         |
-[Build automatico] --> [Deploy a Staging]
+[Build automático] --> [Deploy a Staging]
         |
 [Smoke tests en Staging] --> [Pruebas manuales o E2E]
         |
-[Aprobacion manual] --> [Deploy a Produccion]
+[Aprobación manual] --> [Deploy a Producción]
         |
 [Monitoreo post-deploy] --> [Rollback si algo falla]
 ```
@@ -210,38 +210,38 @@ El flujo tipico de como el codigo avanza entre entornos:
 
 ## Errores Comunes con Entornos
 
-### Error 1: Staging no es igual a Produccion
+### Error 1: Staging no es igual a Producción
 
-"En staging funciona" pero en produccion explota. Causa: diferencias sutiles entre entornos.
+"En staging funciona" pero en producción explota. Causa: diferencias sutiles entre entornos.
 
-Como evitarlo:
+Cómo evitarlo:
 - Usa exactamente las mismas versiones de software en staging y prod
 - Usa el mismo tipo de base de datos (no SQLite en dev y PostgreSQL en prod)
-- Usa Infrastructure as Code (Terraform, Pulumi) para garantizar que staging y prod son identicos
+- Usa Infrastructure as Code (Terraform, Pulumi) para garantizar que staging y prod son idénticos
 
-### Error 2: DEBUG=true en Produccion
+### Error 2: DEBUG=true en Producción
 
-Muestra stack traces completos a los usuarios, expone informacion interna, y consume mas recursos.
+Muestra stack traces completos a los usuarios, expone información interna, y consume más recursos.
 
-Regla: `DEBUG=false` en produccion. Sin excepciones. Bloquealo en CI si es necesario.
+Regla: `DEBUG=false` en producción. Sin excepciones. Bloquealo en CI si es necesario.
 
 ### Error 3: Usar la misma API Key para dev y prod
 
-Si tu key de desarrollo alcanza el rate limit, tambien afectas produccion. O peor: si expones la key de produccion en desarrollo, la comprometes.
+Si tu key de desarrollo alcanza el rate limit, también afectas producción. O peor: si expones la key de producción en desarrollo, la comprometes.
 
 Usa keys separadas para cada entorno.
 
 ### Error 4: No tener datos realistas en staging
 
-Si staging tiene 10 registros y produccion tiene 10 millones, las queries que van rapido en staging pueden ser lentisimas en prod.
+Si staging tiene 10 registros y producción tiene 10 millones, las queries que van rápido en staging pueden ser lentísimas en prod.
 
-Poblar staging con datos anonimizados de produccion, o generados con volumenes similares.
+Poblar staging con datos anonimizados de producción, o generados con volúmenes similares.
 
-### Error 5: Acceso a produccion sin restricciones
+### Error 5: Acceso a producción sin restricciones
 
-Cualquier desarrollador puede hacer SSH al servidor de produccion. Cualquier error humano causa outage.
+Cualquier desarrollador puede hacer SSH al servidor de producción. Cualquier error humano causa outage.
 
-Acceso a produccion: solo CI/CD y SREs. Todo cambio por PR y pipeline.
+Acceso a producción: solo CI/CD y SREs. Todo cambio por PR y pipeline.
 
 ---
 
@@ -249,19 +249,19 @@ Acceso a produccion: solo CI/CD y SREs. Todo cambio por PR y pipeline.
 
 Los proyectos con LLMs tienen necesidades adicionales:
 
-### Entorno de Evaluacion
-Ademas de dev/staging/prod, necesitas un entorno donde ejecutar evaluaciones de calidad de outputs del LLM.
+### Entorno de Evaluación
+Además de dev/staging/prod, necesitas un entorno donde ejecutar evaluaciones de calidad de outputs del LLM.
 
-- Usa un subset de datos de produccion anonimizados
-- Ejecuta evaluaciones automaticas (LLM-as-judge, metricas)
-- Programa evaluaciones periodicas (semanales)
-- Alerta si la calidad degrada mas de un umbral
+- Usa un subset de datos de producción anonimizados
+- Ejecuta evaluaciones automáticas (LLM-as-judge, métricas)
+- Programa evaluaciones periódicas (semanales)
+- Alerta si la calidad degrada más de un umbral
 
 ### Entorno de Fine-tuning
 Si fine-tuneas modelos, necesitas un entorno con GPU:
 - Datos de entrenamiento versionados
 - Jobs de fine-tuning que se ejecutan bajo demanda o programados
-- Evaluacion automatica del modelo resultante
+- Evaluación automática del modelo resultante
 - A/B testing entre modelo base y modelo fine-tuned antes de promover a prod
 
 ---
@@ -271,23 +271,23 @@ Si fine-tuneas modelos, necesitas un entorno con GPU:
 ```
 [ ] Desarrollo local funciona con Docker Compose
 [ ] .env.example documenta todas las variables
-[ ] Las variables de entorno se inyectan, no estan en archivos (staging/prod)
-[ ] Staging es identico a produccion en infraestructura
+[ ] Las variables de entorno se inyectan, no están en archivos (staging/prod)
+[ ] Staging es idéntico a producción en infraestructura
 [ ] Las migraciones de BD se prueban en staging antes de prod
-[ ] Hay smoke tests automaticos post-deploy
-[ ] DEBUG=false en staging y produccion
+[ ] Hay smoke tests automáticos post-deploy
+[ ] DEBUG=false en staging y producción
 [ ] API keys separadas por entorno
-[ ] Monitoreo y alertas activos en staging y produccion
-[ ] Backups automaticos en produccion
+[ ] Monitoreo y alertas activos en staging y producción
+[ ] Backups automáticos en producción
 [ ] Procedimiento de rollback documentado y probado
-[ ] Entornos efimeros para PRs (si equipo >= 3 personas)
+[ ] Entornos efímeros para PRs (si equipo >= 3 personas)
 ```
 
 ---
 
 ## Referencias Cruzadas
 
-- [Decision de Infraestructura](./decision-infraestructura.md) -- Donde ejecutar
+- [Decisión de Infraestructura](./decision-infraestructura.md) -- Donde ejecutar
 - [Arquitecturas de Despliegue](./arquitecturas-despliegue.md) -- Monolito, microservicios, serverless
-- [CI/CD y GitOps](./cicd-gitops.md) -- Automatizacion del pipeline
+- [CI/CD y GitOps](./cicd-gitops.md) -- Automatización del pipeline
 - [Observabilidad](./observabilidad.md) -- Monitoreo y alertas

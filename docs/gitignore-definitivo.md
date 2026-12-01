@@ -1,12 +1,12 @@
-# .gitignore Definitivo: La Guia Completa por Tipo de Proyecto
+# .gitignore Definitivo: La Guía Completa por Tipo de Proyecto
 
-El archivo `.gitignore` es la primera linea de defensa contra commits accidentales de archivos que no deben estar en el repositorio. Esta guia cubre configuraciones completas para cada tipo de proyecto de ingenieria de IA.
+El archivo `.gitignore` es la primera línea de defensa contra commits accidentales de archivos que no deben estar en el repositorio. Esta guía cubre configuraciones completas para cada tipo de proyecto de ingeniería de IA.
 
 ---
 
 ## Principios Fundamentales del .gitignore
 
-### Que SIEMPRE se ignora
+### Qué SIEMPRE se ignora
 
 1. **Secretos y credenciales**: `.env`, `.env.local`, `*.pem`, `*.key`, `credentials.json`
 2. **Entornos virtuales**: `.venv/`, `venv/`, `env/`, `node_modules/`
@@ -15,14 +15,14 @@ El archivo `.gitignore` es la primera linea de defensa contra commits accidental
 5. **Cache y temporales**: `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `*.log`
 6. **Datos y modelos grandes**: datasets, checkpoints, modelos serializados (a menos que uses DVC/Git LFS)
 
-### Que NUNCA se ignora
+### Qué NUNCA se ignora
 
 1. `README.md`, `CONTEXTO.md`, `RULES.md`, `AGENTS.md`
 2. `pyproject.toml`, `requirements.txt`, `package.json`, `Cargo.toml`
 3. `.gitignore` (el propio archivo)
 4. `.env.example` (el de ejemplo, sin secretos reales)
 5. Workflows de CI/CD (`.github/workflows/*.yml`)
-6. Archivos de configuracion del proyecto (`.pre-commit-config.yaml`, `Dockerfile`)
+6. Archivos de configuración del proyecto (`.pre-commit-config.yaml`, `Dockerfile`)
 
 ---
 
@@ -409,7 +409,7 @@ models/*
 
 ## 6. .gitignore para Vibe Coding (Proyecto con IA)
 
-Ademas del `.gitignore` especifico del lenguaje, los proyectos de vibe coding deben incluir:
+Además del `.gitignore` específico del lenguaje, los proyectos de vibe coding deben incluir:
 
 ```gitignore
 # === Archivos de IA (NUNCA commitear si tienen datos sensibles) ===
@@ -451,9 +451,9 @@ Lista de verificacion de lo que SI debe estar en el repositorio:
 [ ] Dockerfile
 [ ] docker-compose.yml
 [ ] .pre-commit-config.yaml
-[ ] src/                        (todo el codigo fuente)
+[ ] src/                        (todo el código fuente)
 [ ] tests/                      (todos los tests)
-[ ] docs/                       (documentacion)
+[ ] docs/                       (documentación)
 [ ] LICENSE
 ```
 
@@ -461,6 +461,6 @@ Lista de verificacion de lo que SI debe estar en el repositorio:
 
 ## Referencias Cruzadas
 
-- [Entornos Virtuales](./entornos-virtuales.md) -- .venv, .env, gestion de entornos
+- [Entornos Virtuales](./entornos-virtuales.md) -- .venv, .env, gestión de entornos
 - [Archivos IA Esenciales](./archivos-ia-esenciales.md) -- RULES.md, CONTEXTO.md, AGENTS.md
-- [Guia de Vibe Coding](./guia-vibe-coding.md) -- flujos de trabajo con IA
+- [Guía de Vibe Coding](./guia-vibe-coding.md) -- flujos de trabajo con IA

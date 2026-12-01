@@ -1,17 +1,17 @@
-# Estructura y Buenas Practicas para Proyectos de IA Generativa y LLMs
+# Estructura y Buenas Prácticas para Proyectos de IA Generativa y LLMs
 
-La IA Generativa abarca proyectos que utilizan modelos de lenguaje de gran escala (LLMs) como GPT-4, Claude, Gemini, Llama, Mistral y otros para generar texto, codigo, imagenes u otros contenidos. Estos proyectos tienen necesidades unicas de estructura: gestion de prompts, cadenas de llamadas, memoria conversacional, RAG (Retrieval-Augmented Generation), evaluacion de outputs y gestion de costos/tokens.
+La IA Generativa abarca proyectos que utilizan modelos de lenguaje de gran escala (LLMs) como GPT-4, Claude, Gemini, Llama, Mistral y otros para generar texto, código, imágenes u otros contenidos. Estos proyectos tienen necesidades únicas de estructura: gestión de prompts, cadenas de llamadas, memoria conversacional, RAG (Retrieval-Augmented Generation), evaluación de outputs y gestión de costos/tokens.
 
 ---
 
 ## Principios Clave para Proyectos de IA Generativa
 
-1. **Prompts como codigo**: los prompts deben versionarse, testearse y mantenerse como cualquier otro artefacto de software.
-2. **Reproducibilidad**: mismo prompt + mismos parametros (temperatura, seed) debe producir resultados predecibles.
-3. **Evaluacion sistematica**: no basta con "mirar si la respuesta es buena". Se necesitan metricas automaticas y evaluacion humana estructurada.
-4. **Gestion de costos**: cada llamada a la API tiene costo en tokens. El codigo debe ser eficiente.
-5. **Seguridad de API keys**: las claves de API nunca en el codigo fuente, siempre en variables de entorno.
-6. **Manejo de errores**: las APIs de LLM fallan (rate limits, timeouts, errores 500). El codigo debe ser resiliente.
+1. **Prompts como código**: los prompts deben versionarse, testearse y mantenerse como cualquier otro artefacto de software.
+2. **Reproducibilidad**: mismo prompt + mismos parámetros (temperatura, seed) debe producir resultados predecibles.
+3. **Evaluación sistemática**: no basta con "mirar si la respuesta es buena". Se necesitan métricas automáticas y evaluación humana estructurada.
+4. **Gestión de costos**: cada llamada a la API tiene costo en tokens. El código debe ser eficiente.
+5. **Seguridad de API keys**: las claves de API nunca en el código fuente, siempre en variables de entorno.
+6. **Manejo de errores**: las APIs de LLM fallan (rate limits, timeouts, errores 500). El código debe ser resiliente.
 
 ---
 
@@ -22,7 +22,7 @@ mi-proyecto-llm/
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml             # Tests, linting
-│   │   ├── eval.yml           # Evaluacion periodica de prompts
+│   │   ├── eval.yml           # Evaluación periódica de prompts
 │   │   └── cd.yml             # Despliegue
 │   └── copilot-instructions.md
 ├── .cursor/
@@ -39,8 +39,8 @@ mi-proyecto-llm/
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                # Punto de entrada (API o CLI)
-│   ├── config.py              # Configuracion desde .env
-│   ├── llm/                   # Capa de abstraccion de LLMs
+│   ├── config.py              # Configuración desde .env
+│   ├── llm/                   # Capa de abstracción de LLMs
 │   │   ├── __init__.py
 │   │   ├── base.py            # Clase base abstracta para LLMs
 │   │   ├── openai_client.py   # Cliente OpenAI
@@ -49,7 +49,7 @@ mi-proyecto-llm/
 │   │   ├── azure_client.py    # Cliente Azure OpenAI
 │   │   ├── local_client.py    # Cliente para modelos locales (Ollama, vLLM)
 │   │   └── factory.py         # Factory para instanciar el cliente correcto
-│   ├── prompts/               # Gestion de prompts
+│   ├── prompts/               # Gestión de prompts
 │   │   ├── __init__.py
 │   │   ├── templates/         # Plantillas de prompts (Jinja2, f-strings)
 │   │   │   ├── system/
@@ -62,7 +62,7 @@ mi-proyecto-llm/
 │   │   │       └── extraccion.txt
 │   │   ├── manager.py         # Carga, versiona, y aplica templates
 │   │   └── versioning.py      # Versionado de prompts
-│   ├── chains/                # Cadenas de procesamiento (orquestacion)
+│   ├── chains/                # Cadenas de procesamiento (orquestación)
 │   │   ├── __init__.py
 │   │   ├── base_chain.py
 │   │   ├── rag_chain.py       # Retrieval-Augmented Generation
@@ -83,15 +83,15 @@ mi-proyecto-llm/
 │   │   └── api_caller.py
 │   ├── rag/                   # Retrieval-Augmented Generation
 │   │   ├── __init__.py
-│   │   ├── embeddings.py      # Generacion de embeddings
-│   │   ├── vector_store.py    # Almacen vectorial (Chroma, Pinecone, etc.)
-│   │   ├── retriever.py       # Recuperacion de documentos
-│   │   ├── chunker.py         # Division de documentos en chunks
+│   │   ├── embeddings.py      # Generación de embeddings
+│   │   ├── vector_store.py    # Almacén vectorial (Chroma, Pinecone, etc.)
+│   │   ├── retriever.py       # Recuperación de documentos
+│   │   ├── chunker.py         # División de documentos en chunks
 │   │   └── loader.py          # Carga de documentos (PDF, web, etc.)
-│   ├── evaluation/            # Evaluacion de outputs
+│   ├── evaluation/            # Evaluación de outputs
 │   │   ├── __init__.py
-│   │   ├── metrics.py         # Metricas automaticas (BLEU, ROUGE, etc.)
-│   │   ├── llm_judge.py       # Evaluacion LLM-as-judge
+│   │   ├── metrics.py         # Métricas automáticas (BLEU, ROUGE, etc.)
+│   │   ├── llm_judge.py       # Evaluación LLM-as-judge
 │   │   ├── test_cases.py      # Casos de prueba
 │   │   └── runner.py          # Ejecutor de evaluaciones
 │   ├── middleware/             # Middleware de procesamiento
@@ -119,15 +119,15 @@ mi-proyecto-llm/
 │   └── test_tools/
 ├── data/
 │   ├── documents/             # Documentos para RAG
-│   ├── datasets/              # Datasets de evaluacion
+│   ├── datasets/              # Datasets de evaluación
 │   └── prompts_history/       # Historial de prompts (opcional)
 ├── docs/
-│   ├── prompts.md             # Documentacion de prompts
-│   ├── evaluation.md          # Resultados de evaluacion
+│   ├── prompts.md             # Documentación de prompts
+│   ├── evaluation.md          # Resultados de evaluación
 │   └── architecture.md
 ├── scripts/
 │   ├── index_documents.py     # Indexar documentos en vector store
-│   ├── run_evaluation.py      # Ejecutar suite de evaluacion
+│   ├── run_evaluation.py      # Ejecutar suite de evaluación
 │   └── migrate_prompts.py     # Migrar prompts entre versiones
 └── alembic/                   # Migraciones (si hay DB)
 ```
@@ -136,9 +136,9 @@ mi-proyecto-llm/
 
 ## Componentes Clave Explicados
 
-### 1. Capa de Abstraccion de LLMs (`src/llm/`)
+### 1. Capa de Abstracción de LLMs (`src/llm/`)
 
-Centraliza el acceso a diferentes proveedores de LLM detras de una interfaz comun:
+Centraliza el acceso a diferentes proveedores de LLM detrás de una interfaz común:
 
 ```python
 # src/llm/base.py
@@ -168,13 +168,13 @@ class BaseLLMClient(ABC):
         ...
 ```
 
-- Beneficio: cambiar de OpenAI a Anthropic o a un modelo local solo requiere cambiar la configuracion, no el codigo.
+- Beneficio: cambiar de OpenAI a Anthropic o a un modelo local solo requiere cambiar la configuración, no el código.
 - Permite A/B testing entre modelos.
-- Facilita el fallback automatico entre proveedores.
+- Facilita el fallback automático entre proveedores.
 
-### 2. Gestion de Prompts (`src/prompts/`)
+### 2. Gestión de Prompts (`src/prompts/`)
 
-Los prompts deben tratarse como **codigo fuente**: versionados, testeados, con revision por pares.
+Los prompts deben tratarse como **código fuente**: versionados, testeados, con revisión por pares.
 
 ```python
 # src/prompts/manager.py
@@ -196,7 +196,7 @@ user_prompt = pm.render("user/resumen.txt", texto=texto_largo, max_palabras=100)
 
 ### 3. RAG (`src/rag/`)
 
-Retrieval-Augmented Generation: aumentar las respuestas del LLM con informacion recuperada de una base de conocimiento.
+Retrieval-Augmented Generation: aumentar las respuestas del LLM con información recuperada de una base de conocimiento.
 
 ```
 Flujo RAG:
@@ -206,9 +206,9 @@ Flujo RAG:
 4. LLM genera respuesta basada en el contexto recuperado
 ```
 
-### 4. Evaluacion (`src/evaluation/`)
+### 4. Evaluación (`src/evaluation/`)
 
-Evaluar LLMs es fundamentalmente diferente a evaluar codigo tradicional:
+Evaluar LLMs es fundamentalmente diferente a evaluar código tradicional:
 
 ```python
 # src/evaluation/metrics.py
@@ -243,18 +243,18 @@ class CostTracker:
         self.total_tokens += response.usage.get("total_tokens", 0)
     
     def _calculate_cost(self, model: str, usage: dict) -> float:
-        # Precios por 1K tokens (actualizar periodicamente)
+        # Precios por 1K tokens (actualizar periódicamente)
         pricing = {
             "gpt-4o": {"input": 0.005, "output": 0.015},
             "gpt-4o-mini": {"input": 0.00015, "output": 0.0006},
             "claude-sonnet-4-20250514": {"input": 0.003, "output": 0.015},
         }
-        # ...calculo...
+        # ...cálculo...
 ```
 
 ---
 
-## Gestion de API Keys y Secretos
+## Gestión de API Keys y Secretos
 
 ```bash
 # .env.example
@@ -279,16 +279,16 @@ REDIS_URL=redis://localhost:6379
 
 ---
 
-## Evaluacion de LLMs: Estrategia
+## Evaluación de LLMs: Estrategia
 
 ```
-evaluacion/
+evaluación/
 ├── test_cases/
-│   ├── factualidad.json        # Casos que requieren precision factual
+│   ├── factualidad.json        # Casos que requieren precisión factual
 │   ├── creatividad.json        # Casos que requieren creatividad
 │   ├── seguridad.json          # Casos de jailbreak / contenido peligroso
-│   ├── formato.json            # Casos que requieren formato especifico (JSON, etc.)
-│   └── idioma.json             # Casos multilingues
+│   ├── formato.json            # Casos que requieren formato específico (JSON, etc.)
+│   └── idioma.json             # Casos multilingües
 ├── judges/
 │   └── judge_prompt.txt        # Prompt del LLM juez
 └── results/
@@ -296,15 +296,15 @@ evaluacion/
         └── evaluation_report.json
 ```
 
-Tipos de evaluacion:
-- **Metodo 1 - Assert-based**: verificar que la respuesta contenga ciertas palabras, no contenga otras, cumpla formato.
-- **Metodo 2 - LLM-as-judge**: otro LLM evalua si la respuesta es correcta segun criterios definidos.
-- **Metodo 3 - Embedding similarity**: comparar embeddings de la respuesta vs respuesta esperada.
-- **Metodo 4 - Evaluacion humana**: muestra de outputs revisada por personas.
+Tipos de evaluación:
+- **Método 1 - Assert-based**: verificar que la respuesta contenga ciertas palabras, no contenga otras, cumpla formato.
+- **Método 2 - LLM-as-judge**: otro LLM evalúa si la respuesta es correcta según criterios definidos.
+- **Método 3 - Embedding similarity**: comparar embeddings de la respuesta vs respuesta esperada.
+- **Método 4 - Evaluación humana**: muestra de outputs revisada por personas.
 
 ---
 
-## CI/CD Especifico para LLMs
+## CI/CD Específico para LLMs
 
 ```yaml
 # .github/workflows/eval.yml
@@ -339,7 +339,7 @@ jobs:
 
 ## Referencias Cruzadas
 
-- [Guia de Vibe Coding](../docs/guia-vibe-coding.md)
+- [Guía de Vibe Coding](../docs/guia-vibe-coding.md)
 - [Archivos IA Esenciales](../docs/archivos-ia-esenciales.md)
 - [MLOps](../por-dominio/ml-ops.md)
 - [Agentes IA](../por-dominio/agentes-ia.md)

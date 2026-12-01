@@ -1,23 +1,23 @@
-# Entornos Virtuales, .venv y .env: La Guia Definitiva
+# Entornos Virtuales, .venv y .env: La Guía Definitiva
 
-Uno de los errores mas comunes en proyectos --especialmente en vibe coding-- es no entender como funcionan los entornos virtuales, las variables de entorno y por que son criticos para la reproducibilidad. Esta guia cubre todo lo que un ingeniero de IA necesita saber sobre `.venv`, `.env`, gestion de entornos y secretos.
+Uno de los errores más comunes en proyectos --especialmente en vibe coding-- es no entender cómo funcionan los entornos virtuales, las variables de entorno y por qué son críticos para la reproducibilidad. Esta guía cubre todo lo que un ingeniero de IA necesita saber sobre `.venv`, `.env`, gestión de entornos y secretos.
 
 ---
 
 ## 1. .venv -- El Entorno Virtual de Python
 
-### Que es un entorno virtual
+### Qué es un entorno virtual
 
-Un entorno virtual es una carpeta que contiene una instalacion aislada de Python con sus propias dependencias. **Cada proyecto debe tener su propio `.venv`**. Esto evita conflictos de versiones entre proyectos.
+Un entorno virtual es una carpeta que contiene una instalación aislada de Python con sus propias dependencias. **Cada proyecto debe tener su propio `.venv`**. Esto evita conflictos de versiones entre proyectos.
 
 ```
 mi-proyecto/
 ├── .venv/                   <-- Entorno virtual (NUNCA se commitea)
-│   ├── Lib/                 <-- Librerias instaladas (Windows)
+│   ├── Lib/                 <-- Librerías instaladas (Windows)
 │   │   └── site-packages/   <-- Paquetes pip instalados
 │   ├── bin/                 <-- Ejecutables (Linux/Mac)
 │   ├── Include/
-│   └── pyvenv.cfg           <-- Configuracion del entorno
+│   └── pyvenv.cfg           <-- Configuración del entorno
 ├── src/
 ├── pyproject.toml
 └── .gitignore
@@ -26,17 +26,17 @@ mi-proyecto/
 ### Crear un entorno virtual
 
 ```bash
-# Opcion 1: venv (incluido en Python 3.3+)
+# Opción 1: venv (incluido en Python 3.3+)
 python -m venv .venv
 
-# Opcion 2: uv (mas rapido, recomendado)
+# Opción 2: uv (más rápido, recomendado)
 uv venv
 
-# Opcion 3: virtualenv (mas funcionalidades)
+# Opción 3: virtualenv (más funcionalidades)
 pip install virtualenv
 virtualenv .venv
 
-# Opcion 4: Conda (para ciencia de datos)
+# Opción 4: Conda (para ciencia de datos)
 conda create -n mi-proyecto python=3.12
 conda activate mi-proyecto
 ```
@@ -53,7 +53,7 @@ conda activate mi-proyecto
 # Linux / macOS
 source .venv/bin/activate
 
-# Con uv (no necesita activacion)
+# Con uv (no necesita activación)
 uv run python script.py
 uv run pytest
 ```
@@ -75,7 +75,7 @@ venv.bak/
 ### Comandos esenciales
 
 ```bash
-# Ver que paquetes estan instalados
+# Ver que paquetes están instalados
 pip list
 pip freeze > requirements.txt    # Exportar dependencias
 
@@ -89,7 +89,7 @@ uv pip install fastapi sqlalchemy pydantic
 
 ### Node.js: node_modules
 
-El equivalente en el ecosistema Node.js es `node_modules/`, que tambien va en `.gitignore`:
+El equivalente en el ecosistema Node.js es `node_modules/`, que también va en `.gitignore`:
 
 ```gitignore
 node_modules/
@@ -103,7 +103,7 @@ Las dependencias se declaran en `package.json` y se instalan con `npm install`, 
 
 ### Que es un archivo .env
 
-Un archivo `.env` contiene variables de entorno en formato `CLAVE=VALOR`. Se usa para configuracion que cambia entre entornos (desarrollo, staging, produccion) y para **secretos** que jamas deben estar en el codigo fuente.
+Un archivo `.env` contiene variables de entorno en formato `CLAVE=VALOR`. Se usa para configuración que cambia entre entornos (desarrollo, staging, producción) y para **secretos** que jamás deben estar en el código fuente.
 
 ### Ejemplo de .env
 
@@ -120,7 +120,7 @@ GEMINI_API_KEY=AIza...
 APP_ENV=development
 DEBUG=true
 LOG_LEVEL=DEBUG
-SECRET_KEY=clave-super-secreta-cambiar-en-produccion
+SECRET_KEY=clave-super-secreta-cambiar-en-producción
 
 # Servicios externos
 REDIS_URL=redis://localhost:6379
@@ -188,7 +188,7 @@ API_BASE_URL=http://localhost:8000
 FRONTEND_URL=http://localhost:3000
 ```
 
-### Como cargar .env en el codigo
+### Cómo cargar .env en el código
 
 **Python con python-dotenv:**
 
@@ -223,7 +223,7 @@ class Settings(BaseSettings):
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
-settings = Settings()  # Lee .env automaticamente
+settings = Settings()  # Lee .env automáticamente
 ```
 
 **TypeScript/Node.js:**
@@ -236,19 +236,19 @@ const apiKey = process.env.OPENAI_API_KEY;
 const databaseUrl = process.env.DATABASE_URL;
 ```
 
-### Buenas practicas con .env
+### Buenas prácticas con .env
 
-1. **Jamas** commitear `.env`. Revisa `git status` antes de cada commit.
+1. **Jamás** commitear `.env`. Revisa `git status` antes de cada commit.
 2. **Siempre** mantener `.env.example` actualizado con todas las variables necesarias.
 3. Usar `python-dotenv` o `pydantic-settings` en Python; `dotenv` en Node.js.
-4. En produccion, usar secretos del sistema (AWS Secrets Manager, Azure Key Vault, GitHub Secrets, Vercel Env).
-5. No hacer `print(os.getenv("API_KEY"))` en logs o outputs publicos.
-6. Rotar claves periodicamente.
+4. En producción, usar secretos del sistema (AWS Secrets Manager, Azure Key Vault, GitHub Secrets, Vercel Env).
+5. No hacer `print(os.getenv("API_KEY"))` en logs o outputs públicos.
+6. Rotar claves periódicamente.
 7. Si accidentalmente commiteaste un `.env` con secretos, **rota las claves inmediatamente** y usa `git filter-branch` o `BFG Repo-Cleaner` para eliminarlo del historial.
 
 ---
 
-## 3. Gestion de Entornos por Herramienta
+## 3. Gestión de Entornos por Herramienta
 
 ### Python: Tabla Comparativa
 
@@ -256,9 +256,9 @@ const databaseUrl = process.env.DATABASE_URL;
 |-------------|------------------------|---------------|-------------------|-----------|
 | pip + venv | `requirements.txt` | `python -m venv .venv` | `pip install -r requirements.txt` | Lento |
 | Poetry | `pyproject.toml` | `poetry install` | `poetry add fastapi` | Medio |
-| uv (recomendado) | `pyproject.toml` | `uv venv` | `uv pip install -r requirements.txt` | Muy rapido |
-| Hatch | `pyproject.toml` | `hatch env create` | `hatch add fastapi` | Rapido |
-| PDM | `pyproject.toml` | `pdm install` | `pdm add fastapi` | Rapido |
+| uv (recomendado) | `pyproject.toml` | `uv venv` | `uv pip install -r requirements.txt` | Muy rápido |
+| Hatch | `pyproject.toml` | `hatch env create` | `hatch add fastapi` | Rápido |
+| PDM | `pyproject.toml` | `pdm install` | `pdm add fastapi` | Rápido |
 | Conda | `environment.yml` | `conda env create -f environment.yml` | `conda install` | Lento |
 | Pipenv | `Pipfile` | `pipenv install` | `pipenv install fastapi` | Medio |
 
@@ -267,15 +267,15 @@ const databaseUrl = process.env.DATABASE_URL;
 | Herramienta | Archivo de Dependencias | Instalar Paquetes | Velocidad |
 |-------------|------------------------|-------------------|-----------|
 | npm | `package.json` | `npm install` | Medio |
-| yarn | `package.json` | `yarn` | Rapido |
-| pnpm | `package.json` | `pnpm install` | Muy rapido |
-| bun | `package.json` | `bun install` | Muy rapido |
+| yarn | `package.json` | `yarn` | Rápido |
+| pnpm | `package.json` | `pnpm install` | Muy rápido |
+| bun | `package.json` | `bun install` | Muy rápido |
 
 ---
 
-## 4. Docker: El Entorno Maximo
+## 4. Docker: El Entorno Máximo
 
-Cuando la reproducibilidad es critica, Docker encapsula TODO el entorno (SO, Python, dependencias, variables). Un `Dockerfile` basico para un proyecto Python con IA:
+Cuando la reproducibilidad es crítica, Docker encapsula TODO el entorno (SO, Python, dependencias, variables). Un `Dockerfile` básico para un proyecto Python con IA:
 
 ```dockerfile
 FROM python:3.12-slim
@@ -296,7 +296,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiar codigo fuente
+# Copiar código fuente
 COPY . .
 
 # Puerto
@@ -344,15 +344,15 @@ volumes:
 Al iniciar un proyecto, verifica:
 
 ```
-[ ] .venv/ esta en .gitignore
-[ ] node_modules/ esta en .gitignore (si aplica)
-[ ] .env esta en .gitignore
-[ ] .env.example existe y esta commiteado
-[ ] requirements.txt / pyproject.toml / package.json existe y esta commiteado
+[ ] .venv/ está en .gitignore
+[ ] node_modules/ está en .gitignore (si aplica)
+[ ] .env está en .gitignore
+[ ] .env.example existe y está commiteado
+[ ] requirements.txt / pyproject.toml / package.json existe y está commiteado
 [ ] El README explica como crear el entorno virtual
 [ ] El README explica como instalar dependencias
 [ ] El README explica como configurar .env desde .env.example
-[ ] No hay claves API hardcodeadas en el codigo fuente
+[ ] No hay claves API hardcodeadas en el código fuente
 [ ] Las variables de entorno se cargan con dotenv / pydantic-settings
 [ ] Dockerfile disponible si se requiere reproducibilidad total
 ```
@@ -362,5 +362,5 @@ Al iniciar un proyecto, verifica:
 ## Referencias Cruzadas
 
 - [Archivos IA Esenciales](./archivos-ia-esenciales.md) -- RULES.md, CONTEXTO.md, AGENTS.md
-- [.gitignore Definitivo](./gitignore-definitivo.md) -- guia completa de exclusiones
-- [Guia de Vibe Coding](./guia-vibe-coding.md) -- flujos de trabajo con IA
+- [.gitignore Definitivo](./gitignore-definitivo.md) -- guía completa de exclusiones
+- [Guía de Vibe Coding](./guia-vibe-coding.md) -- flujos de trabajo con IA

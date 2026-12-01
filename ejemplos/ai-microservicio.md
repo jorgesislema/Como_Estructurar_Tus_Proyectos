@@ -1,10 +1,10 @@
 # Ejemplo: Microservicio de IA Profesional (Streaming, Rate Limiting, Fallback, Cache)
 
-Ejemplo de un microservicio de IA listo para produccion que combina todos los concerns criticos: streaming SSE, rate limiting por usuario, circuit breaker, multi-proveedor fallback, cache semantica, autenticacion y observabilidad.
+Ejemplo de un microservicio de IA listo para producción que combina todos los concerns criticos: streaming SSE, rate limiting por usuario, circuit breaker, multi-proveedor fallback, cache semántica, autenticación y observabilidad.
 
 ---
 
-## Arbol de Carpetas Completo
+## Árbol de Carpetas Completo
 
 ```bash
 ai-gateway/
@@ -54,7 +54,7 @@ ai-gateway/
 │   │   ├── google_provider.py       # Google (Gemini)
 │   │   ├── azure_provider.py        # Azure OpenAI
 │   │   ├── deepseek_provider.py     # DeepSeek
-│   │   ├── groq_provider.py         # Groq (rapido, barato)
+│   │   ├── groq_provider.py         # Groq (rápido, barato)
 │   │   ├── together_provider.py     # Together AI
 │   │   └── factory.py               # Provider factory
 │   ├── gateway/                      # API Gateway interno
@@ -67,13 +67,13 @@ ai-gateway/
 │   │   ├── __init__.py
 │   │   ├── sse_handler.py           # Server-Sent Events handler
 │   │   ├── chunk_processor.py       # Procesamiento de chunks
-│   │   └── connection_manager.py    # Gestion de conexiones activas
+│   │   └── connection_manager.py    # Gestión de conexiones activas
 │   ├── cache/                        # Cache de respuestas
 │   │   ├── __init__.py
 │   │   ├── exact_cache.py           # Cache exacta (Redis)
-│   │   ├── semantic_cache.py        # Cache semantica (Redis + embeddings)
-│   │   ├── cache_policy.py          # Politicas de cache (TTL, invalidation)
-│   │   └── cache_metrics.py         # Metricas de cache (hit rate, etc.)
+│   │   ├── semantic_cache.py        # Cache semántica (Redis + embeddings)
+│   │   ├── cache_policy.py          # Políticas de cache (TTL, invalidation)
+│   │   └── cache_metrics.py         # Métricas de cache (hit rate, etc.)
 │   ├── monitoring/                   # Observabilidad
 │   │   ├── __init__.py
 │   │   ├── metrics.py               # Prometheus metrics
@@ -84,7 +84,7 @@ ai-gateway/
 │   │   ├── __init__.py
 │   │   ├── input_guard.py           # Filtro de inputs
 │   │   ├── output_guard.py          # Filtro de outputs
-│   │   └── pii_detector.py          # Deteccion de PII
+│   │   └── pii_detector.py          # Detección de PII
 │   └── prompts/                      # Prompts del sistema
 │       ├── __init__.py
 │       └── templates/
@@ -122,7 +122,7 @@ ai-gateway/
 │       └── rules.yml
 ├── docs/
 │   ├── architecture.md
-│   ├── api.md                        # Documentacion de API
+│   ├── api.md                        # Documentación de API
 │   ├── rate_limiting.md
 │   └── failover_strategy.md
 ├── scripts/
@@ -177,17 +177,17 @@ Estados del circuit breaker por proveedor:
     v
 [ABIERTO] -> rechaza todas las llamadas (fast fail)
     |
-    | Despues de timeout (ej: 30s)
+    | Después de timeout (ej: 30s)
     v
 [SEMI-ABIERTO] -> permite algunas llamadas de prueba
     |
-    ├── Si tienen exito -> vuelve a CERRADO
+    ├── Si tienen éxito -> vuelve a CERRADO
     └── Si fallan -> vuelve a ABIERTO
 ```
 
-Configuracion tipica por proveedor:
+Configuración tipica por proveedor:
 - failure_threshold: 5 errores en 60s
-- success_threshold: 3 exitos consecutivos en semi-abierto
+- success_threshold: 3 éxitos consecutivos en semi-abierto
 - timeout: 30s en estado abierto
 
 ### 3. Cadena de Fallback (`src/gateway/fallback_chain.py`)
@@ -221,7 +221,7 @@ Body: {"messages": [...], "stream": true}
 
 Servidor: (EventSource connection)
 data: {"type": "token", "content": "La"}
-data: {"type": "token", "content": " configuracion"}
+data: {"type": "token", "content": " configuración"}
 data: {"type": "token", "content": " de"}
 data: {"type": "token", "content": " rate"}
 ...
@@ -229,17 +229,17 @@ data: {"type": "done", "usage": {"tokens": 150, "cost": 0.003}}
 data: {"type": "sources", "documents": ["doc_1", "doc_3"]}
 ```
 
-Manejo de desconexion: si el cliente cierra la conexion, se cancela la generacion y se registra el uso parcial.
+Manejo de desconexion: si el cliente cierra la conexion, se cancela la generación y se registra el uso parcial.
 
 ### 5. Cache Semantica (`src/cache/semantic_cache.py`)
 
 Dos niveles de cache:
 
 **Cache Exacta (Redis):**
-Para prompts identicos (mismo system prompt + mismos mensajes). TTL: 1 hora.
+Para prompts idénticos (mismo system prompt + mismos mensajes). TTL: 1 hora.
 
 **Cache Semantica (Redis + Embeddings):**
-Para preguntas semanticamente similares. El query del usuario se convierte a embedding y se busca en Redis. Si similitud coseno > 0.95, se devuelve respuesta cacheada.
+Para preguntas semánticamente similares. El query del usuario se convierte a embedding y se busca en Redis. Si similitud coseno > 0.95, se devuelve respuesta cacheada.
 
 ```
 Flujo de cache:
@@ -247,7 +247,7 @@ Flujo de cache:
 2. Verificar cache exacta (hash del prompt completo)
    ├── Hit -> devolver respuesta cacheada (latencia: ~5ms)
    └── Miss -> continuar
-3. Verificar cache semantica (embedding similarity)
+3. Verificar cache semántica (embedding similarity)
    ├── Hit -> devolver respuesta cacheada (latencia: ~20ms)
    └── Miss -> llamar al LLM
 4. LLM genera respuesta
@@ -257,14 +257,14 @@ Flujo de cache:
 
 ### 6. Observabilidad Integrada (`src/monitoring/`)
 
-Metricas Prometheus expuestas en `/metrics`:
+Métricas Prometheus expuestas en `/metrics`:
 
 ```
 # Latencia
 llm_request_duration_seconds{provider, model, status}  # histogram
 llm_time_to_first_token_seconds{provider, model}       # histogram
 
-# Trafico
+# Tráfico
 llm_requests_total{provider, model, status}             # counter
 llm_tokens_total{provider, model, type}                 # counter (input/output)
 
@@ -293,7 +293,7 @@ llm_errors_total{provider, error_type}                  # counter
 1. Cliente envia POST /api/v1/chat
    Headers: Authorization: Bearer sk-xxx
 
-2. Middleware de autenticacion
+2. Middleware de autenticación
    └── Valida API key contra Redis/DB
    └── Identifica tier del usuario (free/pro/enterprise)
 
@@ -307,25 +307,25 @@ llm_errors_total{provider, error_type}                  # counter
 
 5. Cache (antes de llamar al LLM)
    ├── Cache exacta: hit? -> devolver inmediatamente
-   └── Cache semantica: hit? -> devolver inmediatamente
+   └── Cache semántica: hit? -> devolver inmediatamente
 
-6. Seleccion de Provider
+6. Selección de Provider
    └── Segun modelo solicitado, disponibilidad, costo
    └── Circuit breaker: proveedor primario sano?
 
 7. Llamada al LLM (con tracing)
-   ├── Exito -> respuesta
+   ├── Éxito -> respuesta
    └── Error -> fallback chain (siguiente proveedor)
-       ├── Exito -> respuesta
+       ├── Éxito -> respuesta
        └── Error -> 503 Service Unavailable
 
 8. Guardrails de Output
    └── Filtra contenido inseguro en la respuesta
 
 9. Actualizar Cache
-   └── Almacenar en cache exacta + semantica
+   └── Almacenar en cache exacta + semántica
 
-10. Registrar metricas y costos
+10. Registrar métricas y costos
     └── Prometheus metrics, logs, cost tracker
 
 11. Devolver respuesta al cliente
@@ -335,7 +335,7 @@ llm_errors_total{provider, error_type}                  # counter
 
 ---
 
-## Configuracion de Entorno
+## Configuración de Entorno
 
 ```bash
 # .env.example
@@ -379,5 +379,5 @@ CIRCUIT_BREAKER_TIMEOUT_SECONDS=30
 
 - [LLM Ops](../por-dominio/llm-ops.md) -- operaciones y gateway
 - [IA Generativa](../por-dominio/ia-generativa.md) -- capa base de LLMs
-- [Observabilidad](../docs/observabilidad.md) -- metricas, logs, alertas
+- [Observabilidad](../docs/observabilidad.md) -- métricas, logs, alertas
 - [Networking y Seguridad](../docs/networking-seguridad.md) -- rate limiting, auth

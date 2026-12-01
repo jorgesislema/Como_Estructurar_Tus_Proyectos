@@ -1,20 +1,20 @@
-# Estructura y Buenas Practicas para Proyectos de LLM Ops
+# Estructura y Buenas Prácticas para Proyectos de LLM Ops
 
-LLM Ops (Large Language Model Operations) es la disciplina que aplica principios de DevOps y MLOps al ciclo de vida de modelos de lenguaje: fine-tuning, despliegue, monitoreo, evaluacion continua, gestion de prompts y optimizacion de costos.
+LLM Ops (Large Language Model Operations) es la disciplina que aplica principios de DevOps y MLOps al ciclo de vida de modelos de lenguaje: fine-tuning, despliegue, monitoreo, evaluación continua, gestión de prompts y optimización de costos.
 
-A diferencia de MLOps tradicional, LLM Ops lidia con desafios unicos: prompts como artefactos versionables, evaluacion cualitativa de outputs, gestion de tokens/costos, multiples proveedores de LLM y latencia de inferencia.
+A diferencia de MLOps tradicional, LLM Ops lidia con desafíos únicos: prompts como artefactos versionables, evaluación cualitativa de outputs, gestión de tokens/costos, múltiples proveedores de LLM y latencia de inferencia.
 
 ---
 
 ## Principios Clave de LLM Ops
 
-1. **Prompts como codigo**: versionado, testing, CI/CD, rollback de prompts.
-2. **Evaluacion continua**: no solo en deploy, sino monitoreo constante de calidad de outputs.
-3. **Multi-proveedor**: abstraccion para usar OpenAI, Anthropic, Google, Azure, modelos locales.
+1. **Prompts como código**: versionado, testing, CI/CD, rollback de prompts.
+2. **Evaluación continua**: no solo en deploy, sino monitoreo constante de calidad de outputs.
+3. **Multi-proveedor**: abstracción para usar OpenAI, Anthropic, Google, Azure, modelos locales.
 4. **Observabilidad**: tracing de llamadas, costos, latencia, tasa de errores.
-5. **Fine-tuning gestionado**: datasets versionados, jobs reproducibles, evaluacion pre/post.
-6. **Guardrails**: filtros de contenido, validacion de outputs, prevencion de jailbreaks.
-7. **Eficiencia de costos**: caching, model distillation, model routing (modelo pequeno para tareas simples).
+5. **Fine-tuning gestionado**: datasets versionados, jobs reproducibles, evaluación pre/post.
+6. **Guardrails**: filtros de contenido, validación de outputs, prevención de jailbreaks.
+7. **Eficiencia de costos**: caching, model distillation, model routing (modelo pequeño para tareas simples).
 
 ---
 
@@ -25,7 +25,7 @@ mi-llm-ops/
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml                 # Tests, linting
-│   │   ├── eval-continua.yml      # Evaluacion programada
+│   │   ├── eval-continua.yml      # Evaluación programada
 │   │   ├── deploy-model.yml       # Despliegue de modelo fine-tuned
 │   │   ├── deploy-prompt.yml      # Despliegue de prompts
 │   │   └── cost-alert.yml         # Alertas de costos
@@ -60,7 +60,7 @@ mi-llm-ops/
 │   │   ├── groq.py
 │   │   ├── deepseek.py
 │   │   └── local.py              # Ollama, vLLM, llama.cpp
-│   ├── prompts/                   # Gestion de prompts
+│   ├── prompts/                   # Gestión de prompts
 │   │   ├── __init__.py
 │   │   ├── registry.py           # Registro central de prompts
 │   │   ├── templates/            # Templates Jinja2
@@ -70,12 +70,12 @@ mi-llm-ops/
 │   │   └── deploy.py             # Script de despliegue de prompts
 │   ├── fine_tuning/              # Fine-tuning de modelos
 │   │   ├── __init__.py
-│   │   ├── dataset_builder.py   # Construccion de datasets
-│   │   ├── dataset_validator.py # Validacion de datasets
-│   │   ├── job_submitter.py     # Envio de jobs de fine-tuning
+│   │   ├── dataset_builder.py   # Construcción de datasets
+│   │   ├── dataset_validator.py # Validación de datasets
+│   │   ├── job_submitter.py     # Envío de jobs de fine-tuning
 │   │   ├── job_monitor.py       # Monitoreo de jobs
-│   │   └── evaluator.py         # Evaluacion post fine-tuning
-│   ├── evaluation/               # Evaluacion de modelos y prompts
+│   │   └── evaluator.py         # Evaluación post fine-tuning
+│   ├── evaluation/               # Evaluación de modelos y prompts
 │   │   ├── __init__.py
 │   │   ├── metrics/
 │   │   │   ├── accuracy.py
@@ -86,7 +86,7 @@ mi-llm-ops/
 │   │   ├── judges/
 │   │   │   └── llm_judge.py     # LLM-as-judge
 │   │   ├── test_suites/
-│   │   │   ├── regression.json  # Tests de regresion
+│   │   │   ├── regression.json  # Tests de regresión
 │   │   │   └── safety.json      # Tests de seguridad
 │   │   └── runner.py
 │   ├── observability/            # Monitoreo y tracing
@@ -100,15 +100,15 @@ mi-llm-ops/
 │   │   ├── __init__.py
 │   │   ├── input_guard.py       # Filtro de inputs
 │   │   ├── output_guard.py      # Filtro de outputs
-│   │   ├── pii_detector.py      # Deteccion de PII
+│   │   ├── pii_detector.py      # Detección de PII
 │   │   └── jailbreak_detector.py
 │   ├── cache/                    # Cache de respuestas
 │   │   ├── __init__.py
-│   │   ├── semantic_cache.py    # Cache semantica (Redis + embeddings)
+│   │   ├── semantic_cache.py    # Cache semántica (Redis + embeddings)
 │   │   └── exact_cache.py       # Cache exacta (Redis)
 │   ├── routing/                  # Enrutamiento inteligente
 │   │   ├── __init__.py
-│   │   └── model_router.py      # Seleccion de modelo por tarea
+│   │   └── model_router.py      # Selección de modelo por tarea
 │   └── api/                      # API del servicio
 │       ├── __init__.py
 │       ├── router.py
@@ -118,7 +118,7 @@ mi-llm-ops/
 │   ├── unit/
 │   ├── integration/
 │   └── fixtures/
-├── datasets/                     # Datasets para fine-tuning y evaluacion
+├── datasets/                     # Datasets para fine-tuning y evaluación
 │   ├── raw/
 │   ├── processed/
 │   └── README.md
@@ -136,7 +136,7 @@ mi-llm-ops/
 ├── docs/
 │   ├── architecture.md
 │   ├── prompts.md
-│   ├── models.md                # Catalogo de modelos disponibles
+│   ├── models.md                # Catálogo de modelos disponibles
 │   └── runbooks/                # Procedimientos operativos
 │       ├── incident_response.md
 │       └── model_rollback.md
@@ -191,21 +191,21 @@ class LLMGateway:
 
 ### 2. Enrutamiento Inteligente (`src/routing/`)
 
-Decide que modelo usar segun la tarea:
+Decide qué modelo usar según la tarea:
 
 ```python
 # src/routing/model_router.py
 class ModelRouter:
     ROUTING_RULES = {
-        "simple": {        # Tareas simples (clasificacion, extraccion)
+        "simple": {        # Tareas simples (clasificación, extracción)
             "primary": ("openai", "gpt-4o-mini"),
             "fallback": ("groq", "llama-3.1-8b"),
         },
-        "complex": {       # Tareas complejas (razonamiento, codigo)
+        "complex": {       # Tareas complejas (razonamiento, código)
             "primary": ("anthropic", "claude-sonnet-4-20250514"),
             "fallback": ("openai", "gpt-4o"),
         },
-        "creative": {      # Tareas creativas (escritura, ideacion)
+        "creative": {      # Tareas creativas (escritura, ideación)
             "primary": ("anthropic", "claude-opus-4-20250514"),
             "fallback": ("openai", "gpt-4o"),
         },
@@ -220,7 +220,7 @@ class ModelRouter:
         return rule["primary"]
 ```
 
-### 3. Cache Semantica (`src/cache/`)
+### 3. Cache Semántica (`src/cache/`)
 
 Evita llamadas repetidas al LLM para preguntas similares:
 
@@ -287,7 +287,7 @@ class FineTuningPipeline:
         return job_id
 ```
 
-### 5. Evaluacion Continua (`src/evaluation/`)
+### 5. Evaluación Continua (`src/evaluation/`)
 
 ```python
 # src/evaluation/runner.py
@@ -304,7 +304,7 @@ class ContinuousEvaluator:
                 response = await self.gateway.generate(
                     messages=test_case.messages,
                     model=suite.model,
-                    temperature=0  # Deterministico para evaluacion
+                    temperature=0  # Determinístico para evaluación
                 )
                 
                 scores = {}
@@ -314,7 +314,7 @@ class ContinuousEvaluator:
                 
                 report.add_result(test_case, scores)
         
-        # Alertar si hay degradacion
+        # Alertar si hay degradación
         if report.is_degrading():
             self._alert(report)
         
@@ -325,7 +325,7 @@ class ContinuousEvaluator:
 
 ## Monitoreo y Alertas
 
-### Metricas Clave a Monitorear
+### Métricas Clave a Monitorear
 
 ```
 LLM-Specific:
@@ -336,7 +336,7 @@ LLM-Specific:
 ├── tasa_de_error            # Errores (rate limit, timeout, 5xx)
 ├── tasa_de_cache_hit        # Porcentaje de cache hits
 ├── puntuacion_evaluacion    # Score de calidad de outputs
-└── tasa_de_guardrail_activado  # Veces que se activo un guardrail
+└── tasa_de_guardrail_activado  # Veces que se activó un guardrail
 
 Sistema:
 ├── cpu_usage
@@ -363,7 +363,7 @@ Sistema:
         "targets": [{"expr": "histogram_quantile(0.99, llm_latency_ms) by (model)"}]
       },
       {
-        "title": "Evaluacion de Calidad (ultimos 7 dias)",
+        "title": "Evaluación de Calidad (últimos 7 días)",
         "type": "timeseries",
         "targets": [{"expr": "llm_eval_score"}],
         "thresholds": [{"value": 0.7, "color": "red"}]
@@ -415,9 +415,9 @@ jobs:
 ## Referencias Cruzadas
 
 - [IA Generativa y LLMs](./ia-generativa.md) -- desarrollo de aplicaciones LLM
-- [Agentes IA](./agentes-ia.md) -- agentes autonomos
+- [Agentes IA](./agentes-ia.md) -- agentes autónomos
 - [MLOps](./ml-ops.md) -- fundamentos de MLOps
-- [Ciencia de Datos](./ciencia-datos.md) -- gestion de datos y experimentos
-- [Guia de Vibe Coding](../docs/guia-vibe-coding.md)
+- [Ciencia de Datos](./ciencia-datos.md) -- gestión de datos y experimentos
+- [Guía de Vibe Coding](../docs/guia-vibe-coding.md)
 - [Archivos IA Esenciales](../docs/archivos-ia-esenciales.md)
 - [Ejemplo: Fine-tuning LLM](../ejemplos/llm-finetuning.md)

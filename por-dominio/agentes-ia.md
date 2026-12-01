@@ -1,19 +1,19 @@
-# Estructura y Buenas Practicas para Proyectos de Agentes de IA
+# Estructura y Buenas Prácticas para Proyectos de Agentes de IA
 
-Un agente de IA es un sistema que utiliza un LLM como "cerebro" para razonar, planificar, usar herramientas y ejecutar acciones de forma autonoma o semi-autonoma para cumplir objetivos. A diferencia de una simple llamada a un LLM, un agente mantiene un ciclo de: percibir -> razonar -> actuar -> observar -> repetir.
+Un agente de IA es un sistema que utiliza un LLM como "cerebro" para razonar, planificar, usar herramientas y ejecutar acciones de forma autónoma o semi-autónoma para cumplir objetivos. A diferencia de una simple llamada a un LLM, un agente mantiene un ciclo de: percibir -> razonar -> actuar -> observar -> repetir.
 
-Ejemplos: asistentes de codigo (Devin, OpenCode), agentes de atencion al cliente, agentes de investigacion, agentes de automatizacion de tareas.
+Ejemplos: asistentes de código (Devin, OpenCode), agentes de atención al cliente, agentes de investigación, agentes de automatización de tareas.
 
 ---
 
 ## Principios Clave para Agentes de IA
 
-1. **Ciclo de razonamiento**: el agente itera: recibe entrada, razona (LLM), elige accion, ejecuta herramienta, observa resultado, repite.
+1. **Ciclo de razonamiento**: el agente itera: recibe entrada, razona (LLM), elige acción, ejecuta herramienta, observa resultado, repite.
 2. **Herramientas tipadas**: cada herramienta tiene un schema claro de entrada/salida (function calling).
-3. **Memoria**: el agente recuerda el contexto de la conversacion y los resultados de acciones previas.
-4. **Planificacion**: el agente descompone tareas complejas en sub-tareas.
-5. **Seguridad y limites**: el agente debe tener restricciones claras (sandbox, permisos, budget).
-6. **Observabilidad**: registrar cada paso del agente para debugging y auditoria.
+3. **Memoria**: el agente recuerda el contexto de la conversación y los resultados de acciones previas.
+4. **Planificación**: el agente descompone tareas complejas en sub-tareas.
+5. **Seguridad y límites**: el agente debe tener restricciones claras (sandbox, permisos, budget).
+6. **Observabilidad**: registrar cada paso del agente para debugging y auditoría.
 7. **Manejo de errores**: si una herramienta falla, el agente debe recuperarse o escalar.
 
 ---
@@ -25,7 +25,7 @@ mi-agente-ia/
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml
-│   │   ├── eval.yml             # Evaluacion del agente
+│   │   ├── eval.yml             # Evaluación del agente
 │   │   └── cd.yml
 │   └── copilot-instructions.md
 ├── .cursor/
@@ -43,13 +43,13 @@ mi-agente-ia/
 │   ├── __init__.py
 │   ├── main.py                  # CLI o API principal
 │   ├── config.py
-│   ├── agent/                   # Nucleo del agente
+│   ├── agent/                   # Núcleo del agente
 │   │   ├── __init__.py
 │   │   ├── core.py              # Bucle principal del agente (reasoning loop)
-│   │   ├── state.py             # Maquina de estados del agente
-│   │   ├── planner.py           # Planificacion de tareas
-│   │   ├── executor.py          # Ejecucion de acciones
-│   │   └── reflector.py         # Autoevaluacion y reflexion
+│   │   ├── state.py             # Máquina de estados del agente
+│   │   ├── planner.py           # Planificación de tareas
+│   │   ├── executor.py          # Ejecución de acciones
+│   │   └── reflector.py         # Autoevaluación y reflexión
 │   ├── llm/                     # Capa de LLM (heredado de ia-generativa)
 │   │   ├── __init__.py
 │   │   ├── base.py
@@ -61,9 +61,9 @@ mi-agente-ia/
 │   │   ├── base.py              # Clase base para herramientas
 │   │   ├── registry.py          # Registro de herramientas disponibles
 │   │   ├── file_system.py       # Leer/escribir archivos
-│   │   ├── web_search.py        # Busqueda web
+│   │   ├── web_search.py        # Búsqueda web
 │   │   ├── web_scraper.py       # Extraer contenido web
-│   │   ├── code_executor.py     # Ejecutar codigo en sandbox
+│   │   ├── code_executor.py     # Ejecutar código en sandbox
 │   │   ├── terminal.py          # Ejecutar comandos de terminal
 │   │   ├── database_query.py    # Consultar base de datos
 │   │   ├── api_caller.py        # Llamar APIs externas
@@ -72,7 +72,7 @@ mi-agente-ia/
 │   ├── memory/                  # Memoria del agente
 │   │   ├── __init__.py
 │   │   ├── base.py
-│   │   ├── short_term.py        # Memoria de corto plazo (conversacion actual)
+│   │   ├── short_term.py        # Memoria de corto plazo (conversación actual)
 │   │   ├── long_term.py         # Memoria de largo plazo (vector store)
 │   │   ├── working.py           # Memoria de trabajo (scratchpad)
 │   │   └── entity.py            # Memoria de entidades (personas, lugares)
@@ -84,12 +84,12 @@ mi-agente-ia/
 │   │   │   ├── researcher.txt   # Prompt para agente investigador
 │   │   │   └── assistant.txt    # Prompt para asistente general
 │   │   └── reflection/
-│   │       └── self_critique.txt # Prompt para autoevaluacion
-│   ├── sandbox/                 # Entorno de ejecucion seguro
+│   │       └── self_critique.txt # Prompt para autoevaluación
+│   ├── sandbox/                 # Entorno de ejecución seguro
 │   │   ├── __init__.py
 │   │   ├── docker_sandbox.py    # Sandbox con Docker
 │   │   └── restricted_exec.py   # Exec restringido
-│   ├── safety/                  # Seguridad y limites
+│   ├── safety/                  # Seguridad y límites
 │   │   ├── __init__.py
 │   │   ├── guardrails.py        # Guardrails (NeMo, etc.)
 │   │   ├── content_filter.py    # Filtro de contenido
@@ -99,7 +99,7 @@ mi-agente-ia/
 │   │   ├── __init__.py
 │   │   ├── tracer.py            # Tracing de pasos del agente
 │   │   ├── logger.py            # Logging estructurado
-│   │   └── metrics.py           # Metricas (latencia, tasa de exito)
+│   │   └── metrics.py           # Métricas (latencia, tasa de éxito)
 │   ├── api/                     # API REST (si aplica)
 │   │   ├── __init__.py
 │   │   ├── router.py
@@ -121,30 +121,30 @@ mi-agente-ia/
 │   └── fixtures/
 │       ├── mock_llm.py          # Mock de LLM para tests
 │       └── test_tasks.json      # Tareas de prueba
-├── evals/                       # Evaluacion del agente
+├── evals/                       # Evaluación del agente
 │   ├── tasks/
-│   │   ├── coding.json          # Tareas de programacion
+│   │   ├── coding.json          # Tareas de programación
 │   │   ├── reasoning.json       # Tareas de razonamiento
-│   │   ├── web_tasks.json       # Tareas de navegacion web
+│   │   ├── web_tasks.json       # Tareas de navegación web
 │   │   └── tool_use.json        # Tareas de uso de herramientas
-│   ├── metrics.py               # Metricas de evaluacion
-│   ├── runner.py                # Ejecutor de evaluacion
+│   ├── metrics.py               # Métricas de evaluación
+│   ├── runner.py                # Ejecutor de evaluación
 │   └── dashboard.py             # Dashboard de resultados
 ├── scripts/
 │   ├── run_agent.py             # Ejecutar agente desde terminal
-│   ├── run_evals.py             # Ejecutar suite de evaluacion
+│   ├── run_evals.py             # Ejecutar suite de evaluación
 │   └── deploy.sh
 └── docs/
     ├── architecture.md
-    ├── tools.md                  # Documentacion de herramientas
-    └── safety.md                 # Documentacion de seguridad
+    ├── tools.md                  # Documentación de herramientas
+    └── safety.md                 # Documentación de seguridad
 ```
 
 ---
 
 ## El Bucle del Agente (Reasoning Loop)
 
-El corazon de cualquier agente es su bucle de razonamiento. Implementacion de referencia:
+El corazón de cualquier agente es su bucle de razonamiento. Implementación de referencia:
 
 ```python
 # src/agent/core.py
@@ -156,7 +156,7 @@ from typing import Any
 class AgentStep:
     thought: str           # Razonamiento del LLM
     action: str | None     # Herramienta seleccionada (None = respuesta final)
-    action_input: dict     # Parametros para la herramienta
+    action_input: dict     # Parámetros para la herramienta
     observation: str       # Resultado de la herramienta
     step_number: int
 
@@ -182,7 +182,7 @@ class Agent:
             # 1. Construir contexto (system prompt + historial + herramientas)
             context = self._build_context(state)
             
-            # 2. LLM razona y decide accion
+            # 2. LLM razona y decide acción
             response = await self.llm.generate(context)
             thought, action, action_input = self._parse_response(response)
             
@@ -270,11 +270,11 @@ class WebSearchInput(ToolInput):
 
 class WebSearchTool(BaseTool):
     name = "web_search"
-    description = "Busca en la web usando un motor de busqueda"
+    description = "Busca en la web usando un motor de búsqueda"
     input_schema = WebSearchInput
     
     async def execute(self, query: str, max_results: int = 5) -> str:
-        # Implementacion con SerpAPI, Tavily, Brave Search, etc.
+        # Implementación con SerpAPI, Tavily, Brave Search, etc.
         results = await self.search_api.search(query, limit=max_results)
         return self._format_results(results)
 ```
@@ -287,27 +287,27 @@ Tipos de memoria que un agente necesita:
 
 ```
 Memoria de Corto Plazo (Short-term)
-  └── Conversacion actual, ultimos N mensajes
-      └── Implementacion: lista en memoria, Redis
+  └── Conversación actual, últimos N mensajes
+      └── Implementación: lista en memoria, Redis
 
 Memoria de Trabajo (Working Memory)  
   └── Notas, resultados intermedios, variables
-      └── Implementacion: diccionario en memoria
+      └── Implementación: diccionario en memoria
 
 Memoria de Largo Plazo (Long-term)
   └── Conversaciones pasadas, aprendizajes, preferencias del usuario
-      └── Implementacion: vector store + base de datos
+      └── Implementación: vector store + base de datos
 
 Memoria de Entidades (Entity Memory)
-  └── Informacion sobre entidades especificas (personas, proyectos)
-      └── Implementacion: base de datos relacional + embeddings
+  └── Información sobre entidades específicas (personas, proyectos)
+      └── Implementación: base de datos relacional + embeddings
 ```
 
 ---
 
-## Seguridad y Limites (Safety)
+## Seguridad y Límites (Safety)
 
-Un agente autonomo es potencialmente peligroso. Debe tener:
+Un agente autónomo es potencialmente peligroso. Debe tener:
 
 ```python
 # src/safety/guardrails.py
@@ -333,8 +333,8 @@ class AgentGuardrails:
     
     def check_action(self, action: str, action_input: dict) -> bool:
         if action in self.blocked_actions:
-            raise SafetyViolation(f"Accion bloqueada: {action}")
-        # ... mas verificaciones ...
+            raise SafetyViolation(f"Acción bloqueada: {action}")
+        # ... más verificaciones ...
         return True
     
     def check_budget(self, total_cost: float) -> bool:
@@ -353,7 +353,7 @@ class AgentGuardrails:
 Pensar -> Actuar -> Observar -> Pensar -> Actuar -> ... -> Responder
 ```
 
-### 2. Agente con Planificacion
+### 2. Agente con Planificación
 
 ```
 Planificar -> [Ejecutar paso 1 -> Observar] -> [Ejecutar paso 2 -> ...] -> Verificar -> Responder
@@ -388,7 +388,7 @@ mi-sistema-multiagente/
 │   │   ├── reviewer/           # Agente revisor
 │   │   ├── planner/            # Agente planificador
 │   │   └── communicator/       # Agente comunicador
-│   ├── communication/          # Comunicacion entre agentes
+│   ├── communication/          # Comunicación entre agentes
 │   │   ├── message_bus.py
 │   │   └── protocols.py
 │   └── shared/                 # Recursos compartidos
@@ -398,9 +398,9 @@ mi-sistema-multiagente/
 
 ---
 
-## Evaluacion de Agentes
+## Evaluación de Agentes
 
-Evaluar un agente es mas complejo que evaluar una funcion tradicional:
+Evaluar un agente es más complejo que evaluar una función tradicional:
 
 ```python
 # evals/runner.py
@@ -441,7 +441,7 @@ class AgentEvaluator:
 
 - [IA Generativa y LLMs](./ia-generativa.md) -- capa base de LLMs
 - [LLM Ops](./llm-ops.md) -- operaciones y despliegue
-- [MLOps](./ml-ops.md) -- practicas de MLOps aplicables
-- [Guia de Vibe Coding](../docs/guia-vibe-coding.md) -- flujos con IA
+- [MLOps](./ml-ops.md) -- prácticas de MLOps aplicables
+- [Guía de Vibe Coding](../docs/guia-vibe-coding.md) -- flujos con IA
 - [Archivos IA Esenciales](../docs/archivos-ia-esenciales.md)
 - [Ejemplo: Proyecto Agente IA](../ejemplos/agente-ia-proyecto.md)

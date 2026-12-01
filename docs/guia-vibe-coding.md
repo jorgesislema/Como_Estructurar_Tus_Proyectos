@@ -1,26 +1,26 @@
-# Guia de Vibe Coding: Del Nivel Basico al Avanzado
+# Guía de Vibe Coding: Del Nivel Básico al Avanzado
 
-Vibe coding es el paradigma de desarrollo donde un programador --con o sin experiencia previa-- utiliza asistentes de inteligencia artificial (Cursor, Copilot, Claude, ChatGPT, Aider, OpenCode) para generar, modificar y mantener codigo mediante lenguaje natural. Esta guia cubre como estructurar un repositorio para que la IA trabaje de forma eficiente, desde el proyecto mas simple hasta sistemas profesionales.
+Vibe coding es el paradigma de desarrollo donde un programador --con o sin experiencia previa-- utiliza asistentes de inteligencia artificial (Cursor, Copilot, Claude, ChatGPT, Aider, OpenCode) para generar, modificar y mantener código mediante lenguaje natural. Esta guía cubre cómo estructurar un repositorio para que la IA trabaje de forma eficiente, desde el proyecto más simple hasta sistemas profesionales.
 
 ---
 
-## Indice de Niveles
+## Índice de Niveles
 
-| Nivel | Perfil | Herramientas | Tiempo tipico de proyecto |
+| Nivel | Perfil | Herramientas | Tiempo típico de proyecto |
 |-------|--------|--------------|---------------------------|
 | **Nivel 0: Chispa** | Nunca ha programado | ChatGPT, Claude (web) | Horas |
-| **Nivel 1: Principiante** | Sabe lo basico, usa IA para todo | Cursor, Copilot | Dias |
+| **Nivel 1: Principiante** | Sabe lo básico, usa IA para todo | Cursor, Copilot | Días |
 | **Nivel 2: Intermedio** | Programa, la IA acelera | Cursor + reglas, Aider | Semanas |
 | **Nivel 3: Avanzado** | Ingeniero, la IA es un par | Agentes, multi-agente | Meses |
-| **Nivel 4: Experto** | Arquitecto, dirige agentes | Orquestacion de agentes | Continuo |
+| **Nivel 4: Experto** | Arquitecto, dirige agentes | Orquestación de agentes | Continuo |
 
 ---
 
 ## Nivel 0: Chispa ("Nunca he programado")
 
-Perfil: persona sin experiencia en programacion que quiere crear algo usando IA conversacional.
+Perfil: persona sin experiencia en programación que quiere crear algo usando IA conversacional.
 
-### Estructura minima
+### Estructura mínima
 
 ```
 mi-proyecto/
@@ -33,7 +33,7 @@ mi-proyecto/
 
 ### Archivos esenciales
 
-**.gitignore minimo:**
+**.gitignore mínimo:**
 ```gitignore
 .venv/
 .env
@@ -51,7 +51,7 @@ OPENAI_API_KEY=sk-...
 
 Generado con [ChatGPT | Claude]. Un [descripcion breve].
 
-## Como ejecutar
+## Cómo ejecutar
 1. Crear entorno: `python -m venv .venv`
 2. Activar: `.venv\Scripts\activate` (Windows) o `source .venv/bin/activate` (Mac/Linux)
 3. Instalar: `pip install -r requirements.txt`
@@ -61,7 +61,7 @@ Generado con [ChatGPT | Claude]. Un [descripcion breve].
 
 ### Flujo de trabajo
 1. Describir que se quiere construir en ChatGPT/Claude
-2. Pegar el codigo generado en el archivo
+2. Pegar el código generado en el archivo
 3. Ejecutar, ver errores, pegarlos de vuelta a la IA
 4. Iterar hasta que funcione
 5. Pedir a la IA que genere README.md
@@ -69,14 +69,14 @@ Generado con [ChatGPT | Claude]. Un [descripcion breve].
 ### Limitaciones de este nivel
 - Sin tests
 - Sin control de versiones riguroso
-- Sin separacion de responsabilidades
-- Dificil de mantener a largo plazo
+- Sin separación de responsabilidades
+- Difícil de mantener a largo plazo
 
 ---
 
 ## Nivel 1: Principiante Vibe Coder
 
-Perfil: ya entiende que es un repositorio, Git, entornos virtuales, pero la IA escribe la mayoria del codigo.
+Perfil: ya entiende que es un repositorio, Git, entornos virtuales, pero la IA escribe la mayoría del código.
 
 ### Estructura del proyecto
 
@@ -85,12 +85,12 @@ mi-proyecto/
 ├── .gitignore
 ├── .env.example
 ├── README.md
-├── RULES.md                   # Reglas basicas que el LLM debe seguir
+├── RULES.md                   # Reglas básicas que el LLM debe seguir
 ├── requirements.txt
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                # Punto de entrada
-│   ├── config.py              # Configuracion desde .env
+│   ├── config.py              # Configuración desde .env
 │   ├── utils.py               # Funciones de utilidad
 │   └── [feature]/
 │       ├── __init__.py
@@ -101,14 +101,14 @@ mi-proyecto/
     └── README.md
 ```
 
-### Contenido de RULES.md (version principiante)
+### Contenido de RULES.md (versión principiante)
 
 ```markdown
 # Reglas del Proyecto
 
 ## Lenguaje
 - Python 3.11+
-- Usar tipos en todas las funciones (def funcion(x: str) -> int:)
+- Usar tipos en todas las funciones (def función(x: str) -> int:)
 - Formatear con Ruff
 
 ## Convenciones
@@ -122,8 +122,8 @@ mi-proyecto/
 - NO hagas commit de .env ni .venv/
 
 ## Testing
-- Escribir un test basico para cada funcion nueva
-- Ejecutar pytest antes de considerar el codigo como terminado
+- Escribir un test básico para cada función nueva
+- Ejecutar pytest antes de considerar el código como terminado
 
 ## Al Pedirle a la IA
 - Pedir explicaciones de lo que genera
@@ -134,26 +134,26 @@ mi-proyecto/
 ### Prompt template para este nivel
 
 ```
-Necesito que generes un [script/modulo/funcion] en Python que haga [descripcion].
+Necesito que generes un [script/módulo/función] en Python que haga [descripción].
 
 Reglas del proyecto (RULES.md):
 - Usar tipos en todas las funciones
 - snake_case para variables y funciones
 - Manejar errores con try/except
 - Incluir docstrings
-- Usar las librerias: [listar librerias instaladas]
+- Usar las librerías: [listar librerías instaladas]
 
-El codigo debe ir en src/[ruta].py
+El código debe ir en src/[ruta].py
 Las variables de entorno se leen desde config.py
 
-Ademas, genera un test basico en tests/test_[nombre].py
+Además, genera un test básico en tests/test_[nombre].py
 ```
 
 ---
 
 ## Nivel 2: Intermedio Vibe Coder
 
-Perfil: programador que usa IA como acelerador. Entiende arquitectura, patrones, testing. La IA genera el codigo pero el diseno general es humano.
+Perfil: programador que usa IA como acelerador. Entiende arquitectura, patrones, testing. La IA genera el código pero el diseño general es humano.
 
 ### Estructura del proyecto
 
@@ -217,14 +217,14 @@ Ver [Archivos IA Esenciales](./archivos-ia-esenciales.md#2-contextomd----el-cere
 
 ### Flujo de trabajo con IA en nivel intermedio
 
-1. **Disenar** la arquitectura (humano o humano+IA)
+1. **Diseñar** la arquitectura (humano o humano+IA)
 2. **Escribir CONTEXTO.md** para que la IA entienda el proyecto
 3. **Crear RULES.md** con convenciones
 4. **Crear AGENTS.md** con comportamiento esperado
 5. Para cada feature:
    - Describir el requerimiento en lenguaje natural
-   - La IA genera el codigo siguiendo el contexto y las reglas
-   - Revisar el codigo generado (el humano valida)
+   - La IA genera el código siguiendo el contexto y las reglas
+   - Revisar el código generado (el humano valida)
    - La IA genera los tests
    - Ejecutar tests y CI
    - Merge
@@ -233,7 +233,7 @@ Ver [Archivos IA Esenciales](./archivos-ia-esenciales.md#2-contextomd----el-cere
 
 ## Nivel 3: Avanzado Vibe Coder
 
-Perfil: ingeniero de software que dirige agentes de IA autonomos. Los agentes ejecutan tareas completas: analisis, implementacion, testing, documentacion.
+Perfil: ingeniero de software que dirige agentes de IA autónomos. Los agentes ejecutan tareas completas: análisis, implementación, testing, documentación.
 
 ### Estructura del proyecto
 
@@ -243,7 +243,7 @@ mi-proyecto/
 │   ├── workflows/
 │   │   ├── ci.yml
 │   │   ├── cd.yml
-│   │   ├── agent-review.yml   # Agente revisor automatico de PRs
+│   │   ├── agent-review.yml   # Agente revisor automático de PRs
 │   │   └── release-drafter.yml
 │   └── copilot-instructions.md
 ├── .cursor/
@@ -276,7 +276,7 @@ mi-proyecto/
 │   ├── domain/
 │   ├── infrastructure/
 │   ├── services/
-│   └── workers/               # Tareas asincronas (Celery, etc.)
+│   └── workers/               # Tareas asíncronas (Celery, etc.)
 ├── tests/
 │   ├── unit/
 │   ├── integration/
@@ -300,13 +300,13 @@ mi-proyecto/
 
 Ver [Archivos IA Esenciales](./archivos-ia-esenciales.md#3-agentsmd----instrucciones-para-agentes-de-ia-autonomos) para la plantilla completa con permisos y restricciones.
 
-### Orquestacion multi-agente (nivel avanzado)
+### Orquestación multi-agente (nivel avanzado)
 
-En este nivel se pueden usar multiples agentes especializados:
+En este nivel se pueden usar múltiples agentes especializados:
 
 ```
 agentes/
-├── arquitecto/       # Disena la arquitectura, toma decisiones de diseno
+├── arquitecto/       # Diseña la arquitectura, toma decisiones de diseño
 ├── desarrollador/    # Implementa features
 ├── revisor/          # Revisa PRs, verifica reglas
 ├── tester/           # Escribe tests, verifica cobertura
@@ -320,12 +320,12 @@ agentes/
 
 Perfil: arquitecto de software que orquesta equipos de agentes de IA. El repositorio es la fuente de verdad para humanos y agentes.
 
-### Caracteristicas distintivas
+### Características distintivas
 
-- **Monorepo** con multiples paquetes/servicios
+- **Monorepo** con múltiples paquetes/servicios
 - **Reglas por dominio** (`.cursor/rules/` con archivos especializados)
-- **ADRs** para decisiones arquitectonicas
-- **Evaluacion automatizada** de calidad de codigo generado por IA
+- **ADRs** para decisiones arquitectónicas
+- **Evaluación automatizada** de calidad de código generado por IA
 - **Metrics** de productividad con IA
 - **Pipeline de entrenamiento** de modelos propios
 - **Feature flags** para despliegues progresivos
@@ -364,7 +364,7 @@ Perfil: arquitecto de software que orquesta equipos de agentes de IA. El reposit
 ## Ejemplos Completos
 
 Ver directorio `ejemplos/`:
-- [Proyecto Vibe Coding Basico (Nivel 1)](../ejemplos/vibe-coding-basico.md)
+- [Proyecto Vibe Coding Básico (Nivel 1)](../ejemplos/vibe-coding-basico.md)
 - [Proyecto Vibe Coding Avanzado (Nivel 3)](../ejemplos/vibe-coding-avanzado.md)
 - [Proyecto Agente IA](../ejemplos/agente-ia-proyecto.md)
 - [Proyecto Fine-tuning LLM](../ejemplos/llm-finetuning.md)
@@ -372,8 +372,8 @@ Ver directorio `ejemplos/`:
 ## Referencias Cruzadas
 
 - [Archivos IA Esenciales](./archivos-ia-esenciales.md) -- detalle de cada archivo
-- [Entornos Virtuales](./entornos-virtuales.md) -- .venv, .env, gestion de entornos
-- [.gitignore Definitivo](./gitignore-definitivo.md) -- guia completa de exclusiones
-- [Dominio: Vibe Coding](../por-dominio/vibe-coding.md) -- guia por dominio
+- [Entornos Virtuales](./entornos-virtuales.md) -- .venv, .env, gestión de entornos
+- [.gitignore Definitivo](./gitignore-definitivo.md) -- guía completa de exclusiones
+- [Dominio: Vibe Coding](../por-dominio/vibe-coding.md) -- guía por dominio
 - [Dominio: IA Generativa](../por-dominio/ia-generativa.md)
 - [Dominio: Agentes IA](../por-dominio/agentes-ia.md)

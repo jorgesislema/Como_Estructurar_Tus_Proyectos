@@ -1,14 +1,14 @@
-# Arquitecturas de Despliegue: Monolito, Microservicios, Serverless, Edge y Patrones Hibridos
+# Arquitecturas de Despliegue: Monolito, Microservicios, Serverless, Edge y Patrones Híbridos
 
-Esta guia cubre los patrones de despliegue mas comunes, con criterios de decision, pros/contras, y recomendaciones por nivel de experiencia y tipo de proyecto.
+Esta guía cubre los patrones de despliegue más comunes, con criterios de decisión, pros/contras, y recomendaciones por nivel de experiencia y tipo de proyecto.
 
 ---
 
 ## 1. Monolito
 
-**Definicion:** Una sola aplicacion que contiene toda la logica de negocio, UI, acceso a datos y configuracion en un unico despliegue.
+**Definición:** Una sola aplicación que contiene toda la lógica de negocio, UI, acceso a datos y configuración en un único despliegue.
 
-**Estructura tipica:**
+**Estructura típica:**
 ```
 [Usuario] --> [Load Balancer] --> [App Server 1]
                                --> [App Server 2]
@@ -17,52 +17,52 @@ Esta guia cubre los patrones de despliegue mas comunes, con criterios de decisio
                                   [Base de Datos]
 ```
 
-### Cuando usar monolito
+### Cuándo usar monolito
 
-- Proyecto nuevo o MVP (no sabes aun como dividirlo)
-- Equipo pequeno (1-5 desarrolladores)
+- Proyecto nuevo o MVP (no sabes aún cómo dividirlo)
+- Equipo pequeño (1-5 desarrolladores)
 - Dominio simple o bien conocido
 - No necesitas escalar componentes independientemente
 - Tiempo de mercado es la prioridad
 
 ### Ventajas
-- Desarrollo mas rapido (un solo repo, un solo deploy)
-- Debugging mas simple (todo en un proceso)
-- Testing mas simple (no hay llamadas de red entre componentes)
-- Operaciones mas simples (un solo artefacto)
-- Latencia minima entre modulos (llamadas en memoria, no HTTP)
+- Desarrollo más rápido (un solo repo, un solo deploy)
+- Debugging más simple (todo en un proceso)
+- Testing más simple (no hay llamadas de red entre componentes)
+- Operaciones más simples (un solo artefacto)
+- Latencia mínima entre módulos (llamadas en memoria, no HTTP)
 
 ### Desventajas
-- Escalar requiere escalar toda la aplicacion (no solo la parte con mas carga)
+- Escalar requiere escalar toda la aplicación (no solo la parte con más carga)
 - Acoplamiento tiende a crecer con el tiempo
-- Un bug en un modulo puede tirar toda la aplicacion
-- Deploys mas lentos a medida que crece
-- Dificil que multiples equipos trabajen simultaneamente
+- Un bug en un módulo puede tirar toda la aplicación
+- Deploys más lentos a medida que crece
+- Difícil que múltiples equipos trabajen simultáneamente
 
 ### El "Monolito Modular"
 
-No todo monolito es una bola de barro. Un monolito bien disenado tiene modulos claramente separados por dominio, con interfaces explicitas entre ellos. Es la arquitectura recomendada para empezar.
+No todo monolito es una bola de barro. Un monolito bien diseñado tiene módulos claramente separados por dominio, con interfaces explícitas entre ellos. Es la arquitectura recomendada para empezar.
 
 ```
 src/
-├── usuarios/       # Modulo de usuarios (independiente)
-├── productos/      # Modulo de productos (independiente)
-├── pedidos/        # Modulo de pedidos
-├── pagos/          # Modulo de pagos
-└── shared/         # Codigo compartido (cuidado con el acoplamiento)
+├── usuarios/       # Módulo de usuarios (independiente)
+├── productos/      # Módulo de productos (independiente)
+├── pedidos/        # Módulo de pedidos
+├── pagos/          # Módulo de pagos
+└── shared/         # Código compartido (cuidado con el acoplamiento)
 ```
 
-### Recomendacion
+### Recomendación
 
-Empieza siempre con un monolito modular. Solo dividelo en servicios separados cuando tengas una razon demostrable (no especulativa).
+Empieza siempre con un monolito modular. Solo divídelo en servicios separados cuando tengas una razón demostrable (no especulativa).
 
 ---
 
 ## 2. Microservicios
 
-**Definicion:** Multiples servicios independientes, cada uno con su propia base de datos, que se comunican via API (HTTP, gRPC, mensajeria).
+**Definición:** Múltiples servicios independientes, cada uno con su propia base de datos, que se comunican via API (HTTP, gRPC, mensajería).
 
-**Estructura tipica:**
+**Estructura típica:**
 ```
                                [API Gateway]
                               /      |       \
@@ -73,41 +73,41 @@ Empieza siempre con un monolito modular. Solo dividelo en servicios separados cu
                     [Message Queue / Event Bus]
 ```
 
-### Cuando usar microservicios
+### Cuándo usar microservicios
 
 - Equipos grandes (20+ desarrolladores) organizados por dominio
 - Necesitas escalar componentes independientemente
-- Diferentes partes tienen requerimientos tecnologicos distintos
+- Diferentes partes tienen requerimientos tecnológicos distintos
 - Necesitas deploy independiente por equipo
-- La aplicacion es tan grande que el monolito es inmanejable
+- La aplicación es tan grande que el monolito es inmanejable
 
 ### NO usar microservicios cuando
 
-- El equipo es pequeno (< 10 personas)
+- El equipo es pequeño (< 10 personas)
 - El dominio es simple
-- No tienes automatizacion de CI/CD solida
+- No tienes automatización de CI/CD sólida
 - No tienes experiencia con sistemas distribuidos
 - Es tu primer proyecto (empieza con monolito)
 
 ### Patrones comunes en microservicios
 
 **API Gateway:**
-Punto unico de entrada que enruta requests al servicio correcto, maneja autenticacion, rate limiting, y agregacion de respuestas.
+Punto único de entrada que enruta requests al servicio correcto, maneja autenticación, rate limiting, y agregación de respuestas.
 
 **Service Discovery:**
-Los servicios necesitan encontrarse entre si. Opciones: DNS (Kubernetes), Consul, etcd, o el propio API Gateway.
+Los servicios necesitan encontrarse entre sí. Opciones: DNS (Kubernetes), Consul, etcd, o el propio API Gateway.
 
-**Comunicacion entre servicios:**
-- Sincrona: HTTP/REST, gRPC (respuesta inmediata, pero acopla servicios)
-- Asincrona: RabbitMQ, Kafka, SQS/SNS, Pub/Sub (desacopla, pero anade complejidad)
+**Comunicación entre servicios:**
+- Síncrona: HTTP/REST, gRPC (respuesta inmediata, pero acopla servicios)
+- Asíncrona: RabbitMQ, Kafka, SQS/SNS, Pub/Sub (desacopla, pero añade complejidad)
 
 **Saga Pattern (transacciones distribuidas):**
-En un monolito, una transaccion de BD es atomica. En microservicios, una operacion que afecta varios servicios necesita Saga: secuencia de pasos con compensacion si algo falla.
+En un monolito, una transacción de BD es atómica. En microservicios, una operación que afecta varios servicios necesita Saga: secuencia de pasos con compensación si algo falla.
 
 ### Desventajas reales de microservicios
 
 - Complejidad operativa masiva (red, latencia, fallos parciales)
-- Debugging mucho mas dificil (tracing distribuido obligatorio)
+- Debugging mucho más difícil (tracing distribuido obligatorio)
 - Consistencia de datos compleja (cada servicio tiene su DB)
 - Testing end-to-end casi imposible
 - Costo de infraestructura mayor
@@ -117,24 +117,24 @@ En un monolito, una transaccion de BD es atomica. En microservicios, una operaci
 
 ## 3. Arquitectura Orientada a Eventos (Event-Driven)
 
-**Definicion:** Los servicios se comunican mediante eventos asincronos. Un servicio publica un evento ("PedidoCreado") y otros servicios reaccionan.
+**Definición:** Los servicios se comunican mediante eventos asíncronos. Un servicio publica un evento ("PedidoCreado") y otros servicios reaccionan.
 
 ```
 [Servicio Pedidos] --(publica)--> [Message Queue]
                                        |
                     [Servicio Inventario] --(suscribe)-->
-                    [Servicio Facturacion] --(suscribe)-->
+                    [Servicio Facturación] --(suscribe)-->
                     [Servicio Notificaciones] --(suscribe)-->
 ```
 
-### Cuando usar
-- Flujos de negocio naturalmente asincronos
+### Cuándo usar
+- Flujos de negocio naturalmente asíncronos
 - Necesitas desacoplar servicios completamente
 - Procesamiento de datos en tiempo real
-- Integracion con multiples sistemas
+- Integración con múltiples sistemas
 
 ### Herramientas
-- RabbitMQ (colas tradicionales, facil)
+- RabbitMQ (colas tradicionales, fácil)
 - Apache Kafka (event streaming, alta escala)
 - AWS SQS/SNS (gestionado, simple)
 - Google Pub/Sub (gestionado, simple)
@@ -144,45 +144,45 @@ En un monolito, una transaccion de BD es atomica. En microservicios, una operaci
 
 ## 4. Serverless
 
-**Definicion:** Funciones individuales que se ejecutan bajo demanda. No hay servidores que administrar.
+**Definición:** Funciones individuales que se ejecutan bajo demanda. No hay servidores que administrar.
 
-**Estructura tipica:**
+**Estructura típica:**
 ```
-[API Gateway] --> [Funcion Auth]
-              --> [Funcion GetUsers] --> [DynamoDB]
-              --> [Funcion CreateOrder] --> [SQS] --> [Funcion ProcessOrder]
-              --> [Funcion UploadFile] --> [S3] --> [Funcion ProcessFile]
+[API Gateway] --> [Función Auth]
+              --> [Función GetUsers] --> [DynamoDB]
+              --> [Función CreateOrder] --> [SQS] --> [Función ProcessOrder]
+              --> [Función UploadFile] --> [S3] --> [Función ProcessFile]
 ```
 
-### Cuando usar serverless
-- APIs con trafico variable o esporadico
+### Cuándo usar serverless
+- APIs con tráfico variable o esporádico
 - Procesamiento de eventos (uploads, webhooks, cron)
-- Microservicios muy pequenos y enfocados
+- Microservicios muy pequeños y enfocados
 - Startup/MVP con presupuesto limitado
 - Componentes que no se usan constantemente
 
-### Cuando NO usar serverless
-- Aplicaciones con trafico constante predecible (VPS o contenedores son mas baratos)
-- Procesos de larga duracion (> 15 minutos)
+### Cuándo NO usar serverless
+- Aplicaciones con tráfico constante predecible (VPS o contenedores son más baratos)
+- Procesos de larga duración (> 15 minutos)
 - Aplicaciones con estado (WebSockets, sesiones largas)
 - Aplicaciones con cold start inaceptable (latencia < 100ms garantizada)
 - Si no quieres vendor lock-in
 
 ### Cold Start: el enemigo silencioso
 
-Cuando una funcion serverless no se ha ejecutado en minutos, la plataforma la "apaga". La siguiente llamada tiene que iniciar el runtime, cargar dependencias, y conectar a la DB. Eso puede tomar de 100ms a 2 segundos.
+Cuando una función serverless no se ha ejecutado en minutos, la plataforma la "apaga". La siguiente llamada tiene que iniciar el runtime, cargar dependencias, y conectar a la DB. Eso puede tomar de 100ms a 2 segundos.
 
 Soluciones:
 - Lambda SnapStart (AWS, para Java)
 - Provisioned Concurrency (pagas por mantener funciones "calientes")
 - Cloudflare Workers (aislamiento V8, cold start < 5ms)
-- Usar un runtime ligero (Python/Node.js tienen cold start mas rapido que Java/.NET)
+- Usar un runtime ligero (Python/Node.js tienen cold start más rápido que Java/.NET)
 
 ---
 
 ## 5. Edge Computing
 
-**Definicion:** El codigo se ejecuta en servidores distribuidos globalmente, en el borde de la red, cerca del usuario final.
+**Definición:** El código se ejecuta en servidores distribuidos globalmente, en el borde de la red, cerca del usuario final.
 
 ```
 [Usuario en Tokyo] --> [Edge Tokyo]
@@ -190,44 +190,44 @@ Soluciones:
 [Usuario en Sao Paulo] --> [Edge Sao Paulo]
 ```
 
-### Cuando usar edge
-- APIs que necesitan latencia minima global
+### Cuándo usar edge
+- APIs que necesitan latencia mínima global
 - Procesamiento de requests en el borde antes de llegar al origen
-- A/B testing, feature flags, redirecciones geograficas
-- Autenticacion en el borde (verificar JWT sin ir al servidor principal)
+- A/B testing, feature flags, redirecciones geográficas
+- Autenticación en el borde (verificar JWT sin ir al servidor principal)
 - Respuesta a ataques DDoS (filtrar en el borde)
 
 ### Limitaciones del edge
-- Tiempo de ejecucion muy limitado (10-50ms en workers, 30s en funciones edge)
-- APIs limitadas (no tienes acceso al sistema de archivos, no todas las librerias de Node.js)
-- Memoria limitada (128 MB tipico)
+- Tiempo de ejecución muy limitado (10-50ms en workers, 30s en funciones edge)
+- APIs limitadas (no tienes acceso al sistema de archivos, no todas las librerías de Node.js)
+- Memoria limitada (128 MB típico)
 - No apto para procesamiento pesado o acceso a bases de datos relacionales
 
 ---
 
-## 6. Patrones Hibridos (lo que realmente se usa)
+## 6. Patrones Híbridos (lo que realmente se usa)
 
-En la practica, la mayoria de los proyectos usan combinaciones:
+En la práctica, la mayoría de los proyectos usan combinaciones:
 
-### Patron 1: Monolito + Serverless para tareas especificas
+### Patrón 1: Monolito + Serverless para tareas específicas
 ```
-[Monolito (API principal)] --> [SQS] --> [Funcion Serverless: Procesar Imagen]
-                            --> [S3] --> [Funcion Serverless: Generar Thumbnail]
+[Monolito (API principal)] --> [SQS] --> [Función Serverless: Procesar Imagen]
+                            --> [S3] --> [Función Serverless: Generar Thumbnail]
 ```
-La logica de negocio central en monolito. Tareas intensivas o esporadicas en serverless.
+La lógica de negocio central en monolito. Tareas intensivas o esporádicas en serverless.
 
-### Patron 2: API Gateway + Microservicios + Serverless
+### Patrón 2: API Gateway + Microservicios + Serverless
 ```
 [API Gateway] --> [Servicio Usuarios (contenedor)]
               --> [Servicio Pedidos (contenedor)]
-              --> [Funcion Serverless: Enviar Email]
-              --> [Funcion Serverless: Generar Reporte]
+              --> [Función Serverless: Enviar Email]
+              --> [Función Serverless: Generar Reporte]
 ```
 Servicios principales siempre corriendo. Funciones auxiliares serverless.
 
-### Patron 3: Frontend Edge + Backend Serverless + DB Gestionada
+### Patrón 3: Frontend Edge + Backend Serverless + DB Gestionada
 ```
-[Vercel/Cloudflare (frontend estatico + edge functions)]
+[Vercel/Cloudflare (frontend estático + edge functions)]
         |
 [API Gateway + Lambda/Cloud Run]
         |
@@ -235,38 +235,38 @@ Servicios principales siempre corriendo. Funciones auxiliares serverless.
 ```
 Stack completo sin servidores que administrar. Ideal para equipos sin DevOps.
 
-### Patron 4: VPS Unico (el clasico)
+### Patrón 4: VPS Único (el clásico)
 ```
-[VPS Unico (Hetzner $4/mes)]
+[VPS Único (Hetzner $4/mes)]
   ├── Nginx (reverse proxy + HTTPS)
-  ├── Aplicacion (Django, FastAPI, Next.js)
+  ├── Aplicación (Django, FastAPI, Next.js)
   ├── PostgreSQL (local)
   └── Redis (local)
 ```
-Todo en una maquina. Simple, barato, suficiente para el 90% de proyectos personales y MVPs. Usa Docker Compose para organizar los servicios dentro del VPS.
+Todo en una máquina. Simple, barato, suficiente para el 90% de proyectos personales y MVPs. Usa Docker Compose para organizar los servicios dentro del VPS.
 
 ---
 
-## Mapa de Decision por Tipo de Proyecto
+## Mapa de Decisión por Tipo de Proyecto
 
 ### API REST sencilla (CRUD)
 - Pocos usuarios: VPS (Hetzner) o PaaS (Railway)
 - Muchos usuarios: Serverless (Lambda + API Gateway) o Cloud Run
 
-### Aplicacion Web con IA (LLMs, chatbots)
+### Aplicación Web con IA (LLMs, chatbots)
 - Prototipo: PaaS (Railway/Fly.io) + API de OpenAI
-- Produccion pequena: VPS con GPU (RunPod) + API Gateway
-- Produccion grande: Kubernetes + microservicios + colas para tareas de IA
+- Producción pequeña: VPS con GPU (RunPod) + API Gateway
+- Producción grande: Kubernetes + microservicios + colas para tareas de IA
 
 ### Pipeline de Datos / ETL
 - Batch: Funciones serverless disparadas por cron o eventos
 - Streaming: Kafka + microservicios
 
-### Agente de IA autonomo
-- Ejecucion bajo demanda: Modal o RunPod (pago por uso de GPU)
-- Ejecucion 24/7: VPS con GPU (Lambda Labs desde $0.50/hr)
+### Agente de IA autónomo
+- Ejecución bajo demanda: Modal o RunPod (pago por uso de GPU)
+- Ejecución 24/7: VPS con GPU (Lambda Labs desde $0.50/hr)
 
-### Frontend estatico + API
+### Frontend estático + API
 - Vercel/Netlify (frontend) + Railway/Fly.io (backend)
 - Cloudflare Pages (frontend) + Cloudflare Workers (API)
 
@@ -274,23 +274,23 @@ Todo en una maquina. Simple, barato, suficiente para el 90% de proyectos persona
 
 ## Lo Que Debes Saber Antes de Elegir
 
-1. **No hay arquitectura perfecta**. Todas tienen trade-offs. La arquitectura correcta es la que resuelve tu problema hoy y puede evolucionar manana.
+1. **No hay arquitectura perfecta**. Todas tienen trade-offs. La arquitectura correcta es la que resuelve tu problema hoy y puede evolucionar mañana.
 
 2. **Empieza simple**. Monolito modular. Si funciona, no lo toques. Si duele, extrae servicios.
 
 3. **El costo de operar microservicios es alto**. No lo subestimes. Necesitas CI/CD, observabilidad, service mesh, manejo de fallos, consistencia eventual.
 
-4. **Serverless es barato... hasta que no lo es**. Si tienes trafico constante, un VPS de $4/mes es mas barato que Lambda. Haz las cuentas.
+4. **Serverless es barato... hasta que no lo es**. Si tienes tráfico constante, un VPS de $4/mes es más barato que Lambda. Haz las cuentas.
 
-5. **La latencia de red existe**. En localhost, una llamada entre modulos toma microsegundos. En produccion, una llamada HTTP entre servicios toma milisegundos. Si encadenas 5 servicios, el usuario espera.
+5. **La latencia de red existe**. En localhost, una llamada entre módulos toma microsegundos. En producción, una llamada HTTP entre servicios toma milisegundos. Si encadenas 5 servicios, el usuario espera.
 
-6. **El edge es un complemento, no un reemplazo**. No puedes correr toda tu app en el edge. Es para tareas especificas de baja latencia.
+6. **El edge es un complemento, no un reemplazo**. No puedes correr toda tu app en el edge. Es para tareas específicas de baja latencia.
 
 ---
 
 ## Referencias Cruzadas
 
-- [Decision de Infraestructura](./decision-infraestructura.md) -- VPS, Cloud, Serverless, PaaS
-- [Entornos y Stages](./entornos-y-stages.md) -- Dev, staging, produccion
-- [CI/CD y GitOps](./cicd-gitops.md) -- Automatizacion de despliegues
-- [Costos y FinOps](./costos-finops.md) -- Cuanto cuesta cada arquitectura
+- [Decisión de Infraestructura](./decision-infraestructura.md) -- VPS, Cloud, Serverless, PaaS
+- [Entornos y Stages](./entornos-y-stages.md) -- Dev, staging, producción
+- [CI/CD y GitOps](./cicd-gitops.md) -- Automatización de despliegues
+- [Costos y FinOps](./costos-finops.md) -- Cuánto cuesta cada arquitectura
